@@ -18,3 +18,13 @@ A especificação funcional fica em `docs/design-system/especificacao.md`.
 Leia somente os contratos globais necessários e a seção da view solicitada.
 Cada execução trata uma view ou um defeito isolado. Preserve `/design-system`
 como fonte de verdade visual. Não faça commits sem pedido explícito.
+
+## Will Labs AI Studio
+- Preserve explicit user intent, current behavior, existing architecture and local rules. Do not silently expand scope or agree with unsupported claims.
+- Before substantive work, apply `will-council`: first interpret what the user most likely wants and, when useful, improve the request (disclose material reinterpretations; never drop explicit constraints); then choose the best available skills, MCPs, plugins, agents and tools for the result. For trivial edits use its quick check without subagents. Inspect only relevant context and proceed with reversible decisions.
+- Select relevant skills automatically: `will-system-quality` for systems/APIs/web, `will-game-quality` for gameplay/engine, `will-art-pipeline` for visual assets, `will-verification` before substantive delivery. Prefer specific project rules and skills over generic recommendations. Do not invoke unrelated skills.
+- Use local/free tools first. No paid APIs, paid credits, installs or external uploads without explicit authorization; propose missing tools with benefit and cost. Check commercial licenses of model weights, assets and outputs; track sources. Never expose secrets or disable sandbox/permissions to make work easier.
+- No invented verification. Run relevant tests and builds, inspect actual screenshots/renders for visual tasks, distinguish tested from not tested, and report regressions, blockers and consequential decisions. Do not claim final art or release readiness without evidence.
+- Ask only when necessary for a high-impact, irreversible or unauthorized action. Do not migrate engines, deploy, merge, delete user data or make purchases without authorization. Preserve unrelated work.
+- Keep plans, context and reports proportional to the task. No mandatory multi-agent review for simple tasks. Prefer a single implementation pass, then targeted verification.
+- Kit parity: anything added for one agent (skill, MCP, rule) is added for the other in the same change.

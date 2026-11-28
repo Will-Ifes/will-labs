@@ -9,3 +9,5 @@ Will Labs é um design system e uma aplicação para documentar e reutilizar com
 - A ADR-004 registra a escolha de design system próprio. A migração é gradual; o pacote React ainda depende de CSS compartilhado do guia.
 
 Para regras operacionais, veja `AGENTS.md`; para estado atual, `docs/plano/status-da-migracao.md`. A fonte detalhada permanece em `README.md`, ADRs e `evidence/VIEW-AUDIT.md`.
+
+Skills do projeto (`efficient-execution`, `focused-debugging`, `frontend-quality`, `react-migration`, `visual-audit`) e do [Will Labs AI Studio](https://github.com/Will-Ifes/will-labs-ai-studio) ficam em `.agents/skills` (Codex) e `.claude/skills` (Claude Code), com o mesmo conteúdo. As skills do projeto prevalecem sobre as genéricas.

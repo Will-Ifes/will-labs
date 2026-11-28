@@ -444,7 +444,7 @@ Acrescentado em 14/10/2026: os dois projetos voltam a ser mantidos, publicados e
 
 | #   | Item                                                                                             | Sprint   | Situação |
 | --- | ------------------------------------------------------------------------------------------------ | -------- | -------- |
-| P1  | Padrões e CI do Will Labs (Prettier, lint, tipos, commitlint, template de PR) nos 4 repositórios | 2–3      | ⬜       |
+| P1  | Padrões e CI do Will Labs (Prettier, lint, tipos, commitlint, template de PR) e o AI Studio nos 4 repositórios | 2–3      | ⬜       |
 | P2  | Bancos no Neon (um projeto por app)                                                              | 3        | ⬜       |
 | P3  | Frontends no Vercel (plano gratuito, uso de portfólio)                                           | 3        | ⬜       |
 | P4  | Backends publicados e sempre no ar (decisão D3)                                                  | 3        | ⬜       |
@@ -454,6 +454,16 @@ Acrescentado em 14/10/2026: os dois projetos voltam a ser mantidos, publicados e
 | P8  | Trello.ia: quadros, listas e cards                                                               | Contínuo | ⬜       |
 | P9  | Trello.ia: funcionalidade de IA, no Lab 14                                                       | 15       | ⬜       |
 | P10 | NestJS, Express e Hono resolvendo o mesmo problema, no Lab 04                                    | 13       | ⬜       |
+
+## Ferramenta da casa: Will Labs AI Studio
+
+Acrescentado em 28/11/2026. O [Will Labs AI Studio](https://github.com/Will-Ifes/will-labs-ai-studio) reúne as regras, as skills e os MCPs que os agentes de IA (Codex e Claude Code) usam em todos os projetos Will Labs. O conselho (`will-council`) interpreta o pedido, escolhe as ferramentas disponíveis e dimensiona a revisão pelo risco. As demais skills cobrem qualidade de sistemas, jogos e arte, e verificação antes da entrega. Ele é ferramenta de trabalho, não produto: não entra no orçamento de sprints do WilFlowLab e vira material do Lab 14 (IA para devs) quando chegar a Sprint 15.
+
+| Onde está instalado | Situação |
+| --- | --- |
+| `will-labs` (este repositório) | ✅ regras no `AGENTS.md`, skills em `.agents/skills` e `.claude/skills`, Context7 nos dois agentes |
+| `rota-expressa`, `rota-expressa-gerador-3d` | ✅ |
+| Trello.ia e WERT | ⬜ junto com o item P1 |
 
 ## Decisões
 
