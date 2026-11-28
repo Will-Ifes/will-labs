@@ -22,6 +22,14 @@ export default defineConfig({
         test: { ...shared, name: "api", root: "apps/api", environment: "node" },
       },
       {
+        test: {
+          ...shared,
+          name: "site",
+          root: "apps/site",
+          environment: "node",
+        },
+      },
+      {
         plugins: [react()],
         test: {
           ...shared,

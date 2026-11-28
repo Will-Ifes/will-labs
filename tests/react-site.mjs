@@ -118,6 +118,43 @@ try {
       /Ação local executada/,
     );
     if (width <= 850) await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("link", { name: "Lab de IA: AI Studio" }).click();
+    await page.getByRole("tab", { name: "Try" }).click();
+    await page.getByRole("button", { name: "Melhore a bicicleta" }).click();
+    await page.getByRole("button", { name: "Passar pelo conselho" }).click();
+    const councilPanel = page.getByRole("tabpanel", { name: "Try" });
+    assert.match(await councilPanel.innerText(), /Pedido reescrito/);
+    assert.match(
+      await councilPanel.innerText(),
+      /\.claude\/skills\/will-art-pipeline\/SKILL\.md/,
+    );
+    await page.getByRole("button", { name: /^Agente/ }).click();
+    await page.getByRole("option", { name: "Codex" }).click();
+    await page.getByRole("button", { name: "Passar pelo conselho" }).click();
+    assert.match(
+      await councilPanel.innerText(),
+      /\.agents\/skills\/will-art-pipeline\/SKILL\.md/,
+    );
+    await page.screenshot({
+      path: `evidence/react-lab-ai-studio-${width}.png`,
+      fullPage: true,
+    });
+    const labAxe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    assert.equal(
+      labAxe.violations.length,
+      0,
+      `lab-ai-studio ${width}: ${JSON.stringify(labAxe.violations.map(({ id, nodes }) => [id, nodes.length]))}`,
+    );
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+      true,
+      `lab-ai-studio overflow at ${width}`,
+    );
+    if (width <= 850) await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("link", { name: "Fluxos" }).click();
     await page
       .getByRole("textbox", { name: "Nome do fluxo" })
@@ -154,7 +191,7 @@ try {
     await context.close();
   }
   console.log(
-    "React v1: desktop/mobile, oito temas, catálogo, Lab, Fluxos, teclado, paginação e axe passaram",
+    "React v1: desktop/mobile, oito temas, catálogo, Labs, Fluxos, teclado, paginação e axe passaram",
   );
 } finally {
   await browser.close();

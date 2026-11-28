@@ -457,7 +457,7 @@ Acrescentado em 14/10/2026: os dois projetos voltam a ser mantidos, publicados e
 
 ## Ferramenta da casa: Will Labs AI Studio
 
-Acrescentado em 28/11/2026. O [Will Labs AI Studio](https://github.com/Will-Ifes/will-labs-ai-studio) reúne as regras, as skills e os MCPs que os agentes de IA (Codex e Claude Code) usam em todos os projetos Will Labs. O conselho (`will-council`) interpreta o pedido, escolhe as ferramentas disponíveis e dimensiona a revisão pelo risco. As demais skills cobrem qualidade de sistemas, jogos e arte, e verificação antes da entrega. Ele é ferramenta de trabalho, não produto: não entra no orçamento de sprints do WilFlowLab e vira material do Lab 14 (IA para devs) quando chegar a Sprint 15.
+Acrescentado em 28/11/2026. O [Will Labs AI Studio](https://github.com/Will-Ifes/will-labs-ai-studio) reúne as regras, as skills e os MCPs que os agentes de IA (Codex e Claude Code) usam em todos os projetos Will Labs. O conselho (`will-council`) interpreta o pedido, escolhe as ferramentas disponíveis e dimensiona a revisão pelo risco. As demais skills cobrem qualidade de sistemas, jogos e arte, e verificação antes da entrega. Ele é ferramenta de trabalho, não produto: não entra no orçamento de sprints do WilFlowLab. No site, ele é o laboratório prático do Lab 14 (IA para devs), em rascunho, adiantado da Sprint 15 (`#lab-ai-studio`): um simulador do conselho mostra o intérprete e o ferramenteiro escolhendo skills e MCPs no Codex ou no Claude Code. O Lab 14 completo continua na Sprint 15, com o WilFlowLab v0.5.
 
 | Onde está instalado | Situação |
 | --- | --- |

@@ -770,3 +770,29 @@ input {
   color: var(--wl-accent);
   border-color: transparent;
 }
+.site-council-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wl-space-2);
+}
+.site-council-result {
+  display: grid;
+  margin-top: var(--wl-space-4);
+  gap: var(--wl-space-3);
+}
+.site-council-result h3 {
+  margin: var(--wl-space-2) 0 0;
+  font-size: 1rem;
+}
+.site-council-result ul {
+  margin: 0;
+  padding-left: var(--wl-space-6);
+  display: grid;
+  gap: var(--wl-space-2);
+}
+.site-council-result p {
+  margin: 0;
+}
+.site-council-result code {
+  overflow-wrap: anywhere;
+}
