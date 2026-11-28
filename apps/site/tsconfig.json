@@ -2,8 +2,8 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": ["vite/client"],
+    "types": ["vite/client", "vitest/globals"],
     "resolveJsonModule": true
   },
-  "include": ["src"]
+  "include": ["src", "../../test/globals.d.ts"]
 }

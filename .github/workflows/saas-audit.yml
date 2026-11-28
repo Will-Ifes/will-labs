@@ -1,0 +1,18 @@
+# Gerado pelo Will Labs AI Studio (install.py --ci). Atualize com --update.
+name: Auditoria de produção
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  saas-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Falha com achado ALTO (segredo, .env versionado, dinheiro em float, SQL concatenado, CORS aberto...).
+      - run: python .agents/skills/will-saas-production/scripts/saas_audit.py .

@@ -3,6 +3,7 @@ import themes from "@will-labs/tokens/themes.json";
 import { Button, Modal } from "@will-labs/ui-react";
 import { ComponentCatalog } from "./ComponentCatalog";
 import { LabDesign } from "./LabDesign";
+import { LabAiStudio } from "./LabAiStudio";
 import { FlowDemo } from "./FlowDemo";
 import { AdvancedCatalog } from "./AdvancedCatalog";
 import { FoundationCatalog, foundationIds } from "./FoundationCatalog";
@@ -38,6 +39,7 @@ const groups: { title: string; links: [string, string][] }[] = [
       ["Estudo de caso", "estudo-de-caso"],
       ["Exemplos de integração", "componentes"],
       ["Lab de design", "lab-design"],
+      ["Lab de IA: AI Studio", "lab-ai-studio"],
       ["Fluxos", "fluxos"],
     ],
   },
@@ -350,6 +352,8 @@ export function App() {
               <GuideUsage />
             ) : route === "lab-design" ? (
               <LabDesign />
+            ) : route === "lab-ai-studio" ? (
+              <LabAiStudio />
             ) : route === "fluxos" ? (
               <FlowDemo />
             ) : route === "avancados" ? (
