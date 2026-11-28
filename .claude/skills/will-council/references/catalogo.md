@@ -19,6 +19,18 @@ Consulte quando a ferramenta ideal não estiver disponível na sessão. Nada aqu
 | Frontend design, testes de webapp | github.com/anthropics/skills | UI web |
 | Segurança | github.com/trailofbits/skills | auth, pagamentos, dados sensíveis |
 
+## Referências de produção SaaS (consultar, não instalar)
+| Tema | Fonte |
+|---|---|
+| Segurança | OWASP Cheat Sheet Series (cheatsheetseries.owasp.org), OWASP API Security Top 10 |
+| Erros de API | RFC 9457 Problem Details; MDN HTTP Status |
+| Banco | Documentação do PostgreSQL: backup, isolamento de transações |
+| Observabilidade | OpenTelemetry; livros de SRE do Google |
+| Segredos no frontend | Documentação de variáveis de ambiente do Next.js/Vite |
+| LGPD | ANPD (gov.br/anpd) |
+| Pagamentos | Stripe: webhooks e requisições idempotentes |
+| Auditoria rápida | `will-saas-production/scripts/saas_audit.py` (incluído no kit) |
+
 ## Geração local de assets
 | Necessidade | Ferramenta | Cuidado |
 |---|---|---|

@@ -84,6 +84,28 @@ const FAKE_CHECK_TERMS = [
 
 const TOOL_RULES: ToolRule[] = [
   {
+    name: "will-saas-production",
+    kind: "skill",
+    reason:
+      "padrões de produção: autorização no servidor, integridade, LGPD e operação",
+    terms: [
+      "api",
+      "login",
+      "banco",
+      "pagamento",
+      "assinatura",
+      "saas",
+      "cliente",
+      "tenant",
+      "deploy",
+      "producao",
+      "lgpd",
+      "cpf",
+      "webhook",
+      "estoque",
+    ],
+  },
+  {
     name: "will-game-quality",
     kind: "skill",
     reason: "mecânica, personagem ou jogabilidade",

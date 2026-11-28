@@ -69,6 +69,14 @@ describe("adviseRequest", () => {
     });
   });
 
+  context("when the request touches production SaaS concerns", () => {
+    it("should add the production defaults skill without being asked", () => {
+      expect(toolNames("Crie o endpoint de clientes da API")).toContain(
+        "will-saas-production",
+      );
+    });
+  });
+
   context("when the agent changes", () => {
     it("should point to the same skill in each agent folder", () => {
       const [codexCouncil] = adviseRequest(
