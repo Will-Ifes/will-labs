@@ -1,6 +1,6 @@
 ---
 name: will-council
-description: Use on every substantive request before acting. Interprets what the user really wants (and improves a weak or ambiguous request), picks the best available skills, tools, plugins, MCPs, agents and models for the result, challenges assumptions and chooses an efficient plan. Quick mode for trivial edits.
+description: Deliberation step that will-brain runs for strategic or deep requests (features, refactors, architecture, risky or ambiguous work). Interprets what the user really wants, improves the request, picks the best available skills, tools, MCPs, agents and models, challenges assumptions and chooses an efficient plan. Not needed for trivial edits.
 ---
 # Will Council
 Use once per substantive request, not for every tool call. Preserve the user's actual goal and hard constraints; the brief is not a new authorization. Answer in the user's language.
