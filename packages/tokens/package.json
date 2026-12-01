@@ -1,6 +1,24 @@
 {
   "name": "@will-labs/tokens",
   "version": "1.0.0",
+  "description": "Tokens de design do Will Labs: CSS semântico e oito temas.",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css",
+    "will-labs"
+  ],
+  "license": "MIT",
+  "author": "Will Oliveira",
+  "homepage": "https://will-ifes.github.io/will-labs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Will-Ifes/will-labs.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/Will-Ifes/will-labs/issues"
+  },
   "type": "module",
   "exports": {
     "./semantic.css": "./semantic.css",
@@ -11,5 +29,8 @@
     "semantic.css",
     "themes.json",
     "themes.js"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

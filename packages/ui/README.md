@@ -1,9 +1,15 @@
-# @will-labs/ui 0.1.0
+# @will-labs/ui
+
+Componentes do Will Labs Design System em JavaScript e CSS, sem framework.
+
+```bash
+npm install @will-labs/ui @will-labs/tokens
+```
 
 Carregue `@will-labs/tokens/semantic.css` e `@will-labs/ui/styles.css` uma vez. O host define `data-theme="dark"` e/ou `data-palette="petrol|indigo|amber"` no elemento html. Sem atributos: Papel claro.
 
 ```js
-import { Surface, Input, Button } from "./packages/ui/index.js";
+import { Surface, Input, Button } from "@will-labs/ui";
 const name = Input({ label: "Nome", required: true, help: "Nome do fluxo" });
 document.querySelector("main").append(
   Surface({

@@ -1,6 +1,25 @@
 {
   "name": "@will-labs/ui",
   "version": "1.0.0",
+  "description": "Componentes do Will Labs Design System em JavaScript e CSS, sem framework.",
+  "keywords": [
+    "design-system",
+    "ui",
+    "components",
+    "accessibility",
+    "will-labs"
+  ],
+  "license": "MIT",
+  "author": "Will Oliveira",
+  "homepage": "https://will-ifes.github.io/will-labs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Will-Ifes/will-labs.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/Will-Ifes/will-labs/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -20,5 +39,8 @@
   "files": [
     "*.js",
     "styles.css"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

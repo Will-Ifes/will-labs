@@ -1,6 +1,16 @@
 # @will-labs/ui-react · v1
 
-Pacote React local, sem publicação. A API é consumida por `apps/site` no catálogo, no Lab demonstrativo e em Fluxos. Os componentes recebem dados e ações por props; não importam conteúdo de página.
+## Instalação
+
+```bash
+npm install @will-labs/ui-react react react-dom
+```
+
+Requer React 19.3 ou superior. `@will-labs/tokens` e `@will-labs/ui` são instalados junto e fornecem o CSS importado abaixo.
+
+## Uso
+
+No repositório, a API é consumida por `apps/site` no catálogo, no Lab demonstrativo e em Fluxos. Os componentes recebem dados e ações por props; não importam conteúdo de página.
 
 Componentes: Button, IconButton, Surface, TextField, TextareaField, NumberField, DateField, TimeField, FileUpload, Select, Multiselect, ValidationMessage, Divider, Tag, Switch, Tabs, Code, Table, Banner, EmptyState, Progress, Stepper, Wizard, LabPage, Modal, Drawer, Popover, FloatingWidget, Dropdown, ContextMenu, Tooltip, Toast, Skeleton, Avatar, ImageFigure, Carousel, Diagram e Comparison. O pacote usa os tokens de `@will-labs/tokens` e as classes de `@will-labs/ui/styles.css`; essa dependência de CSS é transitória enquanto os estilos são migrados.
 

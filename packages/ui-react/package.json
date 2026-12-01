@@ -1,6 +1,25 @@
 {
   "name": "@will-labs/ui-react",
   "version": "1.0.0",
+  "description": "Componentes React acessíveis do Will Labs Design System.",
+  "keywords": [
+    "design-system",
+    "react",
+    "components",
+    "accessibility",
+    "will-labs"
+  ],
+  "license": "MIT",
+  "author": "Will Oliveira",
+  "homepage": "https://will-ifes.github.io/will-labs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Will-Ifes/will-labs.git",
+    "directory": "packages/ui-react"
+  },
+  "bugs": {
+    "url": "https://github.com/Will-Ifes/will-labs/issues"
+  },
   "type": "module",
   "peerDependencies": {
     "react": "^19.3.0",
@@ -24,5 +43,8 @@
   "scripts": {
     "build": "tsc --emitDeclarationOnly && vite build",
     "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
