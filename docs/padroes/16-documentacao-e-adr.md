@@ -58,7 +58,7 @@ O que fica mais fácil, o que fica mais difícil, o que precisa ser revisto e qu
 | 009 | Redis                                | 12     |
 | 010 | Resiliência de integrações           | 14     |
 
-Também aceitas: ADR-011 (hospedagem) e ADR-012 (API: TypeScript, Hono e Zod). Ainda falta ADR para gerenciamento de estado do frontend, se surgir necessidade.
+Também aceitas: ADR-011 (hospedagem), ADR-012 (API: TypeScript, Hono e Zod) e ADR-014 (publicação no npm público). Ainda falta ADR para gerenciamento de estado do frontend, se surgir necessidade.
 
 ## README de pacote
 
