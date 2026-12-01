@@ -1,26 +1,107 @@
 name: Publicar pacotes no npm
 
-# Tag vX.Y.Z publishes @will-labs/tokens, @will-labs/ui and @will-labs/ui-react.
-# Auth uses npm trusted publishing (OIDC); no token is stored in the repository.
+# O merge de uma versão na main publica após o CI. Uma tag vX.Y.Z também pode
+# disparar a release manualmente em caso de recuperação.
+# A autenticação usa npm trusted publishing (OIDC), sem token no repositório.
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
-  publish:
-    name: Publicar no npm
+  prepare:
+    name: Detectar versão a publicar
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      tag: ${{ steps.plan.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - id: plan
+        name: Conferir versão, tag e registro
+        shell: bash
+        run: |
+          version=$(node -p "require('./packages/tokens/package.json').version")
+          tag="v$version"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test "$GITHUB_REF_NAME" = "$tag" || {
+              echo "Tag $GITHUB_REF_NAME não corresponde à versão $tag" >&2
+              exit 1
+            }
+            echo 'release=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git fetch origin main --tags
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo 'CI de commit antigo; a main mais recente terá sua própria release.'
+            echo 'release=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          tag_exists=false
+          tag_matches=false
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            tag_exists=true
+            if [ "$(git rev-list -n 1 "$tag")" = "$(git rev-parse HEAD)" ]; then
+              tag_matches=true
+            fi
+          fi
+
+          missing=false
+          for workspace in @will-labs/tokens @will-labs/ui @will-labs/ui-react; do
+            if ! npm view "$workspace@$version" version > /dev/null 2>&1; then
+              missing=true
+            fi
+          done
+
+          if [ "$tag_exists" = true ] && [ "$missing" = false ]; then
+            echo "$tag e os três pacotes já publicados; nenhuma ação necessária."
+            echo 'release=false' >> "$GITHUB_OUTPUT"
+          elif [ "$tag_exists" = true ] && [ "$tag_matches" = false ]; then
+            echo "A tag $tag já aponta para outro commit; incremente a versão." >&2
+            exit 1
+          else
+            echo 'release=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    name: Publicar no npm
+    needs: prepare
+    if: needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -36,10 +117,30 @@ jobs:
         run: npm run typecheck
       - name: Testes unitários
         run: npm run test:unit
-      - name: Conferir pacotes e tag
+      - name: Conferir pacotes e versão
         run: npm run pack:check
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+      - name: Criar tag da versão aprovada pelo CI
+        if: github.event_name == 'workflow_run'
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          git fetch origin main --tags
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" || {
+            echo 'A main avançou durante a validação; não publicar commit antigo.' >&2
+            exit 1
+          }
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            test "$(git rev-list -n 1 "$RELEASE_TAG")" = "$(git rev-parse HEAD)" || {
+              echo "A tag $RELEASE_TAG já aponta para outro commit" >&2
+              exit 1
+            }
+          else
+            git tag "$RELEASE_TAG" HEAD
+            git push origin "refs/tags/$RELEASE_TAG"
+          fi
       - name: Publicar versões ainda não publicadas
         run: |
           for workspace in @will-labs/tokens @will-labs/ui @will-labs/ui-react; do

@@ -34,7 +34,7 @@ O trusted publishing só pode ser configurado em um pacote que já existe no npm
    - **Repositório:** `Will-Ifes/will-labs`;
    - **Workflow:** `release.yml`.
 
-   Depois, em `Publishing access`, marque a opção que exige 2FA e não permite tokens. A partir daí, só o workflow publica.
+   Depois de confirmar uma publicação via OIDC com provenance nos três pacotes, em `Publishing access`, marque a opção que exige 2FA e não permite tokens. A partir daí, só o workflow publica.
 
 5. **Tag da primeira publicação:**
 
@@ -50,16 +50,10 @@ O trusted publishing só pode ser configurado em um pacote que já existe no npm
 1. Escolha a versão pelo semver: MAJOR quebra a API, MINOR adiciona, PATCH corrige.
 2. Atualize `version` nos três `package.json` e as dependências internas de `@will-labs/ui-react`. Atualize o `CHANGELOG.md`.
 3. Abra um PR com o CI verde e faça o merge na `main`.
-4. Crie e envie a tag:
+4. Aguarde o CI da `main` terminar com sucesso. O workflow **Publicar pacotes no npm** detecta a nova versão, cria a tag `vX.Y.Z` e publica, na ordem, `tokens` → `ui` → `ui-react`. Nenhum login ou confirmação de 2FA é necessário nessa etapa.
+5. Confira a execução no Actions, as três versões no npm e o selo de provenance.
 
-   ```bash
-   git tag vX.Y.Z
-   git push origin vX.Y.Z
-   ```
-
-5. Confira a execução de **Publicar pacotes no npm** no Actions e o selo de provenance em npmjs.com.
-
-Se a release falhar no meio, corrija e rode o workflow de novo na mesma tag: as versões já publicadas são puladas.
+O workflow ignora merges sem nova versão e versões já publicadas. Uma tag `vX.Y.Z` ainda pode dispará-lo manualmente para recuperação. Se houver falha transitória, reexecute o workflow; os pacotes já publicados são pulados. Se precisar alterar o código depois de uma publicação parcial, incremente a versão em vez de reutilizar o número já publicado.
 
 ## Versão com defeito
 
