@@ -1,0 +1,52 @@
+name: Publicar pacotes no npm
+
+# Tag vX.Y.Z publishes @will-labs/tokens, @will-labs/ui and @will-labs/ui-react.
+# Auth uses npm trusted publishing (OIDC); no token is stored in the repository.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publicar no npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          registry-url: "https://registry.npmjs.org"
+      - name: npm com suporte a trusted publishing
+        run: npm install -g npm@11
+      - name: Instalar dependências
+        run: npm ci
+      - name: Build dos pacotes
+        run: npm run build
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+      - name: Testes unitários
+        run: npm run test:unit
+      - name: Conferir pacotes e tag
+        run: npm run pack:check
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+      - name: Publicar versões ainda não publicadas
+        run: |
+          for workspace in @will-labs/tokens @will-labs/ui @will-labs/ui-react; do
+            version=$(npm pkg get version -w "$workspace" | node -pe 'Object.values(JSON.parse(require("fs").readFileSync(0)))[0]')
+            if npm view "$workspace@$version" version > /dev/null 2>&1; then
+              echo "$workspace@$version já publicado; seguindo."
+            else
+              npm publish -w "$workspace" --provenance --access public
+            fi
+          done
