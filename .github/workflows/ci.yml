@@ -56,7 +56,9 @@ jobs:
   verify:
     name: Build, testes de navegador e acessibilidade
     needs: quality
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2 cannot install browsers on ubuntu-latest (26.04);
+    # unpin after upgrading Playwright to a release that supports it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -80,7 +82,9 @@ jobs:
   cross-browser:
     name: Firefox e WebKit
     needs: quality
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2 cannot install browsers on ubuntu-latest (26.04);
+    # unpin after upgrading Playwright to a release that supports it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
