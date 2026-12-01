@@ -23,15 +23,15 @@
 
 **[Estudo de caso: do guia visual ao componente React](https://will-ifes.github.io/will-labs/#estudo-de-caso)** · [Versão com referências no repositório](docs/case-study.md)
 
-| Ponto de entrada | O que observar |
-| --- | --- |
-| [Do contrato ao componente](packages/ui-react) | O pacote React permite seguir a implementação além da demonstração. |
-| [Evidência de navegador](evidence/VIEW-AUDIT.md) | A auditoria registra verificações e limites da avaliação por view. |
+| Ponto de entrada                                 | O que observar                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------- |
+| [Do contrato ao componente](packages/ui-react)   | O pacote React permite seguir a implementação além da demonstração. |
+| [Evidência de navegador](evidence/VIEW-AUDIT.md) | A auditoria registra verificações e limites da avaliação por view.  |
 
 ## Em números
 
-|        40         |           8            |           61            |              0              |
-| :---------------: | :--------------------: | :---------------------: | :-------------------------: |
+|        40         |           8            |           61            |               0               |
+| :---------------: | :--------------------: | :---------------------: | :---------------------------: |
 | componentes React | temas (claro e escuro) | views auditadas com axe | violações detectadas pelo axe |
 
 <sub>Medido em 13/10/2026. Fontes: exports de `@will-labs/ui-react`, `themes.json` e [`evidence/VIEW-AUDIT.md`](evidence/VIEW-AUDIT.md).</sub>
@@ -47,7 +47,7 @@ A avaliação automática cobre os cenários registrados e não substitui testes
 |  ✓  | **Tipos** (TypeScript estrito, [tsconfig.base.json](tsconfig.base.json)) | há erro de tipo                                                         |
 |  ✓  | **Commits** (commitlint)                                                 | a mensagem foge de `tipo(escopo): resumo`                               |
 |  ✓  | **Interação** (Playwright)                                               | teclado, foco ou estado falha em 1440 ou 390 px, nos 8 temas            |
-|  ✓  | **Acessibilidade** (axe)                                                 | axe identifica uma violação nos cenários auditados                                                 |
+|  ✓  | **Acessibilidade** (axe)                                                 | axe identifica uma violação nos cenários auditados                      |
 |  ✓  | **Firefox e WebKit** (smoke test)                                        | Dropdown, Select ou carregamento falham nesses motores                  |
 
 ## O que ainda não é medido
@@ -63,12 +63,12 @@ A avaliação automática cobre os cenários registrados e não substitui testes
 
 ## Onde o projeto está
 
-| Sprint            |      | Entrega                                                                            |
-| ----------------- | :--: | ---------------------------------------------------------------------------------- |
-| 0 · Fundação      | ●●●● | Repositório, licença MIT, ADRs, lint, commits e hooks locais                       |
-| 1 · Design system | ●●●○ | Tokens, componentes e catálogo público. Falta executar o roteiro de leitor de tela |
+| Sprint              |      | Entrega                                                                            |
+| ------------------- | :--: | ---------------------------------------------------------------------------------- |
+| 0 · Fundação        | ●●●● | Repositório, licença MIT, ADRs, lint, commits e hooks locais                       |
+| 1 · Design system   | ●●●○ | Tokens, componentes e catálogo público. Falta executar o roteiro de leitor de tela |
 | 2 · WilFlowLab v0.1 | ○○○○ | API, banco e telas do produto                                                      |
-| 3 · Lançamento    | ○○○○ | Trilha e Labs 01 e 02                                                              |
+| 3 · Lançamento      | ○○○○ | Trilha e Labs 01 e 02                                                              |
 
 <sub>Plano completo: 17 sprints e 16 Labs. "Fluxos" no catálogo é uma demonstração sem backend.</sub>
 
@@ -120,6 +120,10 @@ Os testes usam Chromium (`npx playwright install chromium`) ou um Chrome indicad
 
 <br>
 
+```bash
+npm install @will-labs/ui-react react react-dom
+```
+
 ```tsx
 import "@will-labs/tokens/semantic.css";
 import "@will-labs/ui/styles.css";
@@ -127,7 +131,7 @@ import "@will-labs/ui-react/styles.css";
 import { Button, TextField } from "@will-labs/ui-react";
 ```
 
-Pacotes na versão local 1.0.0, ainda não publicados no npm.
+Os pacotes são código aberto (MIT) e publicados no npm público a partir da tag `vX.Y.Z` ([ADR-014](docs/adr/ADR-014-publicacao-npm.md)). Antes da primeira publicação, siga o [runbook](docs/runbooks/publicacao-npm.md).
 
 </details>
 
