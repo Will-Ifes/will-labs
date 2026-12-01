@@ -1,6 +1,6 @@
 {
   "name": "@will-labs/ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Componentes do Will Labs Design System em JavaScript e CSS, sem framework.",
   "keywords": [
     "design-system",

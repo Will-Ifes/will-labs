@@ -730,7 +730,7 @@ input {
   color: var(--wl-text);
   border-color: var(--wl-accent);
 }
-.site-shell :is(.ui-input, .ui-table-page-size):focus-visible {
+.site-shell .ui-input:focus-visible {
   border-color: var(--wl-accent);
   box-shadow: inset 0 0 0 1px var(--wl-accent) !important;
 }

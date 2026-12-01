@@ -1,14 +1,18 @@
 # Changelog
 
-Versões seguem [versionamento semântico](https://semver.org/lang/pt-BR/). A partir da próxima versão, este arquivo é gerado a partir dos commits convencionais.
+Versões seguem [versionamento semântico](https://semver.org/lang/pt-BR/), com alterações registradas por versão.
 
 ## Não lançado
 
-- Pacotes `@will-labs/tokens`, `@will-labs/ui` e `@will-labs/ui-react` preparados para o npm público: licença MIT, repositório, acesso público e README com instalação ([ADR-014](docs/adr/ADR-014-publicacao-npm.md)).
-- Workflow de release por tag com trusted publishing e provenance, e `npm run pack:check` no CI.
+## 1.0.1 · Selects padronizados
+
+- Catálogo e paginações passam a reutilizar o Select Will Labs em React e JavaScript; o texto e a seta respeitam o padding do componente.
+- Painel React adapta a largura ao conteúdo e mantém a largura mínima do gatilho, alinhado ao Select do guia original.
 
 ## 1.0.0 · Design system React (Sprint 1)
 
+- Pacotes `@will-labs/tokens`, `@will-labs/ui` e `@will-labs/ui-react` preparados para o npm público: licença MIT, repositório, acesso público e README com instalação ([ADR-014](docs/adr/ADR-014-publicacao-npm.md)).
+- Workflow de release por tag com trusted publishing e provenance, e `npm run pack:check` no CI.
 - Pacote `@will-labs/ui-react` com 40 componentes exportados, tokens semânticos e 8 temas.
 - Catálogo React publicado no GitHub Pages.
 - Padrões de engenharia em `docs/padroes`.

@@ -88,9 +88,8 @@ try {
     );
     const table = page.getByRole("table", { name: "Labs previstos" });
     assert.equal(await table.locator("tbody tr").count(), 3);
-    await page
-      .getByRole("combobox", { name: "Itens por página" })
-      .selectOption("2");
+    await page.getByRole("button", { name: /^Itens por página/ }).click();
+    await page.getByRole("option", { name: "2", exact: true }).click();
     assert.equal(await table.locator("tbody tr").count(), 2);
     await page.getByRole("button", { name: "Próxima página" }).click();
     assert.match(await page.locator(".ui-table-page").innerText(), /2 de 2/);
@@ -102,6 +101,25 @@ try {
         .getAttribute("aria-selected"),
       "true",
     );
+    await page.goto(`${base}#comp-table`);
+    const orderSelect = page.getByRole("button", { name: /^Ordem/ });
+    const arrowGap = await orderSelect.evaluate((button) => {
+      const arrow = button.lastElementChild;
+      return (
+        button.getBoundingClientRect().right -
+        arrow.getBoundingClientRect().right
+      );
+    });
+    assert.ok(arrowGap >= 10, `select arrow padding at ${width}`);
+    await orderSelect.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("End");
+    await page.keyboard.press("Enter");
+    assert.match(
+      await page.locator(".ui-table tbody tr").first().innerText(),
+      /#1037/,
+    );
+    await page.goto(`${base}#componentes`);
     if (width <= 850) await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("link", { name: "Lab de design" }).click();
     await page.getByRole("tab", { name: "Try" }).click();

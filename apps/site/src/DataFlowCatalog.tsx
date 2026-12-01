@@ -8,6 +8,7 @@ import {
   Diagram,
   ImageFigure,
   LabPage,
+  Select,
   Surface,
   Table,
   Tag,
@@ -248,18 +249,15 @@ function TableView() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <label>
-            Ordem
-            <select
-              value={order}
-              onChange={(event) =>
-                setOrder(event.target.value as "newest" | "oldest")
-              }
-            >
-              <option value="newest">Mais recentes</option>
-              <option value="oldest">Mais antigas</option>
-            </select>
-          </label>
+          <Select
+            label="Ordem"
+            options={[
+              { value: "newest", label: "Mais recentes" },
+              { value: "oldest", label: "Mais antigas" },
+            ]}
+            value={order}
+            onChange={(value) => setOrder(value as "newest" | "oldest")}
+          />
         </div>
         {visible.length ? (
           <Table
