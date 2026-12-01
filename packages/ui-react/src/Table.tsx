@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { NavigationIcon } from "./NavigationIcon";
 import { Button } from "./Button";
+import { Select } from "./selectors";
 
 export type TableRow = { id: string; cells: ReactNode[] };
 export function Table({
@@ -66,23 +67,19 @@ export function Table({
               ? `${safePage * size + 1}–${Math.min((safePage + 1) * size, rows.length)} de ${rows.length} registros`
               : "0 registros"}
           </span>
-          <label>
-            Itens por página{" "}
-            <select
-              className="ui-table-page-size"
-              value={size}
-              onChange={(e) => {
-                setSize(Number(e.target.value));
-                setPage(0);
-              }}
-            >
-              {available.map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Select
+            label="Itens por página"
+            options={available.map((n) => ({
+              value: String(n),
+              label: String(n),
+            }))}
+            value={String(size)}
+            size="small"
+            onChange={(value) => {
+              setSize(Number(value));
+              setPage(0);
+            }}
+          />
         </div>
         <div className="ui-table-pagination-actions">
           <Button

@@ -1,4 +1,5 @@
 /** Framework-independent DOM components. All text APIs use textContent. */
+import { Select } from "./select-field.js";
 export function element(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
@@ -357,13 +358,15 @@ export function Table({
       ...pageSizes.filter((value) => Number.isInteger(value) && value > 0),
     ]),
   ].sort((a, b) => a - b);
-  const perPage = element(
-    "select",
-    { class: "ui-table-page-size", "aria-label": "Itens por página" },
-    options.map((value) =>
-      element("option", { value, selected: value === size }, value),
-    ),
-  );
+  const perPage = Select({
+    label: "Itens por página",
+    options: options.map((value) => ({
+      value: String(value),
+      label: String(value),
+    })),
+    value: String(size),
+    size: "small",
+  });
   perPage.addEventListener("change", () => {
     size = Number(perPage.value);
     show(0);
@@ -389,7 +392,7 @@ export function Table({
           [
             element("div", { class: "ui-table-pagination-meta" }, [
               range,
-              element("label", {}, ["Itens por página", perPage]),
+              perPage,
             ]),
             element("div", { class: "ui-table-pagination-actions" }, [
               previous,

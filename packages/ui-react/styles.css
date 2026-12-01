@@ -290,7 +290,9 @@
   min-width: 0;
 }
 .wl-react-select-panel {
-  width: min(440px, calc(100vw - 16px));
+  width: max-content;
+  min-width: 180px;
+  max-width: min(440px, calc(100vw - 16px));
   padding: 6px;
 }
 .wl-react-select-panel .ui-input {
@@ -1200,9 +1202,6 @@
 .ui-table-pagination .ui-button:disabled {
   opacity: 0.45;
 }
-.ui-table-page-size {
-  min-height: 34px;
-}
 .wl-react-calendar-arrow.ui-button {
   display: inline-grid;
   place-items: center;
@@ -1234,13 +1233,6 @@
 .ui-table-pagination .ui-button:focus-visible:not(:disabled) {
   background: var(--wl-muted);
   color: var(--wl-accent);
-}
-.ui-table-page-size {
-  min-height: 28px;
-  height: 28px;
-  min-width: 56px;
-  padding: 2px 22px 2px 7px;
-  font-size: 12px;
 }
 
 /* Pressed and selected buttons use a short, darker snap without a focus ring. */

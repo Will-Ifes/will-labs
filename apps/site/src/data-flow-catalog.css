@@ -23,18 +23,9 @@
   gap: 12px;
   align-items: end;
 }
-.df-table-controls > label {
-  display: grid;
-  gap: 8px;
-  font-weight: 700;
-}
-.df-table-controls select {
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid var(--wl-border);
-  border-radius: var(--wl-radius-control);
-  background: var(--wl-surface);
-  color: var(--wl-text);
+.df-table-controls .ui-field {
+  min-width: 0;
+  margin: 0;
 }
 .df-row-selection {
   display: flex;

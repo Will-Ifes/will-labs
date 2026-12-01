@@ -45,18 +45,16 @@ try {
           .innerText()
       ).includes("#1042"),
     );
-    await page
-      .getByRole("combobox", { name: "Itens por página" })
-      .selectOption("5");
+    await page.getByRole("button", { name: /^Itens por página/ }).click();
+    await page.getByRole("option", { name: "5", exact: true }).click();
     check(
       `${width} five items per page`,
       (await page
         .locator('[data-view="comp-table"] .ui-table tbody tr')
         .count()) === 5,
     );
-    await page
-      .getByRole("combobox", { name: "Itens por página" })
-      .selectOption("10");
+    await page.getByRole("button", { name: /^Itens por página/ }).click();
+    await page.getByRole("option", { name: "10", exact: true }).click();
     check(
       `${width} all items per page`,
       (await page
@@ -66,9 +64,8 @@ try {
           .getByRole("button", { name: "Próxima página" })
           .isDisabled()),
     );
-    await page
-      .getByRole("combobox", { name: "Itens por página" })
-      .selectOption("3");
+    await page.getByRole("button", { name: /^Itens por página/ }).click();
+    await page.getByRole("option", { name: "3", exact: true }).click();
     await page.screenshot({ path: `evidence/iteration-table-${width}.png` });
     await page.goto(`${base}#comp-grid`);
     const frames = page.locator('[data-view="comp-grid"] .docs-grid-frame');
