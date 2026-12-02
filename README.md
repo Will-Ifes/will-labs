@@ -72,30 +72,88 @@ A avaliação automática cobre os cenários registrados e não substitui testes
 
 <sub>Plano completo: 17 sprints e 16 Labs. "Fluxos" no catálogo é uma demonstração sem backend.</sub>
 
-## Começar
+## Configurar o repositório do zero
 
-```sh
-npm ci && npm run build && npm start
-```
+Use **Node.js 22.12 ou superior**, npm e Git. Os comandos abaixo partem da raiz do repositório (a pasta que contém `package.json` e `package-lock.json`). Não é necessário instalar dependências globais, Docker ou um servidor PostgreSQL: a API usa PGlite localmente.
 
-Abra [localhost:4174/react/](http://localhost:4174/react/). Requer Node.js 22.12+.
+1. **Clone e entre no projeto.**
 
-<details>
-<summary><strong>Validar localmente</strong></summary>
+   ```sh
+   git clone https://github.com/Will-Ifes/will-labs.git
+   cd will-labs
+   node --version
+   npm --version
+   ```
 
-<br>
+2. **Instale as dependências do lockfile e compile o catálogo.**
+
+   ```sh
+   npm ci
+   npm run build
+   ```
+
+3. **Abra o catálogo em um primeiro terminal.**
+
+   ```sh
+   npm start
+   ```
+
+   Acesse [localhost:4174/react/](http://localhost:4174/react/) (React) ou [localhost:4174/design-system](http://localhost:4174/design-system) (guia original). Use HTTP; abrir `index.html` pelo sistema de arquivos não carrega os módulos. `Ctrl+C` encerra o servidor. Se a porta 4174 estiver ocupada (`EADDRINUSE`), use `PORT=4180 npm start` e abra a mesma rota na porta 4180.
+
+### Rodar também o WilFlowLab (API e app web)
+
+O catálogo acima funciona sem API. Para trabalhar no produto, continue **depois de `npm ci`**, na mesma raiz:
+
+1. Crie o banco local e carregue os dados de demonstração (uma vez na primeira configuração; rode `npm run db:migrate` após receber novas migrations):
+
+   ```sh
+   npm run db:migrate
+   npm run seed
+   ```
+
+2. Abra a API em um terminal e deixe-a rodando:
+
+   ```sh
+   npm run dev:api
+   ```
+
+3. Abra outro terminal na raiz e inicie o app web:
+
+   ```sh
+   npm run dev:web
+   ```
+
+4. Acesse [localhost:5173](http://localhost:5173). O Vite encaminha as chamadas `/v1` para a API em `127.0.0.1:8787`; ambas precisam estar rodando. O banco fica em `apps/api/.data/pglite` e é ignorado pelo Git.
+
+**`.env`:** não é obrigatório. Os padrões da API são `PORT=8787` e `PGLITE_DATA_DIR=.data/pglite`; o exemplo está em [`apps/api/.env.example`](apps/api/.env.example). O comando `npm run dev:api` **não carrega `.env` automaticamente**. Para usar valores diferentes, forneça-os no comando, por exemplo `PORT=8788 npm run dev:api`. Se mudar a porta da API, atualize também `API_ORIGIN` em `apps/web/vite.config.ts`, pois o proxy usa 8787. Não coloque segredos no Git.
+
+### Validar localmente
+
+Para checagens sem navegador, na raiz:
 
 ```sh
 npm run format:check
 npm run lint
-npm run typecheck:react
-npm test            # com npm start em outro terminal
-npm run test:audit
+npm run build
+npm run pack:check
+npm run typecheck
+npm run test:unit
 ```
 
-Os testes usam Chromium (`npx playwright install chromium`) ou um Chrome indicado em `CHROME_PATH`.
+Para a suíte de navegador, instale o Chromium do Playwright e execute `npm run verify`. Esse comando reconstrói o catálogo, sobe um servidor isolado na porta 4185 e roda os testes; não precisa de `npm start` em outro terminal:
 
-</details>
+```sh
+npx playwright install chromium
+npm run verify
+```
+
+Em Linux, o Playwright pode precisar de bibliotecas do sistema (`npx playwright install --with-deps chromium`). O Playwright 1.58.2 não instala Chromium em Ubuntu 26.04; use Ubuntu 24.04 como no CI ou indique um Chrome instalado: `CHROME_PATH=/caminho/do/google-chrome npm run verify`. Para testes individuais como `npm test` e `npm run test:audit`, mantenha `npm start` rodando. Se usar outra porta, ajuste `BASE_URL` e `REACT_BASE_URL` nos testes individuais.
+
+### Nova versão e publicação
+
+Uma **release** é uma versão identificada dos pacotes npm. O guia original tem numeração histórica própria; os três pacotes (`tokens`, `ui` e `ui-react`) usam a mesma versão. Para testar uma versão localmente, atualize os manifests e o lockfile, execute as checagens acima e `npm run pack:check`, que confere o conteúdo distribuído. O [runbook de publicação](docs/runbooks/publicacao-npm.md) detalha a atualização e a primeira publicação.
+
+Após o merge de um PR com nova versão na `main`, o CI precisa passar. O workflow [`release.yml`](.github/workflows/release.yml) então cria a tag `vX.Y.Z` e publica os pacotes ainda ausentes no npm, na ordem das dependências, por trusted publishing. Merges só de documentação, sem mudança de versão, não publicam pacotes. O catálogo público é hospedado separadamente pelo GitHub Pages.
 
 <details>
 <summary><strong>Estrutura do repositório</strong></summary>
