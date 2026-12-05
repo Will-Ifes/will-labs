@@ -44,8 +44,13 @@ export type {
 } from "./selectors";
 export { FieldLabel, ValidationMessage } from "./validation";
 export { DateField, TimeField, FileUpload } from "./fields";
-export { Toast, Skeleton } from "./feedback";
+export { Toast, Skeleton, LoadingState } from "./feedback";
 export { ContextMenu } from "./ContextMenu";
 export type { ContextMenuItem } from "./ContextMenu";
 export { Avatar, ImageFigure, Carousel, Diagram, Comparison } from "./content";
 export type { CarouselItem, DiagramNode } from "./content";
+
+export { Pagination } from "./Pagination";
+export type { PaginationProps } from "./Pagination";
+
+export type { LoadingStateProps } from "./feedback";

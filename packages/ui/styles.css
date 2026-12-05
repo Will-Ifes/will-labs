@@ -44,6 +44,7 @@ wl-panel {
   margin-top: var(--wl-gap);
 }
 .ui-button {
+  text-decoration: none;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -96,11 +97,11 @@ wl-panel {
 }
 .ui-button--text:hover {
   color: var(--wl-hover);
-  text-decoration: underline;
+  text-decoration: none;
 }
 .ui-button--text:active {
   color: var(--wl-text);
-  text-decoration: underline;
+  text-decoration: none;
 }
 :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--wl-accent) !important;
@@ -2171,4 +2172,8 @@ wl-time-field > label {
   to {
     opacity: 0.48;
   }
+}
+
+:where(a).ui-button:is(:hover, :active, :focus-visible) {
+  text-decoration: none;
 }

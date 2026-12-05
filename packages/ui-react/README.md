@@ -55,3 +55,23 @@ Não usar selectedOptions após callback assíncrono: leia o valor no evento.
 Frontend apresenta/valida campos e estados; backend decide autorização,
 consistência, persistência e validade; ambos validam limites de entrada.
 Esta versão é uma prévia local, não uma publicação no registro npm.
+
+### Padrões responsivos (prévia 1.1.0-preview.2)
+
+DataTable renderiza tabela acima de 650px e cards abaixo desse limite, reagindo a
+resize/orientação. Cards têm campos rotulados e ações por toque; dados completos
+abrem no Drawer. No celular, dialogs/drawers usam apresentação inferior, com
+conteúdo rolável e ações visíveis. Tabs usam faixa horizontal com scroll-snap;
+a navegação por teclado revela a aba ativa sem mover o restante da página.
+Select usa chevron SVG de 16px, alinhado ao centro e com padding dos tokens.
+O consumidor deve agrupar tamanho de página e anterior/próxima no mesmo bloco.
+
+### Paginação e tabelas (prévia 1.1.0-preview.3)
+
+Pagination recebe page, pages, count, pageSize, onPageChange e onPageSizeChange.
+Agrupa contagem, tamanho da página e navegação; assume pelo menos uma página e
+bloqueia anterior/próxima nos limites. O consumidor mantém consulta/persistência.
+DataTable usa ícones SVG de ordenação com aria-sort e divisórias entre colunas.
+Botões, inclusive âncoras com ui-button, não usam sublinhado nos estados visuais.
+
+LoadingState (prévia 1.1.0-preview.4) combina Skeleton com status acessível, aria-busy e movimento reduzido. label, title e lines são opcionais. title serve para antecipar o título da tela enquanto seu código carrega.

@@ -28,7 +28,12 @@ export function Tabs({
   const activate = (index: number) => {
     if (items[index]?.disabled) return;
     setActive(index);
-    refs.current[index]?.focus();
+    refs.current[index]?.focus({ preventScroll: true });
+    refs.current[index]?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+      behavior: "instant",
+    });
   };
   const onKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
