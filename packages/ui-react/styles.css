@@ -1613,3 +1613,36 @@ a:not([class]):is(:hover, :focus-visible) {
   color: var(--wl-secondary);
   font-size: 0.875rem;
 }
+
+.wl-react-checkbox {
+  display: grid;
+  gap: var(--wl-space-2);
+}
+.wl-react-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: var(--wl-space-3);
+  min-height: 44px;
+  cursor: pointer;
+  width: fit-content;
+}
+.wl-react-checkbox input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--wl-accent);
+  cursor: inherit;
+}
+.wl-react-checkbox label:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.wl-react-checkbox small {
+  color: var(--wl-secondary);
+}
+.wl-react-checkbox .ui-error {
+  color: var(--wl-danger);
+}

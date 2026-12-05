@@ -54,3 +54,6 @@ export { Pagination } from "./Pagination";
 export type { PaginationProps } from "./Pagination";
 
 export type { LoadingStateProps } from "./feedback";
+
+export { Checkbox } from "./Checkbox";
+export type { CheckboxProps } from "./Checkbox";
