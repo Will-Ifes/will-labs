@@ -1313,3 +1313,137 @@
   color: var(--wl-danger);
   font-size: 13px;
 }
+
+.wl-react-action-trigger.ui-button {
+  min-width: 40px;
+  font-size: 24px;
+  text-decoration: none;
+}
+.wl-react-action-panel {
+  min-width: 220px;
+  padding: var(--wl-space-2);
+}
+.wl-react-action-panel button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--wl-space-3);
+  border-radius: var(--wl-radius-control);
+}
+.wl-react-action-panel [data-danger="true"] {
+  color: var(--wl-danger);
+}
+.wl-react-data-scroll {
+  max-height: 480px;
+  overflow: auto;
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-control);
+}
+.wl-react-data-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.wl-react-data-scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--wl-muted);
+  z-index: 1;
+}
+.wl-react-data-scroll th button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: var(--wl-space-2);
+}
+.wl-react-data-scroll td {
+  padding: var(--wl-space-3);
+  border-bottom: 1px solid var(--wl-border);
+}
+.wl-react-data-scroll tr[data-virtual="true"] {
+  height: 80px;
+}
+.wl-react-data-scroll tr[data-virtual="true"] .wl-react-cell-content {
+  max-height: 56px;
+  overflow: hidden;
+}
+.wl-react-data-scroll tbody tr {
+  cursor: pointer;
+}
+.wl-react-data-scroll tbody tr:hover {
+  background: var(--wl-muted);
+}
+.wl-react-table-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--wl-space-4);
+  margin-bottom: var(--wl-space-4);
+  flex-wrap: wrap;
+}
+.wl-react-table-tools label {
+  display: grid;
+  gap: var(--wl-space-2);
+  font-size: 0.8rem;
+}
+.wl-react-record-details {
+  display: grid;
+  gap: var(--wl-space-4);
+}
+.wl-react-record-details dt {
+  color: var(--wl-secondary);
+  font-size: 0.8rem;
+  margin-bottom: var(--wl-space-2);
+}
+.wl-react-record-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.wl-react-form-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.wl-react-select-control .ui-field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wl-react-select-control {
+  min-width: 120px;
+}
+.wl-react-select-trigger.ui-button {
+  padding-inline: var(--wl-space-4);
+  gap: var(--wl-space-4);
+}
+.ui-tag {
+  display: inline-flex;
+  gap: var(--wl-space-2);
+  padding: var(--wl-space-1) var(--wl-space-3);
+  border-color: transparent;
+  background: color-mix(in srgb, var(--wl-secondary) 10%, var(--wl-surface));
+  text-decoration: none;
+}
+.ui-tag[data-tone="warning"] {
+  background: color-mix(in srgb, var(--wl-warning) 12%, var(--wl-surface));
+}
+.ui-tag[data-tone="info"] {
+  background: color-mix(in srgb, var(--wl-info) 12%, var(--wl-surface));
+}
+.ui-tag[data-tone="success"] {
+  background: color-mix(in srgb, var(--wl-success) 12%, var(--wl-surface));
+}
+.ui-tag[data-tone="danger"] {
+  background: color-mix(in srgb, var(--wl-danger) 12%, var(--wl-surface));
+}
+.ui-button:focus-visible,
+.wl-react-data-scroll tr:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--wl-accent) 55%, var(--wl-surface));
+  outline-offset: 2px;
+  background-color: var(--wl-muted);
+}

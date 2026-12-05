@@ -13,6 +13,10 @@ export { Tabs } from "./Tabs";
 export type { TabItem } from "./Tabs";
 export { Code } from "./Code";
 export { Table } from "./Table";
+export { DataTable } from "./DataTable";
+export type { DataRow } from "./DataTable";
+export { ActionMenu } from "./ActionMenu";
+export type { ActionMenuItem } from "./ActionMenu";
 export type { TableRow } from "./Table";
 export { Banner } from "./Banner";
 export { Stepper } from "./Stepper";
@@ -31,6 +35,7 @@ export type { FloatingWidgetProps } from "./FloatingWidget";
 export type { PopoverProps } from "./overlays";
 export { Modal, Drawer, Popover, Dropdown, Tooltip } from "./overlays";
 export { Select, Multiselect } from "./selectors";
+export { SelectControl } from "./SelectControl";
 export type {
   SelectOption,
   SelectLoader,
