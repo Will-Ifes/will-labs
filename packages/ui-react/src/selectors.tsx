@@ -183,7 +183,18 @@ export function Select({
             placeholder
           )}
         </span>
-        <span aria-hidden="true">⌄</span>
+        <svg
+          className="wl-react-select-chevron"
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </Button>
       <ValidationMessage id={`${id}-message`} error={error} help={help} />
       <FloatingLayer

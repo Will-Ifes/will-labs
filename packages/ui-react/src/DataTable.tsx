@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ActionMenu, type ActionMenuItem } from "./ActionMenu";
 import { Drawer } from "./overlays";
 
@@ -18,6 +18,17 @@ export function DataTable({
   columns: string[];
   rows: DataRow[];
 }) {
+  const [mobile, setMobile] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 650px)").matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 650px)");
+    const update = () => setMobile(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const [sort, setSort] = useState<{
     column: number;
     descending: boolean;
@@ -49,7 +60,7 @@ export function DataTable({
       );
     return filtered;
   }, [rows, sort, filter]);
-  const virtual = visible.length > 50;
+  const virtual = !mobile && visible.length > 50;
   const start = virtual ? Math.max(0, Math.floor(scroll / 80) - 5) : 0;
   const end = virtual ? Math.min(visible.length, start + 18) : visible.length;
   const open = (row: DataRow) => {
@@ -80,113 +91,164 @@ export function DataTable({
         </label>
         <span>{visible.length} registros nesta página</span>
       </div>
-      <div
-        className="wl-react-data-scroll"
-        onScroll={(event) => setScroll(event.currentTarget.scrollTop)}
-      >
-        <table aria-label={label} aria-rowcount={visible.length + 1}>
-          <thead>
-            <tr>
-              {columns.map((column, index) => (
-                <th
-                  key={index}
-                  scope="col"
-                  aria-sort={
-                    sort?.column === index
-                      ? sort.descending
-                        ? "descending"
-                        : "ascending"
-                      : "none"
-                  }
-                >
-                  <button
-                    type="button"
-                    title="Ordenar nesta página"
-                    onClick={() =>
-                      setSort({
-                        column: index,
-                        descending:
-                          sort?.column === index ? !sort.descending : false,
-                      })
+      {mobile ? (
+        <section className="wl-react-data-cards" aria-label={label}>
+          {visible.map((row) => (
+            <article className="wl-react-data-card" key={row.id}>
+              <header>
+                <div className="wl-react-card-title">{row.cells[0]}</div>
+                <ActionMenu
+                  label={`Ações de ${row.search[0] || label}`}
+                  items={actions(row)}
+                />
+              </header>
+              <dl>
+                {columns.slice(1).map((column, index) => (
+                  <div key={index}>
+                    <dt>{column}</dt>
+                    <dd>{row.cells[index + 1] ?? "Não informado"}</dd>
+                  </div>
+                ))}
+              </dl>
+              <button
+                type="button"
+                className="ui-button ui-button--text"
+                onClick={() => open(row)}
+              >
+                Ver detalhes
+              </button>
+            </article>
+          ))}
+        </section>
+      ) : (
+        <div
+          className="wl-react-data-scroll"
+          onScroll={(event) => setScroll(event.currentTarget.scrollTop)}
+        >
+          <table aria-label={label} aria-rowcount={visible.length + 1}>
+            <thead>
+              <tr>
+                {columns.map((column, index) => (
+                  <th
+                    key={index}
+                    scope="col"
+                    aria-sort={
+                      sort?.column === index
+                        ? sort.descending
+                          ? "descending"
+                          : "ascending"
+                        : "none"
                     }
                   >
-                    {column}
-                    <span aria-hidden="true">
-                      {sort?.column === index
-                        ? sort.descending
-                          ? " ↓"
-                          : " ↑"
-                        : " ↕"}
-                    </span>
-                  </button>
-                </th>
-              ))}
-              <th scope="col">Ações</th>
-            </tr>
-          </thead>
-          <tbody>
-            {start > 0 && (
-              <tr aria-hidden="true">
-                <td
-                  aria-label="Espaço de linhas virtualizadas"
-                  colSpan={columns.length + 1}
-                  style={{ height: start * 80, padding: 0 }}
-                />
-              </tr>
-            )}
-            {visible.slice(start, end).map((row, index) => (
-              <tr
-                key={row.id}
-                aria-rowindex={start + index + 2}
-                tabIndex={0}
-                data-virtual={virtual}
-                onClick={(event) => {
-                  if (
-                    !(event.target as HTMLElement).closest(
-                      "a,button,input,select,textarea,summary",
-                    )
-                  )
-                    open(row);
-                }}
-                onKeyDown={(event) => {
-                  if (event.target !== event.currentTarget) return;
-                  if (event.key === "Enter") open(row);
-                  if (event.shiftKey && event.key === "F10") {
-                    event.preventDefault();
-                    const rect = event.currentTarget.getBoundingClientRect();
-                    setContext({ row, x: rect.left + 16, y: rect.top + 16 });
-                  }
-                }}
-                onContextMenu={(event) => {
-                  event.preventDefault();
-                  setContext({ row, x: event.clientX, y: event.clientY });
-                }}
-              >
-                {row.cells.map((cell, i) => (
-                  <td key={i}>
-                    <div className="wl-react-cell-content">{cell}</div>
-                  </td>
+                    <button
+                      type="button"
+                      title="Ordenar nesta página"
+                      onClick={() =>
+                        setSort({
+                          column: index,
+                          descending:
+                            sort?.column === index ? !sort.descending : false,
+                        })
+                      }
+                    >
+                      {column}
+                      <svg
+                        className="wl-react-sort-icon"
+                        aria-hidden="true"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {sort?.column === index ? (
+                          <path
+                            d={
+                              sort.descending
+                                ? "M12 4v16m-6-6 6 6 6-6"
+                                : "M12 20V4m-6 6 6-6 6 6"
+                            }
+                          />
+                        ) : (
+                          <>
+                            <path d="M8 20V4m-4 4 4-4 4 4" />
+                            <path d="M16 4v16m-4-4 4 4 4-4" />
+                          </>
+                        )}
+                      </svg>
+                    </button>
+                  </th>
                 ))}
-                <td>
-                  <ActionMenu
-                    label={`Ações de ${row.search[0] || label}`}
-                    items={actions(row)}
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {start > 0 && (
+                <tr aria-hidden="true">
+                  <td
+                    aria-label="Espaço de linhas virtualizadas"
+                    colSpan={columns.length + 1}
+                    style={{ height: start * 80, padding: 0 }}
                   />
-                </td>
-              </tr>
-            ))}
-            {end < visible.length && (
-              <tr aria-hidden="true">
-                <td
-                  aria-label="Espaço de linhas virtualizadas"
-                  colSpan={columns.length + 1}
-                  style={{ height: (visible.length - end) * 80, padding: 0 }}
-                />
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+                </tr>
+              )}
+              {visible.slice(start, end).map((row, index) => (
+                <tr
+                  key={row.id}
+                  aria-rowindex={start + index + 2}
+                  tabIndex={0}
+                  data-virtual={virtual}
+                  onClick={(event) => {
+                    if (
+                      !(event.target as HTMLElement).closest(
+                        "a,button,input,select,textarea,summary",
+                      )
+                    )
+                      open(row);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    if (event.key === "Enter") open(row);
+                    if (event.shiftKey && event.key === "F10") {
+                      event.preventDefault();
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      setContext({ row, x: rect.left + 16, y: rect.top + 16 });
+                    }
+                  }}
+                  onContextMenu={(event) => {
+                    event.preventDefault();
+                    setContext({ row, x: event.clientX, y: event.clientY });
+                  }}
+                >
+                  {row.cells.map((cell, i) => (
+                    <td key={i}>
+                      <div className="wl-react-cell-content">{cell}</div>
+                    </td>
+                  ))}
+                  <td>
+                    <ActionMenu
+                      label={`Ações de ${row.search[0] || label}`}
+                      items={actions(row)}
+                    />
+                  </td>
+                </tr>
+              ))}
+              {end < visible.length && (
+                <tr aria-hidden="true">
+                  <td
+                    aria-label="Espaço de linhas virtualizadas"
+                    colSpan={columns.length + 1}
+                    style={{ height: (visible.length - end) * 80, padding: 0 }}
+                  />
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
       {context && (
         <ActionMenu
           label="Ações do registro"
@@ -200,6 +262,23 @@ export function DataTable({
         onClose={() => setSelected(null)}
         title={`Detalhes · ${label}`}
         triggerRef={trigger}
+        footer={
+          selected?.actions?.length ? (
+            <div className="wl-react-detail-actions">
+              {selected.actions.map((action) => (
+                <button
+                  className="ui-button ui-button--outline"
+                  type="button"
+                  key={action.id}
+                  disabled={action.disabled}
+                  onClick={action.onSelect}
+                >
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          ) : undefined
+        }
       >
         {selected &&
           (selected.details ?? (

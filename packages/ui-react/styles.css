@@ -1355,7 +1355,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  padding: var(--wl-space-2);
+  padding: var(--wl-space-1) 0;
 }
 .wl-react-data-scroll td {
   padding: var(--wl-space-3);
@@ -1446,4 +1446,170 @@
   outline: 2px solid color-mix(in srgb, var(--wl-accent) 55%, var(--wl-surface));
   outline-offset: 2px;
   background-color: var(--wl-muted);
+}
+
+.wl-react-select-trigger.ui-button {
+  align-items: center;
+}
+.wl-react-select-chevron {
+  display: block;
+  flex: 0 0 16px;
+  align-self: center;
+}
+.wl-react-select-trigger > span:first-child {
+  flex: 1;
+}
+.wl-react-data-cards {
+  display: grid;
+  gap: var(--wl-space-4);
+}
+.wl-react-data-card {
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-control);
+  padding: var(--wl-space-4);
+  background: var(--wl-surface);
+}
+.wl-react-data-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wl-space-3);
+}
+.wl-react-card-title {
+  border: 0;
+  background: transparent;
+  color: var(--wl-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  padding: var(--wl-space-2) 0;
+}
+.wl-react-data-card dl {
+  display: grid;
+  gap: var(--wl-space-3);
+  margin-block: var(--wl-space-4);
+}
+.wl-react-data-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--wl-space-4);
+}
+.wl-react-data-card dt {
+  color: var(--wl-secondary);
+}
+.wl-react-data-card dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.wl-react-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wl-space-2);
+}
+@media (max-width: 650px) {
+  .wl-react-dialog.wl-react-dialog {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    margin: 0;
+    border-radius: var(--wl-radius-control) var(--wl-radius-control) 0 0;
+  }
+  .wl-react-dialog-layout {
+    max-height: 92dvh;
+  }
+  .wl-react-dialog footer {
+    padding-bottom: max(var(--wl-space-4), env(safe-area-inset-bottom));
+  }
+  .ui-tabs [role="tablist"] {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+  .ui-tabs [role="tab"] {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+.wl-react-data-scroll :is(th, td):not(:last-child) {
+  border-inline-end: 1px solid var(--wl-border);
+}
+.wl-react-data-scroll th button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wl-space-2);
+  text-align: start;
+}
+.wl-react-sort-icon {
+  flex: 0 0 18px;
+  opacity: 0.65;
+}
+.wl-react-data-scroll th[aria-sort="ascending"] .wl-react-sort-icon,
+.wl-react-data-scroll th[aria-sort="descending"] .wl-react-sort-icon {
+  opacity: 1;
+  color: var(--wl-accent);
+}
+.wl-react-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--wl-space-4);
+  flex-wrap: wrap;
+  padding-top: var(--wl-space-4);
+  margin-top: var(--wl-space-4);
+  border-top: 1px solid var(--wl-border);
+}
+.wl-react-pagination-count {
+  color: var(--wl-secondary);
+  font-size: 0.875rem;
+}
+.wl-react-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--wl-space-2);
+}
+.wl-react-pagination .ui-button {
+  white-space: nowrap;
+}
+.wl-react-pagination-controls > .ui-button {
+  min-width: 44px;
+  padding: var(--wl-space-2);
+}
+@media (max-width: 650px) {
+  .wl-react-pagination {
+    justify-content: center;
+    gap: var(--wl-space-3);
+  }
+  .wl-react-pagination-count {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+.ui-button,
+.ui-button:is(:hover, :active, :focus-visible),
+a:not([class]),
+a:not([class]):is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.wl-react-loading-state {
+  display: grid;
+  gap: var(--wl-space-4);
+  width: 100%;
+  padding-block: var(--wl-space-4);
+}
+.wl-react-loading-state .wl-react-skeleton {
+  width: 100%;
+  max-width: none;
+  min-height: 160px;
+}
+.wl-react-loading-label {
+  color: var(--wl-secondary);
+  font-size: 0.875rem;
 }

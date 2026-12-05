@@ -45,3 +45,27 @@ export function Skeleton({ lines = 3 }: { lines?: number }) {
     </div>
   );
 }
+
+export type LoadingStateProps = {
+  label?: string;
+  title?: string;
+  lines?: number;
+};
+export function LoadingState({
+  label = "Carregando informações…",
+  title,
+  lines = 5,
+}: LoadingStateProps) {
+  return (
+    <section
+      className="wl-react-loading-state"
+      role="status"
+      aria-label={label}
+      aria-busy="true"
+    >
+      {title && <h1>{title}</h1>}
+      <span className="wl-react-loading-label">{label}</span>
+      <Skeleton lines={lines} />
+    </section>
+  );
+}
