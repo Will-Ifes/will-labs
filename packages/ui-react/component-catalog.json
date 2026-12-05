@@ -114,7 +114,8 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "contentEditable",
@@ -1740,19 +1741,22 @@
             "name": "variant",
             "required": false,
             "type": "ButtonVariant",
-            "event": false
+            "event": false,
+            "default": "primary"
           },
           {
             "name": "size",
             "required": false,
             "type": "ButtonSize",
-            "event": false
+            "event": false,
+            "default": "medium"
           },
           {
             "name": "loading",
             "required": false,
             "type": "boolean",
-            "event": false
+            "event": false,
+            "default": false
           },
           {
             "name": "ref",
@@ -1774,7 +1778,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "IconButton",
@@ -1896,7 +1902,8 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "contentEditable",
@@ -3528,7 +3535,8 @@
             "name": "icon",
             "required": false,
             "type": "ReactNode",
-            "event": false
+            "event": false,
+            "default": "×"
           },
           {
             "name": "ref",
@@ -3550,7 +3558,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Surface",
@@ -3606,7 +3616,8 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "contentEditable",
@@ -5232,7 +5243,8 @@
             "name": "variant",
             "required": false,
             "type": "\"content\" | \"structured\"",
-            "event": false
+            "event": false,
+            "default": "content"
           }
         ]
       },
@@ -5242,7 +5254,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "TextField",
@@ -5358,7 +5372,8 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "contentEditable",
@@ -7116,7 +7131,8 @@
             "name": "size",
             "required": false,
             "type": "ButtonSize",
-            "event": false
+            "event": false,
+            "default": "medium"
           },
           {
             "name": "ref",
@@ -7138,7 +7154,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Divider",
@@ -7162,7 +7180,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Tag",
@@ -7182,7 +7202,8 @@
             "name": "tone",
             "required": false,
             "type": "\"danger\" | \"neutral\" | \"info\" | \"success\" | \"warning\"",
-            "event": false
+            "event": false,
+            "default": "neutral"
           },
           {
             "name": "avatar",
@@ -7204,7 +7225,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Switch",
@@ -7240,7 +7263,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Tabs",
@@ -7260,13 +7285,15 @@
             "name": "label",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Seções"
           },
           {
             "name": "defaultTab",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 0
           }
         ]
       },
@@ -7276,7 +7303,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Code",
@@ -7296,7 +7325,8 @@
             "name": "language",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "text"
           }
         ]
       },
@@ -7306,7 +7336,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Table",
@@ -7338,7 +7370,8 @@
             "name": "initialPageSize",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 3
           },
           {
             "name": "pageSizes",
@@ -7354,7 +7387,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "DataTable",
@@ -7390,7 +7425,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "ActionMenu",
@@ -7416,7 +7453,8 @@
             "name": "trigger",
             "required": false,
             "type": "ReactNode",
-            "event": false
+            "event": false,
+            "default": "⋮"
           },
           {
             "name": "point",
@@ -7438,7 +7476,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Banner",
@@ -7464,7 +7504,8 @@
             "name": "kind",
             "required": false,
             "type": "\"danger\" | \"info\" | \"success\" | \"warning\"",
-            "event": false
+            "event": false,
+            "default": "info"
           }
         ]
       },
@@ -7474,7 +7515,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Stepper",
@@ -7500,7 +7543,8 @@
             "name": "label",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Etapas"
           }
         ]
       },
@@ -7510,7 +7554,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Wizard",
@@ -7546,7 +7592,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "LabPage",
@@ -7612,7 +7660,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "TextareaField",
@@ -7758,7 +7808,8 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "contentEditable",
@@ -9412,7 +9463,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "NumberField",
@@ -11262,7 +11315,8 @@
             "name": "step",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 1
           },
           {
             "name": "help",
@@ -11284,7 +11338,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "EmptyState",
@@ -11316,7 +11372,8 @@
             "name": "variant",
             "required": false,
             "type": "\"search\" | \"error\" | \"default\"",
-            "event": false
+            "event": false,
+            "default": "default"
           }
         ]
       },
@@ -11326,7 +11383,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Progress",
@@ -11352,7 +11411,8 @@
             "name": "max",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 100
           }
         ]
       },
@@ -11362,7 +11422,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "FloatingLayer",
@@ -11400,13 +11462,15 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "role",
             "required": false,
             "type": "\"dialog\" | \"group\" | \"listbox\" | \"menu\" | \"tooltip\"",
-            "event": false
+            "event": false,
+            "default": "dialog"
           },
           {
             "name": "label",
@@ -11424,25 +11488,29 @@
             "name": "placement",
             "required": false,
             "type": "\"auto\" | \"top\" | \"bottom\" | \"left\" | \"right\"",
-            "event": false
+            "event": false,
+            "default": "bottom"
           },
           {
             "name": "initialFocus",
             "required": false,
             "type": "boolean",
-            "event": false
+            "event": false,
+            "default": false
           },
           {
             "name": "align",
             "required": false,
             "type": "\"start\" | \"center\" | \"end\"",
-            "event": false
+            "event": false,
+            "default": "start"
           },
           {
             "name": "minWidth",
             "required": false,
             "type": "boolean",
-            "event": false
+            "event": false,
+            "default": false
           },
           {
             "name": "style",
@@ -11458,7 +11526,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "FloatingWidget",
@@ -11490,13 +11560,15 @@
             "name": "icon",
             "required": false,
             "type": "ReactNode",
-            "event": false
+            "event": false,
+            "default": "?"
           },
           {
             "name": "position",
             "required": false,
             "type": "\"bottom-right\" | \"bottom-left\" | \"top-right\" | \"top-left\"",
-            "event": false
+            "event": false,
+            "default": "bottom-right"
           },
           {
             "name": "notificationCount",
@@ -11514,7 +11586,8 @@
             "name": "defaultOpen",
             "required": false,
             "type": "boolean",
-            "event": false
+            "event": false,
+            "default": false
           },
           {
             "name": "onOpenChange",
@@ -11530,7 +11603,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Modal",
@@ -11584,7 +11659,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Drawer",
@@ -11638,7 +11715,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Popover",
@@ -11670,19 +11749,22 @@
             "name": "placement",
             "required": false,
             "type": "\"auto\" | \"top\" | \"bottom\" | \"left\" | \"right\"",
-            "event": false
+            "event": false,
+            "default": "auto"
           },
           {
             "name": "align",
             "required": false,
             "type": "\"start\" | \"center\" | \"end\"",
-            "event": false
+            "event": false,
+            "default": "start"
           },
           {
             "name": "triggerVariant",
             "required": false,
             "type": "ButtonVariant",
-            "event": false
+            "event": false,
+            "default": "outline"
           },
           {
             "name": "action",
@@ -11704,7 +11786,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Dropdown",
@@ -11740,7 +11824,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Tooltip",
@@ -11770,7 +11856,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Select",
@@ -11814,19 +11902,22 @@
             "name": "placeholder",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Selecione"
           },
           {
             "name": "size",
             "required": false,
             "type": "\"small\" | \"medium\" | \"large\"",
-            "event": false
+            "event": false,
+            "default": "medium"
           },
           {
             "name": "disabled",
             "required": false,
             "type": "boolean",
-            "event": false
+            "event": false,
+            "default": false
           },
           {
             "name": "help",
@@ -11848,7 +11939,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Multiselect",
@@ -11892,7 +11985,8 @@
             "name": "pageSize",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 8
           },
           {
             "name": "maxVisibleTags",
@@ -11910,7 +12004,8 @@
             "name": "display",
             "required": false,
             "type": "\"summary\" | \"tags\"",
-            "event": false
+            "event": false,
+            "default": "summary"
           },
           {
             "name": "help",
@@ -11928,7 +12023,8 @@
             "name": "disabled",
             "required": false,
             "type": "boolean",
-            "event": false
+            "event": false,
+            "default": false
           }
         ]
       },
@@ -11938,7 +12034,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "SelectControl",
@@ -13672,7 +13770,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "FieldLabel",
@@ -13708,7 +13808,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "ValidationMessage",
@@ -13744,7 +13846,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "DateField",
@@ -13776,19 +13880,22 @@
             "name": "min",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "1900-01-01"
           },
           {
             "name": "max",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "2100-12-31"
           },
           {
             "name": "help",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Digite dd/mm/aaaa ou escolha no calendário."
           },
           {
             "name": "error",
@@ -13804,7 +13911,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "TimeField",
@@ -13836,25 +13945,29 @@
             "name": "min",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "00:00"
           },
           {
             "name": "max",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "23:59"
           },
           {
             "name": "stepMinutes",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 15
           },
           {
             "name": "help",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Use HH:MM no formato de 24 horas."
           },
           {
             "name": "error",
@@ -13870,7 +13983,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "FileUpload",
@@ -13884,7 +13999,8 @@
             "name": "label",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Imagem"
           },
           {
             "name": "accept",
@@ -13912,7 +14028,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Toast",
@@ -13944,7 +14062,8 @@
             "name": "kind",
             "required": false,
             "type": "\"danger\" | \"info\" | \"success\" | \"warning\"",
-            "event": false
+            "event": false,
+            "default": "info"
           },
           {
             "name": "onClose",
@@ -13956,7 +14075,8 @@
             "name": "duration",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 4000
           }
         ]
       },
@@ -13966,7 +14086,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Skeleton",
@@ -13980,7 +14102,8 @@
             "name": "lines",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 3
           }
         ]
       },
@@ -13990,7 +14113,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "LoadingState",
@@ -14004,7 +14129,8 @@
             "name": "label",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": "Carregando informações…"
           },
           {
             "name": "title",
@@ -14016,7 +14142,8 @@
             "name": "lines",
             "required": false,
             "type": "number",
-            "event": false
+            "event": false,
+            "default": 5
           }
         ]
       },
@@ -14026,7 +14153,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "ContextMenu",
@@ -14068,7 +14197,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Avatar",
@@ -14088,7 +14219,8 @@
             "name": "size",
             "required": false,
             "type": "\"small\" | \"medium\" | \"large\"",
-            "event": false
+            "event": false,
+            "default": "medium"
           }
         ]
       },
@@ -14098,7 +14230,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "ImageFigure",
@@ -14134,7 +14268,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Carousel",
@@ -14164,7 +14300,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Diagram",
@@ -14200,7 +14338,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Comparison",
@@ -14230,7 +14370,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Pagination",
@@ -14284,7 +14426,9 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
-      }
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     },
     {
       "id": "Checkbox",
@@ -14400,7 +14544,8 @@
             "name": "className",
             "required": false,
             "type": "string",
-            "event": false
+            "event": false,
+            "default": ""
           },
           {
             "name": "contentEditable",
@@ -16168,6 +16313,41 @@
         "accessibility": "requires behavioral evidence",
         "responsive": "requires behavioral evidence",
         "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "curated",
+      "design": {
+        "category": "forms",
+        "purpose": "Binary selection with native form semantics and a consistently spaced label.",
+        "variants": ["native binary checkbox"],
+        "states": [
+          "unchecked",
+          "checked",
+          "disabled",
+          "invalid",
+          "required",
+          "keyboard focus"
+        ],
+        "tokens": [
+          "--wl-space-2",
+          "--wl-space-3",
+          "--wl-accent",
+          "--wl-secondary",
+          "--wl-danger"
+        ],
+        "examples": [
+          "<Checkbox label=\"Compartilhar\" name=\"shared\" value=\"true\" />"
+        ],
+        "accessibility": "Native checkbox, associated label, merged descriptions and invalid state; no claim of complete WCAG certification.",
+        "responsive": "Wrapping text, 20px input and minimum 44px label interaction height.",
+        "limitations": ["No indeterminate/tri-state API in this version."],
+        "tests": [
+          "test/Checkbox.test.tsx: form value/label/descriptions and disabled change prevention"
+        ],
+        "documentation": "README.md#checkbox",
+        "compatibility": "New optional export in 1.1.0-preview.5; existing exports preserved.",
+        "changes": [
+          "Original Will Labs implementation; no external UI primitive."
+        ]
       }
     }
   ],
@@ -16313,5 +16493,6 @@
   "schema": 1,
   "package": "@will-labs/ui-react",
   "version": "1.1.0-preview.5",
-  "sourceCommit": "651386f2c78d5cb129ad7dba372a38dde2d412cd"
+  "sourceCommit": "cbdbfd523d28035f1b14691c3290e2241d168561",
+  "metadataDigest": "8451f8bdb974d5ebd00377711f2b731901925448eafadda3ff9e00b007120758"
 }

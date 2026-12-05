@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "profile": "will-labs",
+  "sourceRoots": [
+    "packages/ui-react/src",
+    "apps/site/src",
+    "apps/web/src"
+  ],
+  "libraryRoots": [
+    "packages/ui-react/src"
+  ],
+  "exclude": [
+    "legacy",
+    "tooling",
+    ".agents",
+    ".claude",
+    ".codex",
+    "node_modules",
+    "dist"
+  ],
+  "library": {
+    "path": ".",
+    "package": "@will-labs/ui-react",
+    "version": "1.1.0-preview.5",
+    "catalogCommand": "catalog",
+    "sourceCommit": "cbdbfd523d28035f1b14691c3290e2241d168561",
+    "catalogSha256": "96648f197cf7bb156eb77243e1a4f639b06d2896bbda193427b559100aa9dad1"
+  },
+  "baseline": ".will-labs/ui-baseline.json"
+}

@@ -9,6 +9,8 @@ pastas ou arquivos inteiros (fixtures de teste, legado) vão em `.saas-audit-ign
 import argparse, re, subprocess, sys
 from fnmatch import fnmatch
 from pathlib import Path
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
 
 SKIP_DIRS = {'.git', 'node_modules', 'dist', 'build', '.next', 'coverage', 'vendor', '.venv', 'venv', '__pycache__', '.turbo', '.worktrees'}
 TEXT_EXT = {'.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.py', '.cs', '.java', '.go', '.rb', '.php', '.sql', '.prisma',

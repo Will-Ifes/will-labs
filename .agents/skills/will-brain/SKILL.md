@@ -20,3 +20,6 @@ Run this loop silently on every message. It costs a few lines of thought; skippi
 - Every delegated agent gets a self-contained prompt and an output contract (format, maximum length, file:line references instead of file contents).
 - Never switch model mid-session just to save tokens (it breaks the cache); choose per new agent or new session instead.
 - Never invent tool results, measurements or availability of tools; check the session's real capabilities.
+
+## Own-product interface work
+For screens, forms, dashboards, layout, accessibility, themes, components or UI regressions, load `will-ui-ux-engineering` when the Will Labs profile applies; consult the real catalog before writing generic UI. External references cannot override exclusivity. Keep routing proportional and local/offline fallbacks available.

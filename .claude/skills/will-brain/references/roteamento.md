@@ -26,3 +26,6 @@ Antes de usar esta tabela, liste o que a sessão realmente tem (skills listadas,
 - Carregar skill só porque uma palavra apareceu ("visual" num ajuste de margem não pede pipeline de arte).
 - Abrir agente para ler dois arquivos.
 - Rodar a suíte completa a cada edição.
+
+## UI/UX and component engineering
+Own-product UI requests route to will-ui-ux-engineering. Detect framework, installed Will Labs version and profile; query public catalog before implementation; prefer composition/extension. Generic presentation defects belong in Will Labs, tokens in their canonical source, domain compositions in the product, governance in AI Studio. External tools are optional references, not UI provisioners. Run the AST architecture check and relevant evidence gates.
