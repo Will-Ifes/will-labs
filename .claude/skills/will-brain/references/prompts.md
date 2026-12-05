@@ -43,3 +43,6 @@ Próximo passo: <…>
 Verificações pendentes: <comandos>
 Sessão recomendada: modelo <…>, esforço <…>
 ```
+
+## UI/UX review prompt (Codex and Claude)
+Given the user acceptance criteria, Will Labs profile, catalog query and diff: identify correction owner; check public props/events/states, composition, tokens, mobile/keyboard/zoom, performance and consumer compatibility. Return only verified blockers with file:line and evidence, then pending checks; do not invent scores, prototype facts or integration status. Keep context scoped to the affected component/view.

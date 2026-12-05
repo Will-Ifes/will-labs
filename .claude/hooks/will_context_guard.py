@@ -8,6 +8,10 @@ Janela: WILL_CONTEXT_WINDOW, CLAUDE_CODE_MAX_CONTEXT_TOKENS, ou 200000; se o uso
 """
 import json, os, sys, tempfile
 from pathlib import Path
+try:
+    if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 WARN, CLOSE, MANY_TURNS = 0.55, 0.70, 60
 

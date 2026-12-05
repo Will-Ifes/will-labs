@@ -1,0 +1,137 @@
+[
+  {
+    "id": "ui-ux-pro-max",
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "license": "MIT",
+    "purpose": "design intelligence",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "local catalog and engineering principles",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f"
+  },
+  {
+    "id": "stitch",
+    "source": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "purpose": "optional concepts and design references",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "local sketches and Will Labs compositions",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a"
+  },
+  {
+    "id": "impeccable",
+    "source": "https://github.com/pbakaus/impeccable",
+    "license": "Apache-2.0",
+    "purpose": "design critique",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "local heuristic review",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "fd00b34ef636a3b69b82e500b18370664dc9274e"
+  },
+  {
+    "id": "figma",
+    "source": "https://developers.figma.com/docs/figma-mcp-server/",
+    "license": "service terms; verify seat and limits",
+    "purpose": "design/token reference",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "local library and screenshots",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05"
+  },
+  {
+    "id": "openai-frontend",
+    "source": "https://github.com/openai/skills",
+    "license": "unverified",
+    "purpose": "optional frontend direction",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "Will UI/UX Engineering",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+    "id": "vercel-guidelines",
+    "source": "https://github.com/vercel-labs/web-interface-guidelines",
+    "license": "MIT",
+    "purpose": "web quality reference",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "local interaction checklist",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "434b7f91364665f2f733b310ec54809bf8f37937"
+  },
+  {
+    "id": "playwright",
+    "source": "https://github.com/microsoft/playwright-mcp",
+    "license": "Apache-2.0",
+    "purpose": "browser automation; Test and MCP have separate setup",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "existing Playwright Test or manual browser",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "1c3292069e5e04b6f206734eaa64464c6fc10cea"
+  },
+  {
+    "id": "typescript-ast",
+    "source": "https://github.com/microsoft/TypeScript",
+    "license": "Apache-2.0",
+    "purpose": "local syntax and public-contract discovery",
+    "cost": "No service calls by AI Studio; local tools free, hosted quotas/seat/API pricing require separate verification",
+    "status": "cataloged",
+    "fallback": "blocked AST audit; manual review cannot claim automatic pass",
+    "restrictions": [
+      "No UI provisioning from external registries",
+      "No private uploads without explicit authorization",
+      "No global install or paid usage by default",
+      "Generated code is untrusted design reference"
+    ],
+    "verifiedOn": "2026-12-05",
+    "sourceCommit": "7141cc0b494f07bdb0171029644c51ac451e267f"
+  }
+]

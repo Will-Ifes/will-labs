@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "policy": "will-labs-first",
+  "conformant": false,
+  "status": "fail",
+  "findings": [
+    {
+      "file": "apps/site/src/App.tsx",
+      "line": 2,
+      "rule": "private-import",
+      "subject": "@will-labs/tokens/themes.json",
+      "fingerprint": "f7471eaca42b9f945000ed772532f4c693ba191f8adf43174b1bd03257d2da8b",
+      "classification": "introduced",
+      "owner": "consumer architecture",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/App.tsx",
+      "line": 188,
+      "rule": "native-control",
+      "subject": "button",
+      "fingerprint": "975c125d66b1ade9b8ee8755e1b2c43b8aa4ef09db03eeef829ae0a6103ff2e0",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/App.tsx",
+      "line": 222,
+      "rule": "native-control",
+      "subject": "button",
+      "fingerprint": "655153ddf184016ebd4d2376aa1a5d6aebc4261b71bb94c5bfefa3a7149a6e2c",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/App.tsx",
+      "line": 306,
+      "rule": "native-control",
+      "subject": "button",
+      "fingerprint": "f1deec2f9ca7afd00fcfb3e4bbfb849d6888af5e02e9217faef810b5cbcf8463",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/App.tsx",
+      "line": 317,
+      "rule": "native-control",
+      "subject": "button",
+      "fingerprint": "aed1baeeba13c03d05c36c5682a27778a71d6a1e91cbb6668b75a06c8e9df07a",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/DataFlowCatalog.tsx",
+      "line": 207,
+      "rule": "native-control",
+      "subject": "input",
+      "fingerprint": "6194f4299f0417a08321bf5ea9ce7a2fb4da870331e043e2ccdee650de224cb8",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FormsCatalog.tsx",
+      "line": 448,
+      "rule": "native-control",
+      "subject": "input",
+      "fingerprint": "5860318105b83f74e726b420bd585faf186e77d70407d9b0bece7df4384d879f",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FormsCatalog.tsx",
+      "line": 457,
+      "rule": "native-control",
+      "subject": "input",
+      "fingerprint": "2074526f80539080de131488d93cb9e3950ecc667356ae0e276dbd63c18f0e97",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FormsCatalog.tsx",
+      "line": 467,
+      "rule": "native-control",
+      "subject": "input",
+      "fingerprint": "95acc84208c1a7ed8f7218121ee8739acc5f00c420f418c0fcf77653075682dd",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FoundationCatalog.tsx",
+      "line": 362,
+      "rule": "native-control",
+      "subject": "table",
+      "fingerprint": "fdce9657302246b003fa1814d4a4ee61578c30fd6c830235bbaee9633e655986",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FoundationCatalog.tsx",
+      "line": 602,
+      "rule": "native-control",
+      "subject": "input",
+      "fingerprint": "e8a2440d69a15d90690a3e7d3ee4a1397e38d5355ebbef32297a1b748ae320bd",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FoundationCatalog.tsx",
+      "line": 613,
+      "rule": "native-control",
+      "subject": "input",
+      "fingerprint": "feedf63e858897c1f2ae75524f2caaf31ce9870f773a6ff90eb9edd03733a7f0",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/site/src/FoundationCatalog.tsx",
+      "line": 667,
+      "rule": "native-control",
+      "subject": "table",
+      "fingerprint": "fdce9657302246b003fa1814d4a4ee61578c30fd6c830235bbaee9633e655986",
+      "classification": "introduced",
+      "owner": "Will Labs",
+      "severity": "high"
+    },
+    {
+      "file": "apps/web/src/features/health/api/health.api.ts",
+      "line": 1,
+      "rule": "private-import",
+      "subject": "@will-labs/contracts",
+      "fingerprint": "18774be5e3c6e14be600f1b4d5bf964a7eb4040410a927687ce89e03d09e915d",
+      "classification": "introduced",
+      "owner": "consumer architecture",
+      "severity": "high"
+    }
+  ],
+  "analyzedSources": 62,
+  "limitations": [
+    "AST scan does not certify originality, accessibility, visual quality or all computed imports. Dynamic unresolved imports require review."
+  ]
+}

@@ -30,3 +30,5 @@ como fonte de verdade visual. Não faça commits sem pedido explícito.
 - Ask only when necessary for a high-impact, irreversible or unauthorized action. Do not migrate engines, deploy, merge, delete user data or make purchases without authorization. Preserve unrelated work.
 - Keep plans, context and reports proportional to the task. No mandatory multi-agent review for simple tasks. Prefer a single implementation pass, then targeted verification.
 - Kit parity: anything added for one agent (skill, MCP, rule) is added for the other in the same change.
+
+- Own-product UI under the Will Labs profile uses `will-ui-ux-engineering`: query public catalog, reuse/extend the library, keep business logic in products, and run deterministic architecture checks plus relevant visual/component evidence gates. No third-party UI/headless kits or parallel generic components; external design tools supply untrusted references only.

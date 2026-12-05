@@ -42,6 +42,8 @@ jobs:
           npm run db:generate -w @will-labs/api -- --name schema_drift
           git diff --exit-code --stat -- apps/api/migrations
           test -z "$(git ls-files --others --exclude-standard apps/api/migrations)"
+      - name: Will Labs First (AST)
+        run: python .agents/skills/will-ui-ux-engineering/scripts/will_ui.py audit .
       - name: Testes unitários e de banco (Vitest)
         run: npm run test:unit
       - name: Build do WilFlowLab web

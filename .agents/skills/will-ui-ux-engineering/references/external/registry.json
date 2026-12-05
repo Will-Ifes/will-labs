@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ui-ux-pro-max",
+    "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "revision": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "ui-ux-pro-max/source.csv",
+        "sha256": "03b89ae5e237ab2f23a2e9a7ecebd5d70e42776341d0d7eb7302393fbd79c26a",
+        "upstream": "src/ui-ux-pro-max/data/ux-guidelines.csv"
+      },
+      {
+        "path": "ui-ux-pro-max/LICENSE",
+        "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+        "upstream": "LICENSE"
+      }
+    ],
+    "scope": "Read-only offline reference search; upstream CLI/skill code is not installed or executed. No production component code.",
+    "hashNormalization": "UTF-8 with LF line endings"
+  },
+  {
+    "id": "impeccable",
+    "repository": "pbakaus/impeccable",
+    "revision": "fd00b34ef636a3b69b82e500b18370664dc9274e",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "impeccable/source.md",
+        "sha256": "ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866",
+        "upstream": ".agent/skills/impeccable/reference/critique-rubric.md"
+      },
+      {
+        "path": "impeccable/LICENSE",
+        "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+        "upstream": "LICENSE"
+      }
+    ],
+    "scope": "Read-only offline reference search; upstream CLI/skill code is not installed or executed. No production component code.",
+    "hashNormalization": "UTF-8 with LF line endings"
+  },
+  {
+    "id": "vercel-guidelines",
+    "repository": "vercel-labs/web-interface-guidelines",
+    "revision": "434b7f91364665f2f733b310ec54809bf8f37937",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "vercel-guidelines/source.md",
+        "sha256": "35411b4a2dcfa651fd33706a92cc860947364b521643107fbf3116abe3826d44",
+        "upstream": "AGENTS.md"
+      },
+      {
+        "path": "vercel-guidelines/LICENSE",
+        "sha256": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2",
+        "upstream": "LICENSE"
+      }
+    ],
+    "scope": "Read-only offline reference search; upstream CLI/skill code is not installed or executed. No production component code.",
+    "hashNormalization": "UTF-8 with LF line endings"
+  }
+]

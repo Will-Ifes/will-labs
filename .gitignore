@@ -15,3 +15,11 @@ apps/site/dist/
 
 apps/web/dist/
 apps/api/.data/
+
+.local/
+
+__pycache__/
+
+*.pyc
+
+/dist/

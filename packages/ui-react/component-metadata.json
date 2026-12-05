@@ -1,0 +1,34 @@
+{
+  "Checkbox": {
+    "category": "forms",
+    "purpose": "Binary selection with native form semantics and a consistently spaced label.",
+    "variants": ["native binary checkbox"],
+    "states": [
+      "unchecked",
+      "checked",
+      "disabled",
+      "invalid",
+      "required",
+      "keyboard focus"
+    ],
+    "tokens": [
+      "--wl-space-2",
+      "--wl-space-3",
+      "--wl-accent",
+      "--wl-secondary",
+      "--wl-danger"
+    ],
+    "examples": [
+      "<Checkbox label=\"Compartilhar\" name=\"shared\" value=\"true\" />"
+    ],
+    "accessibility": "Native checkbox, associated label, merged descriptions and invalid state; no claim of complete WCAG certification.",
+    "responsive": "Wrapping text, 20px input and minimum 44px label interaction height.",
+    "limitations": ["No indeterminate/tri-state API in this version."],
+    "tests": [
+      "test/Checkbox.test.tsx: form value/label/descriptions and disabled change prevention"
+    ],
+    "documentation": "README.md#checkbox",
+    "compatibility": "New optional export in 1.1.0-preview.5; existing exports preserved.",
+    "changes": ["Original Will Labs implementation; no external UI primitive."]
+  }
+}

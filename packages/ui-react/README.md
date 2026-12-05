@@ -75,3 +75,22 @@ DataTable usa ícones SVG de ordenação com aria-sort e divisórias entre colun
 Botões, inclusive âncoras com ui-button, não usam sublinhado nos estados visuais.
 
 LoadingState (prévia 1.1.0-preview.4) combina Skeleton com status acessível, aria-busy e movimento reduzido. label, title e lines são opcionais. title serve para antecipar o título da tela enquanto seu código carrega.
+
+### Checkbox
+
+`Checkbox` (1.1.0-preview.5) exige `label`. Herda os atributos públicos de input,
+exceto type/children; aceita `checked` + `onChange` ou `defaultChecked`, name,
+value, disabled, required, help, error e ref. Controla o valor somente quando o
+consumidor fornece checked; não contém regras de compartilhamento ou de produto.
+Semântica nativa, label associado, descrições combinadas e estado de erro.
+O alvo do label tem pelo menos 44px; a seleção binária não tem indeterminate.
+Teste unitário em test/Checkbox.test.tsx e integração por teclado no Wert Flow.
+
+### Catálogo público
+
+`@will-labs/ui-react/catalog.json` contém contratos derivados de TypeScript,
+versão, commit e digest das fontes. Valores padrão literais são extraídos do
+código. Metadados de design curados são separados dos tipos; componentes antigos
+sem curadoria ficam explicitamente parciais. Tipos não certificam acessibilidade,
+responsividade ou qualidade visual. Não editar o catálogo para encobrir uma API:
+regenere com o comando catalog do AI Studio e valide o pacote/consumidor.

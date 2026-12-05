@@ -11,6 +11,15 @@ export default defineConfig({
   test: {
     projects: [
       {
+        plugins: [react()],
+        test: {
+          ...shared,
+          name: "ui-react",
+          root: "packages/ui-react",
+          environment: "jsdom",
+        },
+      },
+      {
         test: {
           ...shared,
           name: "contracts",

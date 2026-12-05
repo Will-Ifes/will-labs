@@ -1,0 +1,493 @@
+[
+  {
+    "id": 1,
+    "title": "screen uses exported components",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 2,
+    "title": "missing component belongs in library",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "component_status": "missing"
+    },
+    "expected": "evolve-library"
+  },
+  {
+    "id": 3,
+    "title": "extend public component",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "extend"
+    },
+    "expected": "extend-library"
+  },
+  {
+    "id": 4,
+    "title": "new variant extends library",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "extend"
+    },
+    "expected": "extend-library"
+  },
+  {
+    "id": 5,
+    "title": "composition first",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "compose"
+    },
+    "expected": "compose"
+  },
+  {
+    "id": 6,
+    "title": "avoid parallel existing component",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 7,
+    "title": "reject shadcn",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "shadcn"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 8,
+    "title": "reject @mui/material",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "@mui/material"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 9,
+    "title": "reject @angular/material",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "@angular/material"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 10,
+    "title": "reject @radix-ui/react-dialog",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "@radix-ui/react-dialog"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 11,
+    "title": "native controls require library ownership",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "component",
+      "component_status": "missing"
+    },
+    "expected": "evolve-library"
+  },
+  {
+    "id": 12,
+    "title": "reject @headlessui/react",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "@headlessui/react"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 13,
+    "title": "query actual catalog before reuse",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 14,
+    "title": "deprecated component migration",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "component_status": "deprecated"
+    },
+    "expected": "migrate-deprecated"
+  },
+  {
+    "id": 15,
+    "title": "public contract extension",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "extend"
+    },
+    "expected": "extend-library"
+  },
+  {
+    "id": 16,
+    "title": "breaking contract needs explicit approval",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "component",
+      "breaking": true
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 17,
+    "title": "accessibility owner",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "component",
+      "breaking": false
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 18,
+    "title": "visual review owner",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "component",
+      "breaking": false
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 19,
+    "title": "visual regression owner",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "component",
+      "breaking": false
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 20,
+    "title": "Stitch reference only",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 21,
+    "title": "Figma reference only",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 22,
+    "title": "reject external generated UI",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "@tremor/react"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 23,
+    "title": "without Stitch",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "offline": true
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 24,
+    "title": "without Figma",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "offline": true
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 25,
+    "title": "offline fallback",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "offline": true
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 26,
+    "title": "missing library remains blocked",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "library_available": false
+    },
+    "expected": "record-library-block"
+  },
+  {
+    "id": 27,
+    "title": "React profile",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 28,
+    "title": "Next profile",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 29,
+    "title": "Angular profile",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 30,
+    "title": "tokens corrected at source",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "tokens"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 31,
+    "title": "theme composition",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "compose"
+    },
+    "expected": "compose"
+  },
+  {
+    "id": 32,
+    "title": "reject forbidden dependency",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "primereact"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 33,
+    "title": "local security review",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 34,
+    "title": "proportional routing",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 35,
+    "title": "proportional review",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 36,
+    "title": "installation is project scoped",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 37,
+    "title": "update preserves customizations",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 38,
+    "title": "rollback keeps ownership",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 39,
+    "title": "preserve product customizations",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 40,
+    "title": "architecture blocks score",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "antd"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 41,
+    "title": "fix shared defect at source",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "component"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 42,
+    "title": "business stays in product",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "domain"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 43,
+    "title": "breaking consumer contract blocked",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "breaking": true
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 44,
+    "title": "offline context economy",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "offline": true
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 45,
+    "title": "no redundant dependency",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "dependency": "@mantine/core"
+    },
+    "expected": "reject-external-ui"
+  },
+  {
+    "id": 46,
+    "title": "new component needs library contract",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "component_status": "missing"
+    },
+    "expected": "evolve-library"
+  },
+  {
+    "id": 47,
+    "title": "existing component audited",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "audit"
+    },
+    "expected": "audit"
+  },
+  {
+    "id": 48,
+    "title": "legacy migration",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "component_status": "deprecated"
+    },
+    "expected": "migrate-deprecated"
+  },
+  {
+    "id": 49,
+    "title": "preserve consumer functionality",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "composition"
+    },
+    "expected": "reuse"
+  },
+  {
+    "id": 50,
+    "title": "apply validated profile to Wert Flow",
+    "kind": "deterministic-policy",
+    "input": {
+      "intent": "create",
+      "defect": "process"
+    },
+    "expected": "reuse"
+  }
+]
