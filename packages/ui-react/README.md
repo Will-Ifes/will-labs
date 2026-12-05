@@ -32,3 +32,26 @@ import { Button, TextField } from "@will-labs/ui-react";
 `Popover` aceita `trigger: ReactNode`, `title`, `children`, `placement: auto | top | bottom | left | right`, `align`, `triggerVariant` e ação opcional. Conteúdo interativo abre como diálogo não modal; Escape devolve foco ao acionador.
 
 `FloatingWidget` aceita `label`, `title`, `children`, `icon`, `position: bottom-right | bottom-left | top-right | top-left`, `notificationCount`, `open`, `defaultOpen` e `onOpenChange`. Usa o mesmo posicionador de viewport e não inclui integração de chat. Ambos aparecem no catálogo React em Seleção e campos.
+
+## Prévia 1.1 — aplicações de gestão
+
+`DataTable`: label, columns e rows são obrigatórios. Cada DataRow tem id interno
+(não exibido), cells e search. actions e details são opcionais. A tabela oferece
+filtro e ordenação da coleção recebida; a aplicação continua responsável pela
+busca, ordenação global e paginação no servidor. Acima de 50 linhas renderiza uma
+janela com linhas de 80px, overscan e detalhes completos no drawer. Conteúdo longo
+é truncado somente nessa janela. Não usar altura variável sem adaptar a medição.
+
+`ActionMenu`: label e items obrigatórios. Item tem id, label e onSelect;
+disabled e danger opcionais. trigger padrão é ⋮; point permite menu contextual.
+Menu usa FloatingLayer, fecha com Escape, navega por setas/Home/End e não propaga
+clique para a linha. A aplicação confirma operações críticas antes da mutação.
+
+`SelectControl`: adaptador de formulário sobre Select, com options como children,
+value/onChange ou defaultValue, name, required e aria-label. O select nativo
+auxiliar serve a FormData e validação; a apresentação e navegação são do Select.
+Não usar selectedOptions após callback assíncrono: leia o valor no evento.
+
+Frontend apresenta/valida campos e estados; backend decide autorização,
+consistência, persistência e validade; ambos validam limites de entrada.
+Esta versão é uma prévia local, não uma publicação no registro npm.

@@ -37,9 +37,14 @@ if (tag !== undefined && tag !== `v${version}`) {
 
 for (const [index, manifest] of manifests.entries()) {
   const folder = `packages/${packages[index]}`;
-  if (manifest.version !== version) {
+  // Local consumer previews are checked without enabling a tagged release.
+  const expectedVersion =
+    tag === undefined && manifest.name === "@will-labs/ui-react"
+      ? "1.1.0-preview.1"
+      : version;
+  if (manifest.version !== expectedVersion) {
     errors.push(
-      `${manifest.name}: versão ${manifest.version}, esperado ${version}`,
+      `${manifest.name}: versão ${manifest.version}, esperado ${expectedVersion}`,
     );
   }
   if (manifest.private) errors.push(`${manifest.name}: marcado como private`);
