@@ -108,5 +108,52 @@
     ],
     "documentation": "README.md#shared-form-contracts",
     "compatibility": "New export in 1.1.0-preview.6; no changes to existing fieldsets."
+  },
+  "CartesianChart": {
+    "category": "data",
+    "purpose": "Own SVG area and horizontal bar charts with signed numeric series and keyboard/pointer value inspection.",
+    "states": [
+      "data",
+      "single point",
+      "zero",
+      "negative",
+      "empty",
+      "loading",
+      "invalid",
+      "keyboard focus",
+      "pointer selection"
+    ],
+    "tokens": [
+      "--wl-accent",
+      "--wl-warning",
+      "--wl-border",
+      "--wl-secondary",
+      "--wl-space-2",
+      "--wl-space-3"
+    ],
+    "accessibility": "Named discrete slider inspects each interval and exact series values; Home/End/arrows/Escape, SVG title and optional legend. Consumers may provide a domain data table. Scoped evidence is not WCAG certification.",
+    "responsive": "ResizeObserver measures actual container width; labels thin by available space; tooltip stays within chart.",
+    "limitations": [
+      "Area chart uses evenly spaced categories, not a continuous date scale.",
+      "No stacking, zoom, animation or server/business calculations. Bar labels should be short.",
+      "Invalid/duplicate ids, missing/nonfinite series or overflowing domains show an error."
+    ],
+    "tests": [
+      "test/RemainingMigration.test.tsx",
+      "Wert Flow tests/browser/remaining-migration.spec.ts"
+    ],
+    "documentation": "README.md#cartesianchart",
+    "compatibility": "New original component in preview.7, without third-party engine."
+  },
+  "SegmentedControl": {
+    "category": "forms",
+    "purpose": "Single active choice among adjacent buttons.",
+    "states": ["active", "inactive", "disabled", "keyboard focus"],
+    "tokens": ["--wl-accent", "--wl-on", "--wl-border", "--wl-space-1"],
+    "accessibility": "Named group; pressed buttons; arrows/Home/End skip disabled choices and move focus.",
+    "responsive": "44px targets on coarse pointers.",
+    "tests": ["test/RemainingMigration.test.tsx"],
+    "documentation": "README.md#segmentedcontrol",
+    "compatibility": "New export in preview.7."
   }
 }

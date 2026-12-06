@@ -1690,3 +1690,96 @@ a:not([class]):is(:hover, :focus-visible) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.wl-react-segmented {
+  display: flex;
+  gap: var(--wl-space-1);
+  padding: var(--wl-space-1);
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-control);
+  background: var(--wl-surface);
+  flex: none;
+}
+.wl-react-segmented .ui-button {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 0;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+.wl-react-segmented .ui-button[aria-pressed="true"] {
+  background: var(--wl-accent);
+  color: var(--wl-on);
+}
+.wl-react-chart {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--wl-radius-control);
+}
+.wl-react-chart svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.wl-react-chart svg text {
+  fill: var(--wl-secondary);
+  font-size: 12px;
+  font-family: inherit;
+}
+.wl-react-chart-grid {
+  stroke: var(--wl-muted);
+  stroke-dasharray: 4 4;
+}
+.wl-react-chart-cursor {
+  stroke: var(--wl-secondary);
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+.wl-react-chart:focus-visible {
+  outline: 1px solid var(--wl-accent);
+  outline-offset: 2px;
+}
+.wl-react-chart-tooltip {
+  position: absolute;
+  top: var(--wl-space-2);
+  right: var(--wl-space-2);
+  max-width: calc(100% - 16px);
+  display: grid;
+  gap: var(--wl-space-2);
+  padding: var(--wl-space-3);
+  color: var(--wl-text);
+  background: var(--wl-surface);
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-control);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.12);
+  z-index: 2;
+  font-size: 13px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.wl-react-chart-tooltip span,
+.wl-react-chart-legend,
+.wl-react-chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: var(--wl-space-2);
+  flex-wrap: wrap;
+}
+.wl-react-chart-legend {
+  gap: var(--wl-space-3);
+  font-size: 13px;
+  color: var(--wl-secondary);
+}
+.wl-react-chart-tooltip i,
+.wl-react-chart-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+@media (pointer: coarse) {
+  .wl-react-segmented .ui-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

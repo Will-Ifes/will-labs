@@ -629,7 +629,7 @@ export function TimeField({
 export type FileUploadProps = {
   label?: string;
   accept?: string[];
-  maxBytes?: number;
+  maxBytes?: number | null;
   id?: string;
   name?: string;
   disabled?: boolean;
@@ -681,7 +681,7 @@ export function FileUpload({
       )
     )
       return reject("Formato não aceito.");
-    if (next.size > maxBytes)
+    if (maxBytes !== null && next.size > maxBytes)
       return reject(`Arquivo acima de ${Math.round(maxBytes / 1048576)} MB.`);
     setFile(next);
     setPreview(next.type.startsWith("image/") ? URL.createObjectURL(next) : "");
@@ -744,7 +744,9 @@ export function FileUpload({
                 .toUpperCase(),
             ),
           ),
-        ].join(", ")}, até ${Math.round(maxBytes / 1048576)} MB.`}
+        ].join(
+          ", ",
+        )}${maxBytes === null ? "." : `, até ${Math.round(maxBytes / 1048576)} MB.`}`}
       />
       <p role="status" className="wl-react-upload-status">
         {file

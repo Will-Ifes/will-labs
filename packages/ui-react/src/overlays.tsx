@@ -254,6 +254,7 @@ export function Dropdown({
         onClose={close}
         id={id}
         role="menu"
+        initialFocus
         label={label}
         minWidth
         className="wl-react-menu"
