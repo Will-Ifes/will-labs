@@ -21,12 +21,12 @@
   "library": {
     "path": ".",
     "package": "@will-labs/ui-react",
-    "version": "1.1.0-preview.7",
+    "version": "1.1.0-preview.18",
     "catalogCommand": "catalog",
     "sourceCommit": "3b82546ad217e9171a3683ae4b534ae6c2f3c253",
-    "catalogSha256": "e122586610fea70f3817e7891f8647bfaf48f59156283187c8f1af448fdb9556",
-    "sourceDigest": "a50fa7e4c3331a0934658f2150d63a31605565472fadf32f9740f705544528d5",
-    "sourceState": "committed source snapshot"
+    "catalogSha256": "35aa7087265ad5e3a6fb78049703e732caa1c68d55d2814d333b57dd03c98bb6",
+    "sourceDigest": "214c9b2feb476aae89edfc8fad0aeabca49e805fbc2239631f051571e3f2b2d1",
+    "sourceState": "reviewed source snapshot for calendar, fields, charts and entry/recovery experience"
   },
   "baseline": ".will-labs/ui-baseline.json"
 }

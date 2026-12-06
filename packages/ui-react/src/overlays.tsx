@@ -113,7 +113,10 @@ export function Drawer(props: DialogProps) {
 }
 
 export type PopoverProps = {
-  trigger: ReactNode;
+  trigger?: ReactNode;
+  open?: boolean;
+  anchorRef?: RefObject<HTMLElement | SVGElement | null>;
+  onClose?: (returnFocus: boolean) => void;
   title: string;
   children: ReactNode;
   placement?: "auto" | "top" | "bottom" | "left" | "right";
@@ -123,6 +126,9 @@ export type PopoverProps = {
   onAction?: () => void;
 };
 export function Popover({
+  open: controlledOpen,
+  anchorRef: externalAnchor,
+  onClose: externalClose,
   trigger,
   title,
   children,
@@ -132,28 +138,33 @@ export function Popover({
   action,
   onAction,
 }: PopoverProps) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
   const button = useRef<HTMLButtonElement>(null);
+  const anchor = externalAnchor ?? button;
   const id = useId();
   const close = (focus: boolean) => {
     setOpen(false);
-    if (focus) button.current?.focus({ preventScroll: true });
+    externalClose?.(focus);
+    if (focus) anchor.current?.focus({ preventScroll: true });
   };
   return (
     <>
-      <Button
-        ref={button}
-        variant={triggerVariant}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls={open ? id : undefined}
-        onClick={() => (open ? close(true) : setOpen(true))}
-      >
-        {trigger}
-      </Button>
+      {!externalAnchor && (
+        <Button
+          ref={button}
+          variant={triggerVariant}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls={open ? id : undefined}
+          onClick={() => (open ? close(true) : setOpen(true))}
+        >
+          {trigger}
+        </Button>
+      )}
       <FloatingLayer
         open={open}
-        anchorRef={button}
+        anchorRef={anchor}
         onClose={close}
         id={id}
         className="wl-react-popover"
@@ -164,7 +175,14 @@ export function Popover({
         initialFocus
       >
         <span className="wl-react-arrow" aria-hidden="true" />
-        <strong>{title}</strong>
+        <header>
+          <strong>{title}</strong>
+          <IconButton
+            aria-label={`Fechar ${title}`}
+            icon={<span aria-hidden="true">×</span>}
+            onClick={() => close(true)}
+          />
+        </header>
         <div>{children}</div>
         {action && (
           <Button
@@ -282,34 +300,55 @@ export function Dropdown({
   );
 }
 
-export function Tooltip({ label, text }: { label: string; text: string }) {
-  const [open, setOpen] = useState(false);
+export function Tooltip({
+  label,
+  text,
+  open: controlledOpen,
+  anchorRef: externalAnchor,
+  children,
+  onClose,
+}: {
+  label: string;
+  text?: string;
+  open?: boolean;
+  anchorRef?: RefObject<HTMLElement | SVGElement | null>;
+  children?: ReactNode;
+  onClose?: () => void;
+}) {
+  const [internalOpen, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
+  const open = controlledOpen ?? internalOpen;
   return (
     <>
-      <Button
-        ref={trigger}
-        variant="outline"
-        aria-describedby={id}
-        onPointerEnter={() => setOpen(true)}
-        onPointerLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-      >
-        {label}
-      </Button>
+      {!externalAnchor && (
+        <Button
+          ref={trigger}
+          variant="outline"
+          aria-describedby={id}
+          onPointerEnter={() => setOpen(true)}
+          onPointerLeave={() => setOpen(false)}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+        >
+          {label}
+        </Button>
+      )}
       <FloatingLayer
         open={open}
-        anchorRef={trigger}
-        onClose={() => setOpen(false)}
+        anchorRef={externalAnchor ?? trigger}
+        onClose={() => {
+          setOpen(false);
+          onClose?.();
+        }}
         id={id}
         role="tooltip"
-        placement="top"
+        label={label}
+        placement={externalAnchor ? "auto" : "top"}
         align="center"
         className="wl-react-tooltip"
       >
-        {text}
+        {children ?? text}
       </FloatingLayer>
     </>
   );

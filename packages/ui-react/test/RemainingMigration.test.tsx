@@ -1,10 +1,20 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { CartesianChart } from "../src/CartesianChart";
 import { chartScale, curvePath } from "../src/chart-geometry";
 import { Multiselect } from "../src/selectors";
 import { SegmentedControl } from "../src/SegmentedControl";
 import { FileUpload } from "../src/fields";
+beforeEach(() =>
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  ),
+);
 afterEach(cleanup);
 const data = [
   { id: "a", label: "Primeiro", values: { income: 100, outcome: 25 } },
@@ -218,4 +228,45 @@ it("keeps floating options in their native dialog and Escape closes only the pop
     screen.getByRole("dialog", { name: "Parent" }).hasAttribute("open"),
   ).toBe(true);
   vi.unstubAllGlobals();
+});
+
+it("pins chart information in a popover on click and closes without losing chart focus", () => {
+  const { container } = render(
+    <CartesianChart
+      label="Payments"
+      kind="bar"
+      data={[
+        {
+          id: "pix",
+          label: "Pix",
+          values: { amount: 12000 },
+          details: [{ label: "Fees", value: "Value 200" }],
+        },
+      ]}
+      series={[{ key: "amount", label: "Net" }]}
+      formatValue={(n) => `Value ${n}`}
+    />,
+  );
+  const svg = container.querySelector("svg")!;
+  svg.getBoundingClientRect = () => ({
+    width: 640,
+    height: 253,
+    left: 0,
+    top: 0,
+    right: 640,
+    bottom: 253,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  });
+  fireEvent.click(svg, { clientX: 100, clientY: 50 });
+  expect(
+    screen.getByRole("dialog", { name: "Payments · Pix" }).textContent,
+  ).toContain("Value 12000");
+  expect(screen.getByRole("dialog").textContent).toContain("Value 200");
+  fireEvent.pointerLeave(container.querySelector(".wl-react-chart")!);
+  expect(screen.getByRole("dialog")).toBeTruthy();
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(document.activeElement?.getAttribute("role")).toBe("slider");
 });

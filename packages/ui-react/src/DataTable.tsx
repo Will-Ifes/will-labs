@@ -182,7 +182,9 @@ export function DataTable({
                     </button>
                   </th>
                 ))}
-                <th scope="col">Ações</th>
+                <th scope="col" className="wl-react-actions-column">
+                  Ações
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -228,7 +230,7 @@ export function DataTable({
                       <div className="wl-react-cell-content">{cell}</div>
                     </td>
                   ))}
-                  <td>
+                  <td className="wl-react-actions-column">
                     <ActionMenu
                       label={`Ações de ${row.search[0] || label}`}
                       items={actions(row)}
