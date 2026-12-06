@@ -59,5 +59,16 @@ export type { LoadingStateProps } from "./feedback";
 
 export { Checkbox } from "./Checkbox";
 export { FormGrid } from "./FormGrid";
+export { SegmentedControl } from "./SegmentedControl";
+export { CartesianChart } from "./CartesianChart";
+export type {
+  CartesianChartProps,
+  ChartDatum,
+  ChartSeries,
+} from "./CartesianChart";
+export type {
+  SegmentedControlProps,
+  SegmentedOption,
+} from "./SegmentedControl";
 export type { FormGridProps } from "./FormGrid";
 export type { CheckboxProps } from "./Checkbox";

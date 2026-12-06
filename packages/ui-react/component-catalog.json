@@ -12135,6 +12135,18 @@
             "type": "boolean",
             "event": false,
             "default": false
+          },
+          {
+            "name": "name",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "form",
+            "required": false,
+            "type": "string",
+            "event": false
           }
         ]
       },
@@ -18239,6 +18251,185 @@
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "New export in 1.1.0-preview.6; no changes to existing fieldsets."
       }
+    },
+    {
+      "id": "SegmentedControl",
+      "name": "SegmentedControl",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "label",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "options",
+            "required": true,
+            "type": "SegmentedOption[]",
+            "event": false
+          },
+          {
+            "name": "value",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "onChange",
+            "required": true,
+            "type": "(value: string) => void",
+            "event": true
+          },
+          {
+            "name": "disabled",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/SegmentedControl.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "curated",
+      "design": {
+        "category": "forms",
+        "purpose": "Single active choice among adjacent buttons.",
+        "states": ["active", "inactive", "disabled", "keyboard focus"],
+        "tokens": ["--wl-accent", "--wl-on", "--wl-border", "--wl-space-1"],
+        "accessibility": "Named group; pressed buttons; arrows/Home/End skip disabled choices and move focus.",
+        "responsive": "44px targets on coarse pointers.",
+        "tests": ["test/RemainingMigration.test.tsx"],
+        "documentation": "README.md#segmentedcontrol",
+        "compatibility": "New export in preview.7."
+      }
+    },
+    {
+      "id": "CartesianChart",
+      "name": "CartesianChart",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "label",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "kind",
+            "required": true,
+            "type": "\"area\" | \"bar\"",
+            "event": false
+          },
+          {
+            "name": "data",
+            "required": true,
+            "type": "ChartDatum[]",
+            "event": false
+          },
+          {
+            "name": "series",
+            "required": true,
+            "type": "ChartSeries[]",
+            "event": false
+          },
+          {
+            "name": "height",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 253
+          },
+          {
+            "name": "formatValue",
+            "required": false,
+            "type": "(value: number) => string",
+            "event": false
+          },
+          {
+            "name": "formatAxis",
+            "required": false,
+            "type": "(value: number) => string",
+            "event": false
+          },
+          {
+            "name": "showLegend",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
+            "name": "loading",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "error",
+            "required": false,
+            "type": "string",
+            "event": false
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/CartesianChart.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "curated",
+      "design": {
+        "category": "data",
+        "purpose": "Own SVG area and horizontal bar charts with signed numeric series and keyboard/pointer value inspection.",
+        "states": [
+          "data",
+          "single point",
+          "zero",
+          "negative",
+          "empty",
+          "loading",
+          "invalid",
+          "keyboard focus",
+          "pointer selection"
+        ],
+        "tokens": [
+          "--wl-accent",
+          "--wl-warning",
+          "--wl-border",
+          "--wl-secondary",
+          "--wl-space-2",
+          "--wl-space-3"
+        ],
+        "accessibility": "Named discrete slider inspects each interval and exact series values; Home/End/arrows/Escape, SVG title and optional legend. Consumers may provide a domain data table. Scoped evidence is not WCAG certification.",
+        "responsive": "ResizeObserver measures actual container width; labels thin by available space; tooltip stays within chart.",
+        "limitations": [
+          "Area chart uses evenly spaced categories, not a continuous date scale.",
+          "No stacking, zoom, animation or server/business calculations. Bar labels should be short.",
+          "Invalid/duplicate ids, missing/nonfinite series or overflowing domains show an error."
+        ],
+        "tests": [
+          "test/RemainingMigration.test.tsx",
+          "Wert Flow tests/browser/remaining-migration.spec.ts"
+        ],
+        "documentation": "README.md#cartesianchart",
+        "compatibility": "New original component in preview.7, without third-party engine."
+      }
     }
   ],
   "sources": [
@@ -18253,6 +18444,14 @@
     {
       "file": "packages/ui-react/src/Button.tsx",
       "sha256": "e9780d2ec588515b8584e50a0b4aa52bc18385430a5a07da696a266072a15b3a"
+    },
+    {
+      "file": "packages/ui-react/src/CartesianChart.tsx",
+      "sha256": "1848fa6612545122d2b14af03d40762914b5011bfd9ca2108590b34f79e449fd"
+    },
+    {
+      "file": "packages/ui-react/src/chart-geometry.ts",
+      "sha256": "a5871fb1aadb31091ad48b79e013951227f4565da85072819e92a43087b98f7e"
     },
     {
       "file": "packages/ui-react/src/Checkbox.tsx",
@@ -18288,11 +18487,11 @@
     },
     {
       "file": "packages/ui-react/src/fields.tsx",
-      "sha256": "46d19a3f65510865fb3f2fedf419b7a39f6e78599ebf03e4bc8767effcc4ae62"
+      "sha256": "3a22d60e5c9ddb665166631a2b6b75a893ed6a33682c03c37b110a02adcd7036"
     },
     {
       "file": "packages/ui-react/src/floating.tsx",
-      "sha256": "e6963337f4d47cb83d34b98086d614001a1dc35646cdb37142d209a2dadc7ff9"
+      "sha256": "b31784d95bbfd7cd28aa8f124507e6927ef181cc26146e9fcfee8b865f95f4f6"
     },
     {
       "file": "packages/ui-react/src/FloatingWidget.tsx",
@@ -18308,7 +18507,7 @@
     },
     {
       "file": "packages/ui-react/src/index.ts",
-      "sha256": "434e6a1d0ced434d718a586647c6c607fbf79c4b8073ab48c54a404a0d793b04"
+      "sha256": "512fb004fc1407fe9dfb5bfcff05111335b42392b34ce2c92c962b9966898247"
     },
     {
       "file": "packages/ui-react/src/LabPage.tsx",
@@ -18324,7 +18523,7 @@
     },
     {
       "file": "packages/ui-react/src/overlays.tsx",
-      "sha256": "981d25c86b506b5284cd20d3fcca1ac24ae0dc3ede03f399ff880dd810295d1e"
+      "sha256": "12b0ef7fdb82a0845ce6af4754ebf4174f62c3c30d4d00437264849c2a8e2a86"
     },
     {
       "file": "packages/ui-react/src/Pagination.tsx",
@@ -18335,12 +18534,16 @@
       "sha256": "8afd29906f739c06e69939aa249ac84f694c20fb297e2f5626f32c6208ba7e2f"
     },
     {
+      "file": "packages/ui-react/src/SegmentedControl.tsx",
+      "sha256": "f66d999cada4533aa7c5df55922920dae39f2c270093e20f7e028e452fe9a82c"
+    },
+    {
       "file": "packages/ui-react/src/SelectControl.tsx",
       "sha256": "f442ef066e5bc010159f730b5080a497627ad38089bb95e1198a5edd07a38604"
     },
     {
       "file": "packages/ui-react/src/selectors.tsx",
-      "sha256": "6c4bde52e01db73a150f480c50461ceec5939872df07ee9d605fdef33f6bb6ee"
+      "sha256": "ff3e3b9dcb727df9230309669f77d466a97aab300f2825417985a9b9fb2ecec5"
     },
     {
       "file": "packages/ui-react/src/Stepper.tsx",
@@ -18383,10 +18586,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "ffca112e4bfab06ec50ffb568778ddff73ec53ef8a756d51597085b50679e04a",
+  "sourceDigest": "a50fa7e4c3331a0934658f2150d63a31605565472fadf32f9740f705544528d5",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.6",
-  "sourceCommit": "4f319238e9774b8a3795ee673f30200656b24668",
-  "metadataDigest": "589e362d823baee85e1fe067850ae8eaea2096e337fd8d9bbabbd0331819980f"
+  "version": "1.1.0-preview.7",
+  "sourceCommit": "3b82546ad217e9171a3683ae4b534ae6c2f3c253",
+  "metadataDigest": "477cec8e00cd2949d9781ceae903b334f079e8942a1ff19a5f8ecc6c05771bae"
 }

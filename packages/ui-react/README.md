@@ -129,3 +129,47 @@ when a standard bubbling change event is dispatched (for local file imports).
 TextField/TextareaField accept optional showRequired=false. When enabled on a
 required control, they show an asterisk marked aria-hidden,
 preserving the label accessible name and native required validation.
+
+### CartesianChart
+
+Original SVG implementation in preview.7. Required: label, kind (area or bar),
+data (id, label, values record), series (key, label). Optional defaults:
+height=253, formatValue/formatAxis=pt-BR number, showLegend=true, loading=false,
+error. Series accept tone=accent, fill=false and strokeWidth=2. No financial or
+product logic is included. Values must be finite; ids/series keys must be unique.
+Area uses evenly spaced categories and bounded smooth curves; bar is horizontal
+and supports signed/zero values. Duplicate/missing/invalid data show an error;
+empty and loading use library states. A single point stays visible.
+
+Container width is observed and cleaned up on unmount. The named slider reads
+intervals with arrows/Home/End; Escape closes the tooltip. Pointer/touch selects
+the nearest interval. Values remain exact through consumer formatters. SVG titles,
+series legend and the consumer's detailed table provide complementary context.
+Tooltips do not contain interactive actions. No animation, zoom, stacking or data
+fetching. Long category labels need an appropriate short display label. Unit tests
+cover axes, bounded curves, signed/zero data, states and keyboard inspection;
+consumer tests cover real series, periods, resize, themes and table equivalence.
+
+### SegmentedControl
+
+Required label, options (value/label), value and onChange. disabled defaults false;
+individual options may be disabled. Uses existing Button, pressed state and a
+named group. Arrows/Home/End select and focus enabled choices. Coarse-pointer
+buttons have a minimum 44px target; no business-specific period knowledge.
+
+### Native multiselect form integration
+
+Multiselect adds optional name/form. When name is supplied, an internal native
+multiple select submits one entry per selected id, with standard disabled
+fieldset behavior. Without name no form entries are created. Consumers use
+FormData.getAll(name); serialization to a domain format belongs in the product.
+Select/Multiselect reference their popup id only while the popup is mounted.
+FileUpload accepts maxBytes=null to explicitly retain an uncapped local-file
+workflow; the default remains 2 MB and server limits still apply.
+
+FloatingLayer mounts under the anchor's closest native dialog when present,
+otherwise under document.body. This keeps nested selectors/menu options in the
+modal top layer. Escape closes the innermost popup and returns focus to its
+trigger. Initial focus is applied synchronously after the positioned layer
+mounts, avoiding a later animation-frame focus steal. Modal/form business
+confirmation and pending locks remain consumer-owned.

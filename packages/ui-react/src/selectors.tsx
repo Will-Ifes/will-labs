@@ -158,7 +158,7 @@ export function Select({
         aria-labelledby={`${id}-label ${id}-current`}
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-controls={`${id}-list`}
+        aria-controls={open ? `${id}-list` : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={error || help ? `${id}-message` : undefined}
         onClick={() => (open ? close(true) : show())}
@@ -203,6 +203,7 @@ export function Select({
         onClose={close}
         id={`${id}-list`}
         role="listbox"
+        initialFocus
         label={label}
         minWidth
         className="wl-react-select-panel"
@@ -293,6 +294,8 @@ export function Multiselect({
   help,
   error,
   disabled = false,
+  name,
+  form,
 }: {
   label: string;
   options?: MultiOption[];
@@ -306,6 +309,8 @@ export function Multiselect({
   help?: string | undefined;
   error?: string | undefined;
   disabled?: boolean;
+  name?: string;
+  form?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -426,6 +431,23 @@ export function Multiselect({
   };
   return (
     <div className="ui-field wl-react-multi">
+      {name && (
+        <select
+          hidden
+          multiple
+          name={name}
+          form={form}
+          disabled={disabled}
+          value={uniqueValue.map((item) => item.id)}
+          onChange={() => {}}
+        >
+          {uniqueValue.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      )}
       <FieldLabel id={`${id}-label`}>{label}</FieldLabel>
       <Button
         ref={trigger}
@@ -435,7 +457,7 @@ export function Multiselect({
         aria-labelledby={`${id}-label ${id}-value`}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-controls={`${id}-panel`}
+        aria-controls={open ? `${id}-panel` : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={`${id}-count${error || help ? ` ${id}-message` : ""}`}
         onClick={() => (open ? close(true) : show())}
@@ -519,6 +541,7 @@ export function Multiselect({
         id={`${id}-panel`}
         role="dialog"
         label={label}
+        initialFocus
         minWidth
         className="wl-react-multi-panel"
       >

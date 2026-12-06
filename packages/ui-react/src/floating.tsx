@@ -2,6 +2,7 @@ import {
   useEffectEvent,
   useLayoutEffect,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
   type RefObject,
@@ -41,9 +42,15 @@ export function FloatingLayer({
   style,
 }: FloatingLayerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const [portalHost, setPortalHost] = useState<Element | null>(null);
+  useLayoutEffect(() => {
+    setPortalHost(
+      open ? (anchorRef.current?.closest("dialog") ?? document.body) : null,
+    );
+  }, [open, anchorRef]);
   const requestClose = useEffectEvent(onClose);
   useLayoutEffect(() => {
-    if (!open || !anchorRef.current || !panelRef.current) return;
+    if (!open || !portalHost || !anchorRef.current || !panelRef.current) return;
     const anchor = anchorRef.current;
     const panel = panelRef.current;
     let frame = 0;
@@ -178,13 +185,14 @@ export function FloatingLayer({
     document.addEventListener("keydown", key, true);
     window.addEventListener("hashchange", route);
     position();
-    if (initialFocus && role === "dialog") {
-      requestAnimationFrame(() => {
-        const target = panel.querySelector<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    if (initialFocus) {
+      const target =
+        panel.querySelector<HTMLElement>("input:not([disabled])") ??
+        panel.querySelector<HTMLElement>('[aria-selected="true"]') ??
+        panel.querySelector<HTMLElement>(
+          'button:not([disabled]), [href], select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
-        (target ?? panel).focus({ preventScroll: true });
-      });
+      (target ?? panel).focus({ preventScroll: true });
     }
     return () => {
       observer.disconnect();
@@ -197,8 +205,8 @@ export function FloatingLayer({
       document.removeEventListener("keydown", key, true);
       window.removeEventListener("hashchange", route);
     };
-  }, [open, anchorRef, align, minWidth, placement, initialFocus, role]);
-  if (!open) return null;
+  }, [open, anchorRef, align, minWidth, placement, initialFocus, portalHost]);
+  if (!open || !portalHost) return null;
   return createPortal(
     <div
       ref={panelRef}
@@ -211,6 +219,6 @@ export function FloatingLayer({
     >
       {children}
     </div>,
-    document.body,
+    portalHost,
   );
 }
