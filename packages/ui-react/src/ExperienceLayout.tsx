@@ -10,6 +10,9 @@ export type ExperienceLayoutProps = {
   footer?: ReactNode;
   variant?: "arrival" | "missing" | "restricted";
   contained?: boolean;
+  visual?: ReactNode;
+  presentation?: "editorial" | "compact";
+  legal?: ReactNode;
 };
 
 /** A branded entry or recovery composition; it never owns authentication or navigation. */
@@ -22,6 +25,9 @@ export function ExperienceLayout({
   footer,
   variant = "arrival",
   contained = false,
+  visual,
+  presentation = "editorial",
+  legal,
 }: ExperienceLayoutProps) {
   const [paused, setPaused] = useState(false);
   return (
@@ -30,6 +36,8 @@ export function ExperienceLayout({
       data-contained={contained || undefined}
       data-motion={paused ? "paused" : "playing"}
       data-variant={variant}
+      data-cinematic={Boolean(visual) || undefined}
+      data-presentation={presentation}
     >
       <aside className="wl-react-experience-story" aria-label="Apresentação">
         <div className="wl-react-experience-brand">{brand}</div>
@@ -38,35 +46,44 @@ export function ExperienceLayout({
           <h2>{title}</h2>
           <p>{description}</p>
         </div>
-        <JourneyIllustration variant={variant} />
+        {visual ? (
+          <div className="wl-react-experience-scene">{visual}</div>
+        ) : (
+          <JourneyIllustration variant={variant} />
+        )}
         <div className="wl-react-experience-story-footer">
           <span>{footer}</span>
-          <Button
-            variant="text"
-            size="small"
-            className="wl-react-motion-control"
-            aria-pressed={paused}
-            onClick={() => setPaused((value) => !value)}
-          >
-            <svg
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              aria-hidden="true"
-              fill="currentColor"
+          {!visual && (
+            <Button
+              variant="text"
+              size="small"
+              className="wl-react-motion-control"
+              aria-pressed={paused}
+              onClick={() => setPaused((value) => !value)}
             >
-              {paused ? (
-                <path d="m5 2 9 6-9 6z" />
-              ) : (
-                <path d="M4 2h3v12H4zm5 0h3v12H9z" />
-              )}
-            </svg>
-            {paused ? "Retomar animações" : "Pausar animações"}
-          </Button>
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                aria-hidden="true"
+                fill="currentColor"
+              >
+                {paused ? (
+                  <path d="m5 2 9 6-9 6z" />
+                ) : (
+                  <path d="M4 2h3v12H4zm5 0h3v12H9z" />
+                )}
+              </svg>
+              {paused ? "Retomar animações" : "Pausar animações"}
+            </Button>
+          )}
         </div>
       </aside>
       <div className="wl-react-experience-content">
-        <div className="wl-react-experience-body">{children}</div>
+        <div className="wl-react-experience-body">
+          {children}
+          {legal && <div className="wl-react-experience-legal">{legal}</div>}
+        </div>
       </div>
     </div>
   );

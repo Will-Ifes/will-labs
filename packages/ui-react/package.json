@@ -1,6 +1,6 @@
 {
   "name": "@will-labs/ui-react",
-  "version": "1.1.0-preview.18",
+  "version": "1.1.0-preview.21",
   "description": "Componentes React acessíveis do Will Labs Design System.",
   "keywords": [
     "design-system",
@@ -35,12 +35,16 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./styles.css",
-    "./catalog.json": "./component-catalog.json"
+    "./catalog.json": "./component-catalog.json",
+    "./system-fallback.css": "./system-fallback.css",
+    "./boot-recovery.css": "./boot-recovery.css"
   },
   "files": [
     "dist",
     "styles.css",
-    "component-catalog.json"
+    "component-catalog.json",
+    "system-fallback.css",
+    "boot-recovery.css"
   ],
   "scripts": {
     "build": "tsc --emitDeclarationOnly && vite build",

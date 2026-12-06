@@ -1,4 +1,6 @@
 export { Button } from "./Button";
+export { RotatingText } from "./RotatingText";
+export type { RotatingTextProps } from "./RotatingText";
 export type { ButtonVariant, ButtonSize, ButtonProps } from "./Button";
 export { IconButton } from "./IconButton";
 export type { IconButtonProps } from "./IconButton";
@@ -86,3 +88,6 @@ export type {
 
 export { ExperienceLayout } from "./ExperienceLayout";
 export type { ExperienceLayoutProps } from "./ExperienceLayout";
+
+export { CinematicMedia } from "./CinematicMedia";
+export type { CinematicMediaProps } from "./CinematicMedia";

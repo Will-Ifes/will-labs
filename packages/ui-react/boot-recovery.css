@@ -1,0 +1,42 @@
+/* Dependency-free shell while the application initializes or its bundle is unavailable. */
+.wl-boot-recovery {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  padding: 32px;
+  background: #f2f7f6;
+  color: #123c46;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+}
+.wl-boot-recovery h1 {
+  font-size: 24px;
+  margin: 0;
+}
+.wl-boot-recovery p {
+  margin: 0;
+  max-width: 48ch;
+}
+.wl-boot-recovery a {
+  color: #006b71;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.wl-boot-recovery a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.wl-boot-skeleton {
+  height: 14px;
+  max-width: 360px;
+  border-radius: 6px;
+  background: #d8e7e4;
+}
+.wl-boot-skeleton:last-of-type {
+  width: 70%;
+}

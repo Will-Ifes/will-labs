@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const packages = ["tokens", "ui", "ui-react"];
 const alwaysIncluded = new Set(["package.json", "README.md", "LICENSE"]);
@@ -18,9 +19,21 @@ const matchesFilesField = (path, patterns) =>
   });
 
 const packedFiles = (manifest) => {
+  const npmCli =
+    process.env.npm_execpath ??
+    (process.platform === "win32"
+      ? join(dirname(process.execPath), "node_modules/npm/bin/npm-cli.js")
+      : undefined);
   const output = execFileSync(
-    "npm",
-    ["pack", "--dry-run", "--json", "-w", manifest.name],
+    npmCli ? process.execPath : "npm",
+    [
+      ...(npmCli ? [npmCli] : []),
+      "pack",
+      "--dry-run",
+      "--json",
+      "-w",
+      manifest.name,
+    ],
     { encoding: "utf8" },
   );
   const [result] = JSON.parse(output);
@@ -40,7 +53,7 @@ for (const [index, manifest] of manifests.entries()) {
   // Local consumer previews are checked without enabling a tagged release.
   const expectedVersion =
     tag === undefined && manifest.name === "@will-labs/ui-react"
-      ? "1.1.0-preview.18"
+      ? "1.1.0-preview.21"
       : version;
   if (manifest.version !== expectedVersion) {
     errors.push(
