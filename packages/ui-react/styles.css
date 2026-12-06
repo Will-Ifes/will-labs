@@ -2457,3 +2457,231 @@ a:not([class]):is(:hover, :focus-visible) {
     display: none !important;
   }
 }
+.wl-react-cinematic-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4/3;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--wl-bg);
+  border-radius: var(--wl-radius-control);
+}
+.wl-react-cinematic-media > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.wl-react-cinematic-media > video {
+  z-index: 1;
+}
+.wl-react-cinematic-controls {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wl-space-3);
+  padding: var(--wl-space-3);
+  background: linear-gradient(transparent, #07151de6);
+  min-height: 56px;
+}
+.wl-react-cinematic-controls a {
+  color: #d6eae5;
+  font-size: 0.65rem;
+  text-decoration: none;
+}
+.wl-react-cinematic-controls .ui-button {
+  background: #102c34dd;
+  color: #eaf8f4;
+  border-color: #7cafac;
+  min-height: 40px;
+}
+.wl-react-cinematic-controls .ui-button:hover {
+  background: #1d4850;
+  color: #fff;
+}
+.wl-react-cinematic-controls :is(a, button):focus-visible {
+  outline: 2px solid #8adbd0;
+  outline-offset: 3px;
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-story {
+  padding: clamp(24px, 3.5vw, 56px);
+  justify-content: start;
+  gap: var(--wl-space-6);
+  background: #10252e;
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-story::before,
+.wl-react-experience[data-cinematic] .wl-react-experience-story::after {
+  display: none;
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-brand {
+  order: 0;
+  margin: 0;
+}
+.wl-react-experience-scene {
+  order: 1;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  width: calc(100% + 2 * clamp(24px, 3.5vw, 56px));
+  margin-inline: calc(-1 * clamp(24px, 3.5vw, 56px));
+}
+.wl-react-experience-scene .wl-react-cinematic-media {
+  border-radius: 0;
+  width: 100%;
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-copy {
+  order: 2;
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-copy h2 {
+  max-width: 22ch;
+  font-size: clamp(1.8rem, 2.5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-copy p {
+  max-width: 52ch;
+  font-size: 0.9rem;
+  margin-top: var(--wl-space-3);
+}
+.wl-react-experience[data-cinematic] .wl-react-experience-story-footer {
+  order: 3;
+}
+@media (max-width: 760px) {
+  .wl-react-experience[data-cinematic] .wl-react-experience-story {
+    min-height: 0;
+    gap: var(--wl-space-4);
+    padding: 24px;
+  }
+  .wl-react-experience[data-cinematic] .wl-react-experience-copy {
+    max-width: 100%;
+  }
+  .wl-react-experience[data-cinematic] .wl-react-experience-copy h2 {
+    font-size: 1.65rem;
+  }
+  .wl-react-experience-scene {
+    flex: none;
+    width: calc(100% + 48px);
+    margin-inline: -24px;
+  }
+  .wl-react-experience-scene .wl-react-cinematic-media {
+    aspect-ratio: 16/9;
+  }
+  .wl-react-experience[data-cinematic] .wl-react-experience-story-footer {
+    display: none;
+  }
+  .wl-react-experience[data-cinematic] .wl-react-experience-content {
+    padding-top: 28px;
+  }
+}
+
+.wl-react-experience-body form > .wl-react-experience-disclosure {
+  width: fit-content;
+  min-height: 36px;
+  margin-block: 0;
+  justify-self: start;
+}
+.wl-react-cinematic-controls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 0.7rem;
+}
+@media (max-width: 760px) {
+  .wl-react-experience[data-cinematic] .wl-react-experience-copy {
+    display: none;
+  }
+}
+
+.wl-react-experience[data-presentation="compact"] .wl-react-experience-story {
+  padding: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+.wl-react-experience[data-presentation="compact"] .wl-react-experience-brand {
+  padding: 20px 32px;
+  margin: 0;
+  border-bottom: 1px solid #ffffff0d;
+}
+.wl-react-experience[data-presentation="compact"] .wl-react-experience-scene {
+  flex: none;
+  align-content: start;
+  width: 100%;
+  margin: 0;
+}
+.wl-react-experience[data-presentation="compact"] .wl-react-experience-copy {
+  display: block;
+  padding: 28px 32px 32px;
+}
+.wl-react-experience[data-presentation="compact"] .wl-react-experience-copy h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2.35rem);
+  max-width: 100%;
+  min-height: 1.4em;
+}
+.wl-react-experience[data-presentation="compact"] .wl-react-experience-copy p {
+  margin-top: 12px;
+}
+.wl-react-experience[data-presentation="compact"]
+  .wl-react-experience-story-footer:has(> span:empty) {
+  display: none;
+}
+.wl-react-experience-legal {
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--wl-secondary);
+}
+.wl-react-experience-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: none;
+}
+.wl-react-experience-legal a:hover {
+  color: var(--wl-text);
+}
+.wl-react-experience-legal a:focus-visible {
+  outline: 1px solid var(--wl-accent);
+  outline-offset: 3px;
+}
+.wl-react-rotating-text {
+  display: block;
+  min-height: 1.4em;
+  line-height: 1.4;
+}
+.wl-react-rotating-text-visual {
+  display: inline;
+}
+.wl-react-rotating-text-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 5px;
+  background: var(--wl-accent);
+  vertical-align: -0.03em;
+}
+.wl-react-rotating-text[data-motion="reduced"] .wl-react-rotating-text-caret {
+  display: none;
+}
+@media (max-width: 760px) {
+  .wl-react-experience[data-presentation="compact"] .wl-react-experience-brand {
+    padding: 16px 24px;
+  }
+  .wl-react-experience[data-presentation="compact"] .wl-react-experience-copy {
+    padding: 20px 24px 24px;
+  }
+  .wl-react-experience[data-presentation="compact"]
+    .wl-react-experience-eyebrow {
+    font-size: 0.62rem;
+    margin-bottom: 8px;
+  }
+  .wl-react-experience[data-presentation="compact"]
+    .wl-react-experience-copy
+    p {
+    font-size: 0.8rem;
+  }
+}

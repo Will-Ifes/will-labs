@@ -1783,6 +1783,60 @@
       "design": {}
     },
     {
+      "id": "RotatingText",
+      "name": "RotatingText",
+      "framework": "react",
+      "status": "exported",
+      "description": "Stable accessible copy accompanies decorative typing, without live-region announcements.",
+      "contract": {
+        "props": [
+          {
+            "name": "items",
+            "required": true,
+            "type": "readonly string[]",
+            "event": false
+          },
+          {
+            "name": "typingMs",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 75
+          },
+          {
+            "name": "deletingMs",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 35
+          },
+          {
+            "name": "holdMs",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 1700
+          },
+          {
+            "name": "pauseMs",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 300
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/RotatingText.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
+    },
+    {
       "id": "IconButton",
       "name": "IconButton",
       "framework": "react",
@@ -11442,6 +11496,13 @@
             "type": "\"search\" | \"error\" | \"default\"",
             "event": false,
             "default": "default"
+          },
+          {
+            "name": "context",
+            "required": false,
+            "type": "\"search\" | \"general\" | \"vehicles\" | \"clients\" | \"orders\" | \"quotes\" | \"finance\" | \"appointments\" | \"inventory\" | \"filter\"",
+            "event": false,
+            "default": "general"
           }
         ]
       },
@@ -18697,6 +18758,25 @@
             "type": "boolean",
             "event": false,
             "default": false
+          },
+          {
+            "name": "visual",
+            "required": false,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "presentation",
+            "required": false,
+            "type": "\"editorial\" | \"compact\"",
+            "event": false,
+            "default": "editorial"
+          },
+          {
+            "name": "legal",
+            "required": false,
+            "type": "ReactNode",
+            "event": false
           }
         ]
       },
@@ -18724,6 +18804,83 @@
         "documentation": "README.md#experiencelayout",
         "compatibility": "New optional composition; no authentication behavior is implemented by the library."
       }
+    },
+    {
+      "id": "CinematicMedia",
+      "name": "CinematicMedia",
+      "framework": "react",
+      "status": "exported",
+      "description": "Progressive decorative media; a failure never replaces or blocks the surrounding form.",
+      "contract": {
+        "props": [
+          {
+            "name": "poster",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "fallbackPoster",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "src",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "label",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "autoPlay",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
+            "name": "loop",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "controls",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
+            "name": "credits",
+            "required": false,
+            "type": "{ label: string; href: string; }",
+            "event": false
+          },
+          {
+            "name": "onFailure",
+            "required": false,
+            "type": "() => void",
+            "event": true
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/CinematicMedia.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     }
   ],
   "sources": [
@@ -18752,6 +18909,10 @@
       "sha256": "50abe0a73ed2098f191c99c227d64741b6ca39b8fced44680df03d560851a177"
     },
     {
+      "file": "packages/ui-react/src/CinematicMedia.tsx",
+      "sha256": "6906868417ab884db1fd05b626e43c5f9551d35017b063fa5bc809f568da9ff9"
+    },
+    {
       "file": "packages/ui-react/src/Code.tsx",
       "sha256": "de82760cc0460eca30ba9c96b7e9d4a171723cfe35eb6eaa644e2cc60cfa9089"
     },
@@ -18773,11 +18934,11 @@
     },
     {
       "file": "packages/ui-react/src/EmptyState.tsx",
-      "sha256": "756f7619ab9ace9c270ced64cd08c9ca8073c63cff3a2bbf51146f89aaf4d21c"
+      "sha256": "b2fe97fe7c117fa98e880ab860da4549267331a6e68feecf1875c1e6a071951c"
     },
     {
       "file": "packages/ui-react/src/ExperienceLayout.tsx",
-      "sha256": "155469d6c9ff49ed3943d007b6e37878e30c83f1c3730d5d61b81dfba0a4bd52"
+      "sha256": "f463e1fb674c9a316b51184283d7a19e90b740f5d8b500cdf61e685a4c1e1df1"
     },
     {
       "file": "packages/ui-react/src/feedback.tsx",
@@ -18805,7 +18966,7 @@
     },
     {
       "file": "packages/ui-react/src/index.ts",
-      "sha256": "a0c31e08cb07bff1b2f9e4db03d169dca518296a72f1d25f6f6104f2ff003098"
+      "sha256": "7d7a6f110c285d7b8e222193e4b49fab880eb002f78af24227c7d6e6a9e53d36"
     },
     {
       "file": "packages/ui-react/src/LabPage.tsx",
@@ -18830,6 +18991,10 @@
     {
       "file": "packages/ui-react/src/Progress.tsx",
       "sha256": "8afd29906f739c06e69939aa249ac84f694c20fb297e2f5626f32c6208ba7e2f"
+    },
+    {
+      "file": "packages/ui-react/src/RotatingText.tsx",
+      "sha256": "1ab7aa7227e278f59badf519bd49095e6960916b14a129ac657230c39ab2f230"
     },
     {
       "file": "packages/ui-react/src/ScheduleCalendar.tsx",
@@ -18888,10 +19053,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "214c9b2feb476aae89edfc8fad0aeabca49e805fbc2239631f051571e3f2b2d1",
+  "sourceDigest": "d8b9886ceba29d0b4e06c2134b4599fc0f4b45e5ad6a9837d50e3043ae4d9cab",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.18",
-  "sourceCommit": "90f88bbbb3682322330794c401e91271870d6aaf",
-  "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
+  "version": "1.1.0-preview.21",
+  "sourceCommit": "52d568cf29d12a144186f79c2b709cd5c11cb0fa",
+  "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }
