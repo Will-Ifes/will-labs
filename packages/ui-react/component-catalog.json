@@ -7198,9 +7198,7 @@
         "limitations": [
           "Hidden labels remain accessible; the icon is decorative, not an action. Native date/number semantics are retained."
         ],
-        "tests": [
-          "test/SharedForms.test.tsx"
-        ],
+        "tests": ["test/SharedForms.test.tsx"],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -9522,13 +9520,7 @@
       "design": {
         "category": "forms",
         "purpose": "Multiline form field retaining external and internal accessible descriptions.",
-        "states": [
-          "default",
-          "disabled",
-          "read-only",
-          "required",
-          "invalid"
-        ],
+        "states": ["default", "disabled", "read-only", "required", "invalid"],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -9537,12 +9529,8 @@
         ],
         "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
         "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
-        "limitations": [
-          "Native maxlength and form attributes; no rich text."
-        ],
-        "tests": [
-          "test/SharedForms.test.tsx"
-        ],
+        "limitations": ["Native maxlength and form attributes; no rich text."],
+        "tests": ["test/SharedForms.test.tsx"],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -11756,12 +11744,7 @@
       "design": {
         "category": "overlays",
         "purpose": "Responsive dialog with optional description and dismissal lock for pending actions.",
-        "states": [
-          "open",
-          "closed",
-          "dismissible",
-          "locked"
-        ],
+        "states": ["open", "closed", "dismissible", "locked"],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -11773,9 +11756,7 @@
         "limitations": [
           "The consumer owns form submission and confirmation policies. dismissible=false must be released after errors."
         ],
-        "tests": [
-          "test/SharedForms.test.tsx"
-        ],
+        "tests": ["test/SharedForms.test.tsx"],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -14201,12 +14182,7 @@
       "design": {
         "category": "forms",
         "purpose": "Local file selection with extension/MIME/size validation and native form reference.",
-        "states": [
-          "empty",
-          "selected",
-          "invalid",
-          "disabled"
-        ],
+        "states": ["empty", "selected", "invalid", "disabled"],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -14218,9 +14194,7 @@
         "limitations": [
           "Client checks do not replace server validation. onChange supplies a local File; no network upload. One file only."
         ],
-        "tests": [
-          "test/SharedForms.test.tsx"
-        ],
+        "tests": ["test/SharedForms.test.tsx"],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -16511,9 +16485,7 @@
       "design": {
         "category": "forms",
         "purpose": "Binary selection with native form semantics and a consistently spaced label.",
-        "variants": [
-          "native binary checkbox"
-        ],
+        "variants": ["native binary checkbox"],
         "states": [
           "unchecked",
           "checked",
@@ -16534,9 +16506,7 @@
         ],
         "accessibility": "Native checkbox, associated label, merged descriptions and invalid state; no claim of complete WCAG certification.",
         "responsive": "Wrapping text, 20px input and minimum 44px label interaction height.",
-        "limitations": [
-          "No indeterminate/tri-state API in this version."
-        ],
+        "limitations": ["No indeterminate/tri-state API in this version."],
         "tests": [
           "test/Checkbox.test.tsx: form value/label/descriptions and disabled change prevention"
         ],
@@ -18255,13 +18225,8 @@
       "design": {
         "category": "forms",
         "purpose": "Responsive fieldset for two-column desktop forms and one-column narrow layouts.",
-        "states": [
-          "default",
-          "disabled fieldset"
-        ],
-        "tokens": [
-          "--wl-space-4"
-        ],
+        "states": ["default", "disabled fieldset"],
+        "tokens": ["--wl-space-4"],
         "responsive": "Single column at 650px and below; child fields have no outer block margin.",
         "accessibility": "Native fieldset disabled semantics; accepts a legend as children where grouping needs a name.",
         "limitations": [

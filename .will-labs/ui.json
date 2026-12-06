@@ -24,7 +24,7 @@
     "version": "1.1.0-preview.6",
     "catalogCommand": "catalog",
     "sourceCommit": "4f319238e9774b8a3795ee673f30200656b24668",
-    "catalogSha256": "f8b0ec47da28ed8a7a246ebe7eb538115dfde08d5b52e7fd6801a1c31bbed9d2",
+    "catalogSha256": "aa7b41166cae403aff0fb629acbadd4642550d08e75974d131b81cba889f300d",
     "sourceDigest": "ffca112e4bfab06ec50ffb568778ddff73ec53ef8a756d51597085b50679e04a",
     "sourceState": "committed source snapshot"
   },
