@@ -33,6 +33,8 @@ export { FloatingLayer } from "./floating";
 export { FloatingWidget } from "./FloatingWidget";
 export type { FloatingWidgetProps } from "./FloatingWidget";
 export type { PopoverProps } from "./overlays";
+export type { DialogProps } from "./overlays";
+export type { FileUploadProps } from "./fields";
 export { Modal, Drawer, Popover, Dropdown, Tooltip } from "./overlays";
 export { Select, Multiselect } from "./selectors";
 export { SelectControl } from "./SelectControl";
@@ -56,4 +58,6 @@ export type { PaginationProps } from "./Pagination";
 export type { LoadingStateProps } from "./feedback";
 
 export { Checkbox } from "./Checkbox";
+export { FormGrid } from "./FormGrid";
+export type { FormGridProps } from "./FormGrid";
 export type { CheckboxProps } from "./Checkbox";

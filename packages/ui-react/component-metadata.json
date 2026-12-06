@@ -30,5 +30,83 @@
     "documentation": "README.md#checkbox",
     "compatibility": "New optional export in 1.1.0-preview.5; existing exports preserved.",
     "changes": ["Original Will Labs implementation; no external UI primitive."]
+  },
+  "TextField": {
+    "category": "forms",
+    "purpose": "Native form field with optional hidden label and decorative leading icon.",
+    "states": [
+      "default",
+      "disabled",
+      "read-only",
+      "required",
+      "invalid",
+      "keyboard focus"
+    ],
+    "tokens": ["--wl-space-2", "--wl-space-3", "--wl-border", "--wl-secondary"],
+    "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
+    "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
+    "limitations": [
+      "Hidden labels remain accessible; the icon is decorative, not an action. Native date/number semantics are retained."
+    ],
+    "tests": ["test/SharedForms.test.tsx"],
+    "documentation": "README.md#shared-form-contracts",
+    "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
+  },
+  "TextareaField": {
+    "category": "forms",
+    "purpose": "Multiline form field retaining external and internal accessible descriptions.",
+    "states": ["default", "disabled", "read-only", "required", "invalid"],
+    "tokens": ["--wl-space-2", "--wl-space-3", "--wl-border", "--wl-secondary"],
+    "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
+    "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
+    "limitations": ["Native maxlength and form attributes; no rich text."],
+    "tests": ["test/SharedForms.test.tsx"],
+    "documentation": "README.md#shared-form-contracts",
+    "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
+  },
+  "Modal": {
+    "category": "overlays",
+    "purpose": "Responsive dialog with optional description and dismissal lock for pending actions.",
+    "states": ["open", "closed", "dismissible", "locked"],
+    "tokens": ["--wl-space-2", "--wl-space-3", "--wl-border", "--wl-secondary"],
+    "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
+    "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
+    "limitations": [
+      "The consumer owns form submission and confirmation policies. dismissible=false must be released after errors."
+    ],
+    "tests": ["test/SharedForms.test.tsx"],
+    "documentation": "README.md#shared-form-contracts",
+    "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
+  },
+  "FileUpload": {
+    "category": "forms",
+    "purpose": "Local file selection with extension/MIME/size validation and native form reference.",
+    "states": ["empty", "selected", "invalid", "disabled"],
+    "tokens": ["--wl-space-2", "--wl-space-3", "--wl-border", "--wl-secondary"],
+    "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
+    "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
+    "limitations": [
+      "Client checks do not replace server validation. onChange supplies a local File; no network upload. One file only."
+    ],
+    "tests": ["test/SharedForms.test.tsx"],
+    "documentation": "README.md#shared-form-contracts",
+    "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
+  },
+  "FormGrid": {
+    "category": "forms",
+    "purpose": "Responsive fieldset for two-column desktop forms and one-column narrow layouts.",
+    "states": ["default", "disabled fieldset"],
+    "tokens": ["--wl-space-4"],
+    "responsive": "Single column at 650px and below; child fields have no outer block margin.",
+    "accessibility": "Native fieldset disabled semantics; accepts a legend as children where grouping needs a name.",
+    "limitations": [
+      "Product controls domain field order and full-width spans."
+    ],
+    "tests": [
+      "test/SharedForms.test.tsx",
+      "Wert Flow tests/browser/shared-migration.spec.ts"
+    ],
+    "documentation": "README.md#shared-form-contracts",
+    "compatibility": "New export in 1.1.0-preview.6; no changes to existing fieldsets."
   }
 }

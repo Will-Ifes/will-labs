@@ -38,7 +38,10 @@ export function SelectControl({
         {...props}
         ref={native}
         value={current}
-        onChange={onChange}
+        onChange={(event) => {
+          setInternal(event.currentTarget.value);
+          onChange?.(event);
+        }}
         tabIndex={-1}
         className="wl-react-form-value"
         aria-hidden="true"

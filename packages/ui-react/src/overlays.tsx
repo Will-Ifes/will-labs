@@ -19,6 +19,8 @@ export type DialogProps = {
   children: ReactNode;
   footer?: ReactNode;
   triggerRef?: RefObject<HTMLElement | null>;
+  description?: string;
+  dismissible?: boolean;
 };
 function DialogBase({
   open,
@@ -28,22 +30,32 @@ function DialogBase({
   footer,
   triggerRef,
   drawer,
+  description,
+  dismissible = true,
 }: DialogProps & { drawer: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const wasOpen = useRef(false);
-  const requestClose = useEffectEvent(onClose);
+  const requestClose = useEffectEvent(() => {
+    if (dismissible) onClose();
+  });
+  const previousFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
+      previousFocus.current =
+        triggerRef?.current ??
+        (document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null);
       dialog.showModal();
       wasOpen.current = true;
     }
     if (!open && dialog.open) dialog.close();
     if (!open && wasOpen.current) {
       wasOpen.current = false;
-      triggerRef?.current?.focus({ preventScroll: true });
+      previousFocus.current?.focus({ preventScroll: true });
     }
   }, [open, triggerRef]);
   useEffect(() => {
@@ -60,6 +72,9 @@ function DialogBase({
     dialog.addEventListener("cancel", cancel);
     dialog.addEventListener("mousedown", backdrop);
     return () => {
+      if (dialog.open) dialog.close();
+      if (wasOpen.current && previousFocus.current?.isConnected)
+        previousFocus.current.focus({ preventScroll: true });
       dialog.removeEventListener("cancel", cancel);
       dialog.removeEventListener("mousedown", backdrop);
     };
@@ -69,11 +84,20 @@ function DialogBase({
       ref={ref}
       className={`wl-react-dialog ${drawer ? "wl-react-drawer" : "wl-react-modal"}`}
       aria-labelledby={`${id}-title`}
+      aria-describedby={description ? `${id}-description` : undefined}
+      aria-busy={!dismissible || undefined}
     >
       <div className="wl-react-dialog-layout">
         <header>
-          <h2 id={`${id}-title`}>{title}</h2>
-          <IconButton aria-label={`Fechar ${title}`} onClick={onClose} />
+          <div>
+            <h2 id={`${id}-title`}>{title}</h2>
+            {description && <p id={`${id}-description`}>{description}</p>}
+          </div>
+          <IconButton
+            aria-label={`Fechar ${title}`}
+            onClick={onClose}
+            disabled={!dismissible}
+          />
         </header>
         <div className="wl-react-dialog-body">{children}</div>
         {footer && <footer>{footer}</footer>}

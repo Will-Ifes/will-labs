@@ -94,3 +94,38 @@ código. Metadados de design curados são separados dos tipos; componentes antig
 sem curadoria ficam explicitamente parciais. Tipos não certificam acessibilidade,
 responsividade ou qualidade visual. Não editar o catálogo para encobrir uma API:
 regenere com o comando catalog do AI Studio e valide o pacote/consumidor.
+
+### Shared form contracts
+
+In `1.1.0-preview.6`, `TextField` adds optional `labelHidden=false` and
+`leadingIcon` (decorative ReactNode). The required label remains associated even
+when visually hidden; unlabeled inline search presentation has no outer margin.
+Existing native input props/ref and default size `medium` remain supported.
+`TextField` and `TextareaField` merge external descriptions with help/error and
+preserve caller invalid state; a nonempty error always sets invalid=true.
+
+`Modal`/`Drawer` retain required open/onClose/title/children and optional footer,
+triggerRef. They add optional description and dismissible=true. Setting
+`dismissible=false` blocks Escape, backdrop and close button; the consumer must
+also disable its own cancel actions while pending. Focus returns to the explicit
+trigger or opening element on close/unmount. Forms may live in children with an
+id, with a submit button in footer associated by the native form attribute.
+
+`FileUpload` retains label/accept/maxBytes/onChange. It adds optional id, name,
+disabled=false and inputRef for native form association. It accepts extensions,
+exact MIME types or MIME wildcards, validates byte size, clears rejected input,
+and blocks selection/drop when disabled, including an enclosing fieldset.
+No network upload is performed. Existing image previews remain available;
+non-image files use the same generic presentation. Validation in the server is
+still required. Contract tests: test/SharedForms.test.tsx.
+
+`FormGrid` is a native fieldset with standard attributes, including disabled,
+children and className. It supplies two columns and token spacing on desktop,
+one column up to 650px, and removes outer margins from child library fields.
+Domain field order/full-width spans remain in the consumer.
+`SelectControl` also synchronizes its native form value and visible selection
+when a standard bubbling change event is dispatched (for local file imports).
+
+TextField/TextareaField accept optional showRequired=false. When enabled on a
+required control, they show an asterisk marked aria-hidden,
+preserving the label accessible name and native required validation.
