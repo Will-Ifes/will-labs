@@ -1,0 +1,170 @@
+import { createRef } from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { TextField } from "../src/TextField";
+import { TextareaField } from "../src/TextareaField";
+import { Modal } from "../src/overlays";
+import { FileUpload } from "../src/fields";
+import { SelectControl } from "../src/SelectControl";
+import { FormGrid } from "../src/FormGrid";
+
+afterEach(cleanup);
+it("keeps programmatic native selection and visible label synchronized", () => {
+  render(
+    <FormGrid>
+      <SelectControl name="type" aria-label="Type" defaultValue="service">
+        <option value="service">Service</option>
+        <option value="goods">Goods</option>
+      </SelectControl>
+    </FormGrid>,
+  );
+  const native = document.querySelector("select")!;
+  fireEvent.change(native, { target: { value: "goods" } });
+  expect(screen.getByRole("button", { name: /Type/ }).textContent).toContain(
+    "Goods",
+  );
+  expect(native.value).toBe("goods");
+});
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+});
+
+it("preserves form constraints, accessible labels and external plus internal descriptions", () => {
+  render(
+    <form aria-label="Record">
+      <span id="context">Context</span>
+      <TextField
+        label="Search"
+        labelHidden
+        leadingIcon={<svg />}
+        type="search"
+        name="q"
+        defaultValue="oil"
+        aria-describedby="context"
+        help="Type a name"
+      />
+      <TextField
+        label="Quantity"
+        name="amount"
+        type="number"
+        required
+        min="1"
+        max="5"
+        step="1"
+        defaultValue="0"
+        error="Review quantity"
+        aria-invalid={false}
+      />
+      <TextareaField
+        label="Reason"
+        name="reason"
+        defaultValue="Review"
+        aria-describedby="context"
+        error="More detail"
+      />
+    </form>,
+  );
+  const search = screen.getByRole("searchbox", {
+    name: "Search",
+  }) as HTMLInputElement;
+  expect(search.labels?.length).toBe(1);
+  expect(search.getAttribute("aria-describedby")).toContain("context");
+  const number = screen.getByRole("spinbutton") as HTMLInputElement;
+  expect(screen.getByLabelText("Quantity", { exact: true })).toBe(number);
+  expect(number.checkValidity()).toBe(false);
+  expect(number.getAttribute("aria-invalid")).toBe("true");
+  number.value = "3";
+  expect(number.checkValidity()).toBe(true);
+  const reason = screen.getByRole("textbox", { name: "Reason" });
+  for (const id of reason.getAttribute("aria-describedby")!.split(" "))
+    expect(document.getElementById(id)).not.toBeNull();
+  expect(new FormData(search.form!).get("q")).toBe("oil");
+  expect(new FormData(search.form!).get("reason")).toBe("Review");
+});
+
+it("blocks all dismiss paths while pending and restores focus after unmount", () => {
+  const trigger = document.createElement("button");
+  document.body.append(trigger);
+  trigger.focus();
+  const close = vi.fn();
+  const { rerender, unmount } = render(
+    <Modal
+      open
+      title="Edit"
+      description="Review changes"
+      dismissible={false}
+      onClose={close}
+    >
+      <input aria-label="Name" />
+    </Modal>,
+  );
+  const dialog = screen.getByRole("dialog");
+  fireEvent(dialog, new Event("cancel", { cancelable: true }));
+  fireEvent.mouseDown(dialog);
+  (
+    screen.getByRole("button", { name: "Fechar Edit" }) as HTMLButtonElement
+  ).click();
+  expect(close).not.toHaveBeenCalled();
+  rerender(
+    <Modal open title="Edit" onClose={close}>
+      <input aria-label="Name" />
+    </Modal>,
+  );
+  fireEvent(dialog, new Event("cancel", { cancelable: true }));
+  expect(close).toHaveBeenCalledTimes(1);
+  unmount();
+  expect(document.activeElement).toBe(trigger);
+  trigger.remove();
+});
+
+it("keeps native form association for local files, validates extension/size and blocks disabled drops", () => {
+  const input = createRef<HTMLInputElement>();
+  const changed = vi.fn();
+  const { rerender } = render(
+    <form>
+      <FileUpload
+        label="XML"
+        id="xml"
+        inputRef={input}
+        accept={[".xml"]}
+        maxBytes={10}
+        onChange={changed}
+      />
+    </form>,
+  );
+  const file = new File(["<a/>"], "invoice.XML", { type: "" });
+  fireEvent.change(input.current!, { target: { files: [file] } });
+  expect(changed).toHaveBeenLastCalledWith(file);
+  expect(input.current?.form).not.toBeNull();
+  fireEvent.change(input.current!, {
+    target: { files: [new File(["bad"], "bad.txt")] },
+  });
+  expect(changed).toHaveBeenLastCalledWith(null);
+  expect(screen.getByRole("alert").textContent).toBe("Formato não aceito.");
+  fireEvent.change(input.current!, {
+    target: { files: [new File(["12345678901"], "big.xml")] },
+  });
+  expect(changed).toHaveBeenLastCalledWith(null);
+  rerender(
+    <form>
+      <fieldset disabled>
+        <FileUpload
+          label="XML"
+          inputRef={input}
+          accept={[".xml"]}
+          onChange={changed}
+        />
+      </fieldset>
+    </form>,
+  );
+  changed.mockClear();
+  fireEvent.drop(document.querySelector(".wl-react-upload-drop")!, {
+    dataTransfer: { files: [file] },
+  });
+  expect(changed).not.toHaveBeenCalled();
+});

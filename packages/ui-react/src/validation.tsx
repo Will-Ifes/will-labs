@@ -5,20 +5,32 @@ export function FieldLabel({
   id,
   htmlFor,
   children,
+  hidden = false,
+  required = false,
 }: {
   id?: string;
   htmlFor?: string;
   children: ReactNode;
+  hidden?: boolean;
+  required?: boolean;
 }) {
   if (!htmlFor)
     return (
-      <span id={id} className="ui-field-label">
+      <span
+        id={id}
+        className={`ui-field-label ${hidden ? "ui-visually-hidden" : ""}`}
+      >
         {children}
       </span>
     );
   return (
-    <label id={id} htmlFor={htmlFor} className="ui-field-label">
+    <label
+      id={id}
+      htmlFor={htmlFor}
+      className={`ui-field-label ${hidden ? "ui-visually-hidden" : ""}`}
+    >
       {children}
+      {required && <span aria-hidden="true"> *</span>}
     </label>
   );
 }

@@ -1,5 +1,12 @@
 import { NavigationIcon } from "./NavigationIcon";
-import { useEffect, useId, useRef, useState, type DragEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type DragEvent,
+  type RefObject,
+} from "react";
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 import { FloatingLayer } from "./floating";
@@ -619,23 +626,34 @@ export function TimeField({
   );
 }
 
+export type FileUploadProps = {
+  label?: string;
+  accept?: string[];
+  maxBytes?: number;
+  id?: string;
+  name?: string;
+  disabled?: boolean;
+  inputRef?: RefObject<HTMLInputElement | null>;
+  onChange: (file: File | null) => void;
+};
 export function FileUpload({
   label = "Imagem",
   accept = ["image/png", "image/jpeg", "image/webp"],
   maxBytes = 2 * 1024 * 1024,
   onChange,
-}: {
-  label?: string;
-  accept?: string[];
-  maxBytes?: number;
-  onChange: (file: File | null) => void;
-}) {
-  const input = useRef<HTMLInputElement>(null);
+  id: suppliedId,
+  name,
+  disabled = false,
+  inputRef,
+}: FileUploadProps) {
+  const internalInput = useRef<HTMLInputElement>(null);
+  const input = inputRef ?? internalInput;
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const [preview, setPreview] = useState("");
-  const id = useId();
+  const generatedId = useId();
+  const id = suppliedId ?? `${generatedId}-file`;
   useEffect(
     () => () => {
       if (preview) URL.revokeObjectURL(preview);
@@ -643,15 +661,26 @@ export function FileUpload({
     [preview],
   );
   const reject = (message: string) => {
+    if (input.current) input.current.value = "";
     setFile(null);
     setPreview("");
     setError(message);
     onChange(null);
   };
   const receive = (next: File | null) => {
+    if (disabled || input.current?.matches(":disabled")) return;
     setDragging(false);
     if (!next) return reject("");
-    if (!accept.includes(next.type)) return reject("Formato não aceito.");
+    if (
+      !accept.some((format) =>
+        format.startsWith(".")
+          ? next.name.toLowerCase().endsWith(format.toLowerCase())
+          : format.endsWith("/*")
+            ? next.type.startsWith(format.slice(0, -1))
+            : next.type === format,
+      )
+    )
+      return reject("Formato não aceito.");
     if (next.size > maxBytes)
       return reject(`Arquivo acima de ${Math.round(maxBytes / 1048576)} MB.`);
     setFile(next);
@@ -665,7 +694,7 @@ export function FileUpload({
   };
   return (
     <div className="ui-field wl-react-upload">
-      <FieldLabel id={`${id}-label`} htmlFor={`${id}-file`}>
+      <FieldLabel id={`${id}-label`} htmlFor={id}>
         {label}
       </FieldLabel>
       <div
@@ -681,23 +710,41 @@ export function FileUpload({
         <span className="wl-react-upload-symbol" aria-hidden="true">
           ↑
         </span>
-        <strong>Arraste uma imagem para cá</strong>
+        <strong>Arraste um arquivo para cá</strong>
         <span>ou selecione no dispositivo</span>
-        <Button variant="outline" onClick={() => input.current?.click()}>
+        <Button
+          variant="outline"
+          disabled={disabled}
+          onClick={() => input.current?.click()}
+        >
           Escolher arquivo
         </Button>
         <input
           ref={input}
-          id={`${id}-file`}
+          id={id}
+          name={name}
+          disabled={disabled}
           type="file"
           accept={accept.join(",")}
           aria-labelledby={`${id}-label`}
+          aria-invalid={Boolean(error)}
+          aria-describedby={`${id}-message`}
           onChange={(event) => receive(event.target.files?.[0] || null)}
         />
       </div>
       <ValidationMessage
+        id={`${id}-message`}
         error={error}
-        help={`${accept.map((type) => type.slice(type.indexOf("/") + 1).toUpperCase()).join(", ")}, até ${Math.round(maxBytes / 1048576)} MB.`}
+        help={`${[
+          ...new Set(
+            accept.map((type) =>
+              type
+                .slice(type.indexOf("/") + 1)
+                .replace(/^\./, "")
+                .toUpperCase(),
+            ),
+          ),
+        ].join(", ")}, até ${Math.round(maxBytes / 1048576)} MB.`}
       />
       <p role="status" className="wl-react-upload-status">
         {file
@@ -710,8 +757,8 @@ export function FileUpload({
           <Button
             size="small"
             variant="text"
+            disabled={disabled}
             onClick={() => {
-              if (input.current) input.current.value = "";
               receive(null);
             }}
           >

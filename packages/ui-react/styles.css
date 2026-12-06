@@ -241,6 +241,26 @@
   margin: 0;
   font-size: 20px;
 }
+.wl-react-dialog header p {
+  margin: var(--wl-space-2) 0 0;
+  color: var(--wl-secondary);
+}
+.wl-react-input-adorned {
+  position: relative;
+}
+.wl-react-input-adorned .ui-input {
+  padding-inline-start: calc(var(--wl-space-3) + 20px + var(--wl-space-2));
+  width: 100%;
+}
+.wl-react-input-icon {
+  position: absolute;
+  inset-inline-start: var(--wl-space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  color: var(--wl-secondary);
+  pointer-events: none;
+}
 .wl-react-dialog header .ui-icon-button {
   min-width: 36px;
   min-height: 36px;
@@ -1645,4 +1665,28 @@ a:not([class]):is(:hover, :focus-visible) {
 }
 .wl-react-checkbox .ui-error {
   color: var(--wl-danger);
+}
+
+.wl-react-field-inline {
+  margin-block: 0;
+}
+.wl-react-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wl-space-4);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.wl-react-form-grid .ui-field {
+  margin-block: 0;
+}
+.wl-react-form-grid + [role="alert"] {
+  margin-block-start: var(--wl-space-4);
+}
+@media (max-width: 650px) {
+  .wl-react-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
