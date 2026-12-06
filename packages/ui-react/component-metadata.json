@@ -155,5 +155,69 @@
     "tests": ["test/RemainingMigration.test.tsx"],
     "documentation": "README.md#segmentedcontrol",
     "compatibility": "New export in preview.7."
+  },
+  "ScheduleCalendar": {
+    "category": "scheduling",
+    "purpose": "Controlled civil-date calendar with day, week and month views; products own filtering, permissions, data fetching and record details.",
+    "variants": ["day", "week", "month"],
+    "states": [
+      "loading skeleton",
+      "empty period",
+      "events",
+      "selected day",
+      "today"
+    ],
+    "tokens": [
+      "--wl-space-1",
+      "--wl-space-2",
+      "--wl-space-3",
+      "--wl-space-4",
+      "--wl-border",
+      "--wl-surface",
+      "--wl-accent",
+      "--wl-on",
+      "--wl-text",
+      "--wl-secondary"
+    ],
+    "accessibility": [
+      "Named grid with rows and cells, full date names and arrow-key day selection.",
+      "Named controls for previous/next/today; weekly scroll region is keyboard reachable.",
+      "Events and day buttons are separate actions; event activation does not select a day."
+    ],
+    "responsive": [
+      "Month fits narrow containers; week allows horizontal scrolling; the host arranges the optional agenda sidebar."
+    ],
+    "limitations": [
+      "Civil dates use YYYY-MM-DD. Display time strings are supplied by the product.",
+      "This is a calendar display, not a slot reservation, timezone conversion or permission engine.",
+      "Month shows three event summaries per day plus a count; selecting the day exposes the complete filtered agenda in the host."
+    ],
+    "tests": [
+      "packages/ui-react/test/ScheduleCalendar.test.tsx",
+      "Consumer Wert Flow calendar-profiles-tow.spec.ts (desktop/mobile); visual/axe checks recorded by consumer."
+    ],
+    "documentation": ["packages/ui-react/README.md"],
+    "compatibility": [
+      "Requires React 19 and official Will Labs tokens/styles."
+    ],
+    "changes": [
+      "Added controlled day/week/month scheduling with date-only events and partial loading."
+    ]
+  },
+  "ExperienceLayout": {
+    "category": "composition",
+    "purpose": "Branded entry and recovery composition; consumers own authentication, permissions, text and navigation.",
+    "variants": ["arrival", "missing", "restricted", "contained"],
+    "states": ["playing", "paused", "reduced motion"],
+    "accessibility": [
+      "Decorative illustration is hidden from assistive technology.",
+      "Continuous motion has a pause/resume control; reduced motion disables animation."
+    ],
+    "responsive": [
+      "Stacked story/content on narrow screens, two columns on desktop."
+    ],
+    "tests": ["packages/ui-react/test/ExperienceLayout.test.tsx"],
+    "documentation": "README.md#experiencelayout",
+    "compatibility": "New optional composition; no authentication behavior is implemented by the library."
   }
 }

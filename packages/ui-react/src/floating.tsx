@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 
 export type FloatingLayerProps = {
   open: boolean;
-  anchorRef: RefObject<HTMLElement | null>;
+  anchorRef: RefObject<HTMLElement | SVGElement | null>;
   onClose: (returnFocus: boolean) => void;
   children: ReactNode;
   className?: string;

@@ -42,6 +42,9 @@ const fullDate = new Intl.DateTimeFormat("pt-BR", { dateStyle: "full" });
 const currentDay = () => iso(new Date());
 export function DateField({
   label,
+  name,
+  required = false,
+  disabled = false,
   value,
   onChange,
   min = "1900-01-01",
@@ -50,6 +53,9 @@ export function DateField({
   error,
 }: {
   label: string;
+  name?: string;
+  required?: boolean;
+  disabled?: boolean;
   value: string;
   onChange: (value: string) => void;
   min?: string;
@@ -149,9 +155,26 @@ export function DateField({
   const minYear = Number(min.slice(0, 4)),
     maxYear = Number(max.slice(0, 4));
   const validation = error || internalError;
+  useEffect(() => {
+    const text = draft.trim();
+    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text);
+    const candidate = match ? `${match[3]}-${match[2]}-${match[1]}` : "";
+    const valid =
+      !text ||
+      Boolean(parseISO(candidate) && candidate >= min && candidate <= max);
+    input.current?.setCustomValidity(
+      valid ? "" : "Informe uma data válida no formato dd/mm/aaaa.",
+    );
+  }, [draft, min, max]);
   return (
     <div className="ui-field wl-react-date">
-      <FieldLabel htmlFor={`${id}-input`}>{label}</FieldLabel>
+      <FieldLabel htmlFor={`${id}-input`}>
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
+      </FieldLabel>
+      {name && (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      )}
       <div className="wl-react-field-control">
         <input
           ref={input}
@@ -159,6 +182,8 @@ export function DateField({
           className="ui-input"
           type="text"
           inputMode="numeric"
+          required={required}
+          disabled={disabled}
           placeholder="dd/mm/aaaa"
           value={draft}
           aria-invalid={validation ? true : undefined}
@@ -196,6 +221,7 @@ export function DateField({
               <path d="M8 14h3" />
             </svg>
           }
+          disabled={disabled}
           aria-label={`Abrir calendário de ${label}`}
           aria-expanded={open}
           aria-controls={`${id}-calendar`}
@@ -267,10 +293,10 @@ export function DateField({
                     role="group"
                     aria-label="Meses"
                   >
-                    {monthNames.map((name, index) => (
+                    {monthNames.map((monthLabel, index) => (
                       <button
                         type="button"
-                        key={name}
+                        key={monthLabel}
                         aria-current={index === month.getMonth()}
                         onClick={() => {
                           setMonth(new Date(month.getFullYear(), index, 1));
@@ -280,7 +306,7 @@ export function DateField({
                           );
                         }}
                       >
-                        {name}
+                        {monthLabel}
                       </button>
                     ))}
                   </div>

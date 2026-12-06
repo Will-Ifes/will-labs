@@ -11511,7 +11511,7 @@
           {
             "name": "anchorRef",
             "required": true,
-            "type": "RefObject<HTMLElement>",
+            "type": "RefObject<HTMLElement | SVGElement>",
             "event": false
           },
           {
@@ -11839,9 +11839,27 @@
         "props": [
           {
             "name": "trigger",
-            "required": true,
+            "required": false,
             "type": "ReactNode",
             "event": false
+          },
+          {
+            "name": "open",
+            "required": false,
+            "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "anchorRef",
+            "required": false,
+            "type": "RefObject<HTMLElement | SVGElement>",
+            "event": false
+          },
+          {
+            "name": "onClose",
+            "required": false,
+            "type": "(returnFocus: boolean) => void",
+            "event": true
           },
           {
             "name": "title",
@@ -11954,9 +11972,33 @@
           },
           {
             "name": "text",
-            "required": true,
+            "required": false,
             "type": "string",
             "event": false
+          },
+          {
+            "name": "open",
+            "required": false,
+            "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "anchorRef",
+            "required": false,
+            "type": "RefObject<HTMLElement | SVGElement>",
+            "event": false
+          },
+          {
+            "name": "children",
+            "required": false,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "onClose",
+            "required": false,
+            "type": "() => void",
+            "event": true
           }
         ]
       },
@@ -13999,6 +14041,26 @@
             "required": true,
             "type": "string",
             "event": false
+          },
+          {
+            "name": "name",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "required",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "disabled",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           },
           {
             "name": "value",
@@ -18383,6 +18445,12 @@
             "required": false,
             "type": "string",
             "event": false
+          },
+          {
+            "name": "renderDetails",
+            "required": false,
+            "type": "(datum: ChartDatum) => ReactNode",
+            "event": false
           }
         ]
       },
@@ -18430,6 +18498,232 @@
         "documentation": "README.md#cartesianchart",
         "compatibility": "New original component in preview.7, without third-party engine."
       }
+    },
+    {
+      "id": "ScheduleCalendar",
+      "name": "ScheduleCalendar",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "label",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "loading",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "date",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "today",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "view",
+            "required": true,
+            "type": "CalendarView",
+            "event": false
+          },
+          {
+            "name": "selectedDate",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "events",
+            "required": true,
+            "type": "CalendarEvent[]",
+            "event": false
+          },
+          {
+            "name": "onDateChange",
+            "required": true,
+            "type": "(date: string) => void",
+            "event": true
+          },
+          {
+            "name": "onViewChange",
+            "required": true,
+            "type": "(view: CalendarView) => void",
+            "event": true
+          },
+          {
+            "name": "onDaySelect",
+            "required": true,
+            "type": "(date: string) => void",
+            "event": true
+          },
+          {
+            "name": "onEventSelect",
+            "required": true,
+            "type": "(id: string) => void",
+            "event": true
+          },
+          {
+            "name": "emptyLabel",
+            "required": false,
+            "type": "string",
+            "event": false,
+            "default": "Nenhum evento"
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/ScheduleCalendar.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "curated",
+      "design": {
+        "category": "scheduling",
+        "purpose": "Controlled civil-date calendar with day, week and month views; products own filtering, permissions, data fetching and record details.",
+        "variants": ["day", "week", "month"],
+        "states": [
+          "loading skeleton",
+          "empty period",
+          "events",
+          "selected day",
+          "today"
+        ],
+        "tokens": [
+          "--wl-space-1",
+          "--wl-space-2",
+          "--wl-space-3",
+          "--wl-space-4",
+          "--wl-border",
+          "--wl-surface",
+          "--wl-accent",
+          "--wl-on",
+          "--wl-text",
+          "--wl-secondary"
+        ],
+        "accessibility": [
+          "Named grid with rows and cells, full date names and arrow-key day selection.",
+          "Named controls for previous/next/today; weekly scroll region is keyboard reachable.",
+          "Events and day buttons are separate actions; event activation does not select a day."
+        ],
+        "responsive": [
+          "Month fits narrow containers; week allows horizontal scrolling; the host arranges the optional agenda sidebar."
+        ],
+        "limitations": [
+          "Civil dates use YYYY-MM-DD. Display time strings are supplied by the product.",
+          "This is a calendar display, not a slot reservation, timezone conversion or permission engine.",
+          "Month shows three event summaries per day plus a count; selecting the day exposes the complete filtered agenda in the host."
+        ],
+        "tests": [
+          "packages/ui-react/test/ScheduleCalendar.test.tsx",
+          "Consumer Wert Flow calendar-profiles-tow.spec.ts (desktop/mobile); visual/axe checks recorded by consumer."
+        ],
+        "documentation": ["packages/ui-react/README.md"],
+        "compatibility": [
+          "Requires React 19 and official Will Labs tokens/styles."
+        ],
+        "changes": [
+          "Added controlled day/week/month scheduling with date-only events and partial loading."
+        ]
+      }
+    },
+    {
+      "id": "ExperienceLayout",
+      "name": "ExperienceLayout",
+      "framework": "react",
+      "status": "exported",
+      "description": "A branded entry or recovery composition; it never owns authentication or navigation.",
+      "contract": {
+        "props": [
+          {
+            "name": "brand",
+            "required": true,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "eyebrow",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "description",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "children",
+            "required": true,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "footer",
+            "required": false,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "variant",
+            "required": false,
+            "type": "\"arrival\" | \"missing\" | \"restricted\"",
+            "event": false,
+            "default": "arrival"
+          },
+          {
+            "name": "contained",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/ExperienceLayout.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "curated",
+      "design": {
+        "category": "composition",
+        "purpose": "Branded entry and recovery composition; consumers own authentication, permissions, text and navigation.",
+        "variants": ["arrival", "missing", "restricted", "contained"],
+        "states": ["playing", "paused", "reduced motion"],
+        "accessibility": [
+          "Decorative illustration is hidden from assistive technology.",
+          "Continuous motion has a pause/resume control; reduced motion disables animation."
+        ],
+        "responsive": [
+          "Stacked story/content on narrow screens, two columns on desktop."
+        ],
+        "tests": ["packages/ui-react/test/ExperienceLayout.test.tsx"],
+        "documentation": "README.md#experiencelayout",
+        "compatibility": "New optional composition; no authentication behavior is implemented by the library."
+      }
     }
   ],
   "sources": [
@@ -18447,7 +18741,7 @@
     },
     {
       "file": "packages/ui-react/src/CartesianChart.tsx",
-      "sha256": "1848fa6612545122d2b14af03d40762914b5011bfd9ca2108590b34f79e449fd"
+      "sha256": "97058b2d91de00ff69d5266bbd0f985732e76e22338b55e7091956768fd58546"
     },
     {
       "file": "packages/ui-react/src/chart-geometry.ts",
@@ -18471,7 +18765,7 @@
     },
     {
       "file": "packages/ui-react/src/DataTable.tsx",
-      "sha256": "2d3f05f75c535102e5afc66e93c5152523cc58f9496a82570ec0983bc1a438fe"
+      "sha256": "e0bd03ba65e8ab12b765907dbfd3758c70b42e05e736f3c8ae5b8ad6c07ab053"
     },
     {
       "file": "packages/ui-react/src/Divider.tsx",
@@ -18482,16 +18776,20 @@
       "sha256": "756f7619ab9ace9c270ced64cd08c9ca8073c63cff3a2bbf51146f89aaf4d21c"
     },
     {
+      "file": "packages/ui-react/src/ExperienceLayout.tsx",
+      "sha256": "155469d6c9ff49ed3943d007b6e37878e30c83f1c3730d5d61b81dfba0a4bd52"
+    },
+    {
       "file": "packages/ui-react/src/feedback.tsx",
       "sha256": "d1f0a7f240f800074b3f6ac75ae278fae83870ffa08ed34341f9d008e5f095dc"
     },
     {
       "file": "packages/ui-react/src/fields.tsx",
-      "sha256": "3a22d60e5c9ddb665166631a2b6b75a893ed6a33682c03c37b110a02adcd7036"
+      "sha256": "b8640472adbc94536a7dcc04bbb6e9dd8ebfcc607d88af13b4e09bb39038ec1e"
     },
     {
       "file": "packages/ui-react/src/floating.tsx",
-      "sha256": "b31784d95bbfd7cd28aa8f124507e6927ef181cc26146e9fcfee8b865f95f4f6"
+      "sha256": "419be62e87813205c008869a33599a434151d9d4d5138aa64cd0b224b1b5f513"
     },
     {
       "file": "packages/ui-react/src/FloatingWidget.tsx",
@@ -18507,7 +18805,7 @@
     },
     {
       "file": "packages/ui-react/src/index.ts",
-      "sha256": "512fb004fc1407fe9dfb5bfcff05111335b42392b34ce2c92c962b9966898247"
+      "sha256": "a0c31e08cb07bff1b2f9e4db03d169dca518296a72f1d25f6f6104f2ff003098"
     },
     {
       "file": "packages/ui-react/src/LabPage.tsx",
@@ -18523,15 +18821,19 @@
     },
     {
       "file": "packages/ui-react/src/overlays.tsx",
-      "sha256": "12b0ef7fdb82a0845ce6af4754ebf4174f62c3c30d4d00437264849c2a8e2a86"
+      "sha256": "a57695a6b2da6cd86a69ad1244d4963af90d42fd9950d188ed967fae0c6cbc99"
     },
     {
       "file": "packages/ui-react/src/Pagination.tsx",
-      "sha256": "8a2b19bed67e7f25d121877130e379da3a7293e9f7d86c91d2970bd50d9670a8"
+      "sha256": "f3eb60a4244e1f1ca3083c3d4e5d8e42acd724257255caddf7c390c334c99291"
     },
     {
       "file": "packages/ui-react/src/Progress.tsx",
       "sha256": "8afd29906f739c06e69939aa249ac84f694c20fb297e2f5626f32c6208ba7e2f"
+    },
+    {
+      "file": "packages/ui-react/src/ScheduleCalendar.tsx",
+      "sha256": "a456b1f458a705907cad09ffc680504816392fdc0d07cbcbede7d4576d836001"
     },
     {
       "file": "packages/ui-react/src/SegmentedControl.tsx",
@@ -18586,10 +18888,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "a50fa7e4c3331a0934658f2150d63a31605565472fadf32f9740f705544528d5",
+  "sourceDigest": "214c9b2feb476aae89edfc8fad0aeabca49e805fbc2239631f051571e3f2b2d1",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.7",
-  "sourceCommit": "3b82546ad217e9171a3683ae4b534ae6c2f3c253",
-  "metadataDigest": "477cec8e00cd2949d9781ceae903b334f079e8942a1ff19a5f8ecc6c05771bae"
+  "version": "1.1.0-preview.18",
+  "sourceCommit": "90f88bbbb3682322330794c401e91271870d6aaf",
+  "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }

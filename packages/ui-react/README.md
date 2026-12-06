@@ -173,3 +173,21 @@ modal top layer. Escape closes the innermost popup and returns focus to its
 trigger. Initial focus is applied synchronously after the positioned layer
 mounts, avoiding a later animation-frame focus steal. Modal/form business
 confirmation and pending locks remain consumer-owned.
+
+### ScheduleCalendar
+
+Calendário controlado por datas civis ISO (`YYYY-MM-DD`), sem inventar um horário para eventos que só têm data. Propriedades obrigatórias: `label`, `date`, `today`, `view`, `events`, `onDateChange`, `onViewChange`, `onDaySelect` e `onEventSelect`. Opcionais: `selectedDate`, `loading` (padrão `false`) e `emptyLabel`.
+
+`CalendarEvent` contém `id`, `date` e `title`; `description`, `time` e `tone` são opcionais. `time` é texto já formatado pelo consumidor, e `tone` é `info`, `success`, `warning` ou `danger`. Não coloque regra de negócio, consulta HTTP ou dados secretos nesses eventos.
+
+`calendarRange(date, view)` retorna o intervalo civil exibido, incluindo os dias adjacentes do mês; `calendarShift(date, days)` desloca dias sem depender do fuso do navegador. O calendário preserva os controles durante `loading`, mostrando skeleton nos eventos. O consumidor busca apenas o intervalo, aplica filtros/ordenação e resolve o evento selecionado em drawer/modal. No celular a semana permite rolagem horizontal; o consumidor posiciona a lista lateral abaixo do calendário. A exibição de uma data não reserva automaticamente um horário ou capacidade de recepção.
+
+Calendário de recepção: `time`/`endTime` posicionam os eventos em grades horárias nas visões dia e semana. Solicitações sem horário ficam na faixa “A combinar”. O mês usa itens compactos com tooltip; o corpo livre inteiro do dia é selecionável. A biblioteca não cria períodos de permanência. `selectedDate` tem destaque suave separado do foco de teclado.
+
+`CartesianChart` mantém tooltip de leitura e abre Popover ao clicar ou pressionar Enter/Espaço. `ChartDatum.details` adiciona informações ao detalhamento sem mudar as séries. `Popover` também aceita `open`, `anchorRef` e `onClose(returnFocus)` para acionadores existentes, mantendo a API de `trigger`. A coluna de ações de DataTable usa largura intrínseca mínima e preserva a área de clique do menu.
+
+### ExperienceLayout
+
+Composição de entrada e recuperação. Propriedades obrigatórias: `brand`, `eyebrow`, `title`, `description` e `children`. O produto fornece os textos, formulário e ações; a biblioteca não autentica nem concede permissões. `variant` aceita `arrival` (padrão), `missing` e `restricted`. `contained` adapta a composição a uma área interna; `footer` é opcional.
+
+A cena vetorial é decorativa. Movimento contínuo pode ser pausado/retomado pelo controle visível. `prefers-reduced-motion: reduce` desativa animações e transições e remove o controle desnecessário. A composição conserva os tokens do tema no conteúdo e usa uma área narrativa com contraste independente. Em telas estreitas, os painéis se empilham.

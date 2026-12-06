@@ -1,4 +1,5 @@
-import { useCallback, useId, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useId, useRef, useState, type ReactNode } from "react";
+import { Popover } from "./overlays";
 import { Banner } from "./Banner";
 import { EmptyState } from "./EmptyState";
 import { LoadingState } from "./feedback";
@@ -8,6 +9,7 @@ export type ChartDatum = {
   id: string;
   label: string;
   values: Record<string, number>;
+  details?: { label: string; value: string }[];
 };
 export type ChartSeries = {
   key: string;
@@ -27,6 +29,7 @@ export type CartesianChartProps = {
   showLegend?: boolean;
   loading?: boolean;
   error?: string;
+  renderDetails?: (datum: ChartDatum) => ReactNode;
 };
 const defaultFormat = (value: number) =>
   new Intl.NumberFormat("pt-BR").format(value);
@@ -41,9 +44,13 @@ export function CartesianChart({
   showLegend = true,
   loading = false,
   error,
+  renderDetails,
 }: CartesianChartProps) {
   const root = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
+  const [pinned, setPinned] = useState<number | null>(null);
+  const anchor = useRef<HTMLElement | SVGElement | null>(null);
+  const restoring = useRef(false);
   const [selected, setSelected] = useState<number | null>(null);
   const id = useId();
   const measure = useCallback((element: HTMLDivElement | null) => {
@@ -104,10 +111,19 @@ export function CartesianChart({
   const band = plotHeight / data.length;
   const activeIndex =
     selected === null ? null : Math.max(0, Math.min(data.length - 1, selected));
+  const pinnedDatum = pinned === null ? undefined : data[pinned];
   const active = activeIndex === null ? undefined : data[activeIndex];
   const tone = (item: ChartSeries) => `var(--wl-${item.tone ?? "accent"})`;
-  const pick = (event: PointerEvent<SVGSVGElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
+  const indexAt = (event: {
+    clientX: number;
+    clientY: number;
+    currentTarget: Element;
+  }) => {
+    const svg = event.currentTarget.matches("svg")
+      ? event.currentTarget
+      : event.currentTarget.querySelector("svg");
+    const box = svg?.getBoundingClientRect();
+    if (!box) return 0;
     const coordinate =
       kind === "area"
         ? ((event.clientX - box.left) * width) / box.width - left
@@ -116,7 +132,7 @@ export function CartesianChart({
       kind === "area"
         ? Math.round((coordinate / plotWidth) * (data.length - 1))
         : Math.floor(coordinate / band);
-    setSelected(Math.max(0, Math.min(data.length - 1, index)));
+    return Math.max(0, Math.min(data.length - 1, index));
   };
   const labelStep = Math.max(
     1,
@@ -134,14 +150,43 @@ export function CartesianChart({
       aria-label={label}
       tabIndex={0}
       aria-describedby={`${id}-instructions${active ? ` ${id}-tooltip` : ""}`}
-      onFocus={() => setSelected(0)}
-      onBlur={() => setSelected(null)}
+      onFocus={(event) => {
+        if (event.target === event.currentTarget) {
+          if (restoring.current) {
+            restoring.current = false;
+            return;
+          }
+          setSelected(0);
+        }
+      }}
+      onBlur={() => {
+        if (pinned === null) setSelected(null);
+      }}
       onPointerLeave={() => {
         if (document.activeElement !== root.current) setSelected(null);
       }}
+      onClick={(event) => {
+        const svg = (event.target as Element).closest("svg");
+        if (svg?.parentElement !== root.current) return;
+        anchor.current =
+          event.target instanceof SVGElement ? event.target : root.current;
+        const index = indexAt(event);
+        setSelected(index);
+        setPinned(index);
+      }}
       onKeyDown={(event) => {
+        if (
+          (event.key === "Enter" || event.key === " ") &&
+          event.target === event.currentTarget
+        ) {
+          event.preventDefault();
+          anchor.current = root.current;
+          setPinned(activeIndex ?? 0);
+          return;
+        }
         if (event.key === "Escape") {
           setSelected(null);
+          setPinned(null);
           return;
         }
         if (
@@ -168,7 +213,7 @@ export function CartesianChart({
     >
       <span className="ui-visually-hidden" id={`${id}-instructions`}>
         Use as setas para consultar os valores; Home e End vão ao início e ao
-        fim. Escape fecha a consulta.
+        fim. Enter abre os detalhes; Escape fecha a consulta.
       </span>
       <svg
         width="100%"
@@ -176,8 +221,9 @@ export function CartesianChart({
         viewBox={`0 0 ${width} ${chartHeight}`}
         role="img"
         aria-labelledby={`${id}-title`}
-        onPointerMove={pick}
-        onPointerDown={pick}
+        onPointerMove={(event) => {
+          if (pinned === null) setSelected(indexAt(event));
+        }}
       >
         <title id={`${id}-title`}>
           {label}: {data.length} intervalos;{" "}
@@ -339,7 +385,7 @@ export function CartesianChart({
           ))}
         </div>
       )}
-      {active && (
+      {active && pinned === null && (
         <div
           id={`${id}-tooltip`}
           role="tooltip"
@@ -353,6 +399,37 @@ export function CartesianChart({
             </span>
           ))}
         </div>
+      )}
+      {pinnedDatum && (
+        <Popover
+          open
+          anchorRef={anchor}
+          title={`${label} · ${pinnedDatum.label}`}
+          onClose={(returnFocus) => {
+            restoring.current = returnFocus;
+            setPinned(null);
+            setSelected(null);
+            if (returnFocus) root.current?.focus({ preventScroll: true });
+          }}
+        >
+          <div className="wl-react-chart-details">
+            <dl>
+              {series.map((item) => (
+                <div key={item.key}>
+                  <dt>{item.label}</dt>
+                  <dd>{formatValue(pinnedDatum.values[item.key] ?? 0)}</dd>
+                </div>
+              ))}
+              {pinnedDatum.details?.map((item) => (
+                <div key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {renderDetails?.(pinnedDatum)}
+          </div>
+        </Popover>
       )}
     </div>
   );

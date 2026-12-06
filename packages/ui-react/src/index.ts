@@ -72,3 +72,17 @@ export type {
 } from "./SegmentedControl";
 export type { FormGridProps } from "./FormGrid";
 export type { CheckboxProps } from "./Checkbox";
+
+export {
+  ScheduleCalendar,
+  calendarRange,
+  calendarShift,
+} from "./ScheduleCalendar";
+export type {
+  ScheduleCalendarProps,
+  CalendarEvent,
+  CalendarView,
+} from "./ScheduleCalendar";
+
+export { ExperienceLayout } from "./ExperienceLayout";
+export type { ExperienceLayoutProps } from "./ExperienceLayout";
