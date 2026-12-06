@@ -21,11 +21,11 @@
   "library": {
     "path": ".",
     "package": "@will-labs/ui-react",
-    "version": "1.1.0-preview.6",
+    "version": "1.1.0-preview.7",
     "catalogCommand": "catalog",
-    "sourceCommit": "4f319238e9774b8a3795ee673f30200656b24668",
-    "catalogSha256": "aa7b41166cae403aff0fb629acbadd4642550d08e75974d131b81cba889f300d",
-    "sourceDigest": "ffca112e4bfab06ec50ffb568778ddff73ec53ef8a756d51597085b50679e04a",
+    "sourceCommit": "3b82546ad217e9171a3683ae4b534ae6c2f3c253",
+    "catalogSha256": "e122586610fea70f3817e7891f8647bfaf48f59156283187c8f1af448fdb9556",
+    "sourceDigest": "a50fa7e4c3331a0934658f2150d63a31605565472fadf32f9740f705544528d5",
     "sourceState": "committed source snapshot"
   },
   "baseline": ".will-labs/ui-baseline.json"
