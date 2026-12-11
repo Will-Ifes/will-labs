@@ -19056,7 +19056,7 @@
   "sourceDigest": "d8b9886ceba29d0b4e06c2134b4599fc0f4b45e5ad6a9837d50e3043ae4d9cab",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.21",
+  "version": "1.1.0-preview.24",
   "sourceCommit": "52d568cf29d12a144186f79c2b709cd5c11cb0fa",
   "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }

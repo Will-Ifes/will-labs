@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@will-labs/ui-react": "1.0.1",
+    "@will-labs/ui-react": "file:../../packages/ui-react",
     "@will-labs/ui": "1.0.1",
     "@will-labs/tokens": "1.0.1",
     "react": "19.3.0",
