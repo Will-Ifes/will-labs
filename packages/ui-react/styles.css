@@ -1542,9 +1542,6 @@
     margin: 0;
     border-radius: var(--wl-radius-control) var(--wl-radius-control) 0 0;
   }
-  .wl-react-dialog-layout {
-    max-height: 92dvh;
-  }
   .wl-react-dialog footer {
     padding-bottom: max(var(--wl-space-4), env(safe-area-inset-bottom));
   }
