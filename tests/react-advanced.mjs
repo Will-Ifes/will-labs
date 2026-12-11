@@ -59,6 +59,27 @@ try {
       await page.getByRole("button", { name: "Abrir modal" }).click();
       const modal = page.getByRole("dialog", { name: "Arquivar fluxo?" });
       await withinViewport(modal);
+      const scroll = await modal.evaluate((dialog) => {
+        const body = dialog.querySelector(".wl-react-dialog-body");
+        const header = dialog.querySelector(".wl-react-dialog-layout > header");
+        for (let index = 0; index < 60; index++) {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = `Long dialog content ${index}`;
+          body.append(paragraph);
+        }
+        const headerTop = header.getBoundingClientRect().top;
+        body.scrollTop = body.scrollHeight;
+        return {
+          outerOverflow: dialog.scrollHeight - dialog.clientHeight,
+          innerOverflow: body.scrollHeight - body.clientHeight,
+          atEnd: body.scrollHeight - body.clientHeight - body.scrollTop,
+          headerMovement: header.getBoundingClientRect().top - headerTop,
+        };
+      });
+      assert.equal(scroll.outerOverflow, 0, "only the dialog body scrolls");
+      assert.ok(scroll.innerOverflow > 0, "long content remains scrollable");
+      assert.ok(scroll.atEnd <= 1, "the end of the content is reachable");
+      assert.equal(scroll.headerMovement, 0, "header stays visible");
       await page.keyboard.press("Escape");
       await modal.waitFor({ state: "hidden" });
       assert.equal(

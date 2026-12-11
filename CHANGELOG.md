@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.24
+
+- Corrige a rolagem dupla de Modal e Drawer: o layout flexível respeita a altura interna do diálogo, mantendo cabeçalho e rodapé visíveis enquanto somente o corpo rola.
+
 Versões seguem [versionamento semântico](https://semver.org/lang/pt-BR/), com alterações registradas por versão.
 
 ## Não lançado
