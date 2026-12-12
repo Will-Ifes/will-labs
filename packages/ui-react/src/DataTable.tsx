@@ -80,6 +80,7 @@ export function DataTable({
         <label>
           Filtrar nesta página
           <input
+            className="ui-input"
             type="search"
             value={filter}
             onChange={(event) => {

@@ -2,6 +2,7 @@ import {
   useEffect,
   useEffectEvent,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -40,6 +41,10 @@ export function Select({
   disabled = false,
   help,
   error,
+  searchMode = "panel",
+  name,
+  required = false,
+  clearable = false,
 }: {
   label: string;
   options?: SelectOption[];
@@ -51,6 +56,10 @@ export function Select({
   disabled?: boolean;
   help?: string | undefined;
   error?: string | undefined;
+  searchMode?: "panel" | "inline";
+  name?: string;
+  required?: boolean;
+  clearable?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -58,16 +67,44 @@ export function Select({
   const [chosen, setChosen] = useState<SelectOption | null>(null);
   const [busy, setBusy] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const pendingLoad = useRef<PendingLoad | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
+  const inlineInput = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
   const id = useId();
-  const items = loadOptions ? loaded : options;
-  const selected = [...options, ...loaded, ...(chosen ? [chosen] : [])].find(
-    (item) => item.value === value,
-  );
+  const inline = searchMode === "inline";
+  const source = loadOptions
+    ? busy && inline
+      ? EMPTY_SELECT_OPTIONS
+      : loaded
+    : inline
+      ? options.filter((item) =>
+          item.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
+        )
+      : options;
+  const items =
+    inline && clearable && value && !query
+      ? [{ value: "", label: "Limpar seleção" }, ...source]
+      : source;
+  const matchingOptions = inline
+    ? [chosen, ...loaded, ...options]
+    : [...options, ...loaded, chosen];
+  const selected =
+    inline && !value
+      ? undefined
+      : matchingOptions.find((item) => item?.value === value);
   useEffect(() => () => cancelPendingLoad(pendingLoad), []);
+  useLayoutEffect(() => {
+    inlineInput.current?.setCustomValidity(
+      required && !value ? "Selecione uma opção da lista." : "",
+    );
+  }, [inline, required, value]);
+  useEffect(() => {
+    if (open && inline && activeIndex >= 0)
+      optionRefs.current[activeIndex]?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex, inline, open]);
   const requestOptions = (term: string) => {
     if (!loadOptions) return;
     cancelPendingLoad(pendingLoad);
@@ -98,9 +135,13 @@ export function Select({
   const close = (focus: boolean) => {
     cancelPendingLoad(pendingLoad);
     setOpen(false);
-    if (focus) trigger.current?.focus({ preventScroll: true });
+    if (focus)
+      (inline ? inlineInput.current : trigger.current)?.focus({
+        preventScroll: true,
+      });
   };
   const focusInitialOption = useEffectEvent(() => {
+    if (inline) return;
     if (loadOptions) search.current?.focus();
     else
       optionRefs.current[
@@ -114,11 +155,12 @@ export function Select({
   useEffect(() => {
     if (open) focusInitialOption();
   }, [open]);
-  const show = () => {
+  const show = (term = "") => {
     if (!disabled) {
-      setQuery("");
+      setQuery(term);
+      setActiveIndex(-1);
       setOpen(true);
-      requestOptions("");
+      requestOptions(term);
     }
   };
   const choose = (item: SelectOption) => {
@@ -148,67 +190,142 @@ export function Select({
   };
   return (
     <div className="ui-field wl-react-select">
-      <FieldLabel id={`${id}-label`}>{label}</FieldLabel>
-      <Button
-        ref={trigger}
-        variant="outline"
-        size={size}
-        className="wl-react-select-trigger"
-        disabled={disabled}
-        aria-labelledby={`${id}-label ${id}-current`}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-controls={open ? `${id}-list` : undefined}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error || help ? `${id}-message` : undefined}
-        onClick={() => (open ? close(true) : show())}
-        onKeyDown={(event) => {
-          if (["ArrowDown", "ArrowUp", " "].includes(event.key)) {
-            event.preventDefault();
-            show();
-          }
-        }}
+      <FieldLabel
+        id={`${id}-label`}
+        {...(inline ? { htmlFor: id } : {})}
+        required={required}
       >
-        <span id={`${id}-current`} data-placeholder={selected ? undefined : ""}>
-          {selected ? (
-            <>
-              {selected.avatar && (
-                <span className="wl-react-avatar" aria-hidden="true">
-                  {selected.avatar}
-                </span>
-              )}
-              {selected.label}
-            </>
-          ) : (
-            placeholder
-          )}
-        </span>
-        <svg
-          className="wl-react-select-chevron"
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
+        {label}
+      </FieldLabel>
+      {name && (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      )}
+      {inline ? (
+        <input
+          ref={inlineInput}
+          id={id}
+          type="text"
+          className={`ui-input ui-input--${size}`}
+          role="combobox"
+          autoComplete="off"
+          disabled={disabled}
+          required={required && !value}
+          aria-required={required || undefined}
+          aria-autocomplete="list"
+          aria-expanded={open}
+          aria-controls={open ? `${id}-list` : undefined}
+          aria-activedescendant={
+            open && items[activeIndex]
+              ? `${id}-option-${activeIndex}`
+              : undefined
+          }
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || help ? `${id}-message` : undefined}
+          placeholder={placeholder}
+          value={open ? query : (selected?.label ?? "")}
+          onFocus={(event) => event.currentTarget.select()}
+          onClick={() => {
+            if (!open) show();
+          }}
+          onChange={(event) => show(event.target.value)}
+          onBlur={(event) => {
+            if (
+              !document
+                .getElementById(`${id}-popup`)
+                ?.contains(event.relatedTarget)
+            )
+              close(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) return;
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              if (!open) show();
+              else if (items.length) {
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                const next =
+                  activeIndex < 0
+                    ? step === 1
+                      ? 0
+                      : items.length - 1
+                    : (activeIndex + step + items.length) % items.length;
+                setActiveIndex(next);
+              }
+            } else if (event.key === "Enter" && open) {
+              event.preventDefault();
+              const item = items[activeIndex];
+              if (item) choose(item);
+              else if (loadError) requestOptions(query);
+            } else if (event.key === "Tab" && open) {
+              close(false);
+            }
+          }}
+        />
+      ) : (
+        <Button
+          ref={trigger}
+          variant="outline"
+          size={size}
+          className="wl-react-select-trigger"
+          disabled={disabled}
+          aria-labelledby={`${id}-label ${id}-current`}
+          aria-expanded={open}
+          aria-haspopup="listbox"
+          aria-controls={open ? `${id}-list` : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || help ? `${id}-message` : undefined}
+          onClick={() => (open ? close(true) : show())}
+          onKeyDown={(event) => {
+            if (["ArrowDown", "ArrowUp", " "].includes(event.key)) {
+              event.preventDefault();
+              show();
+            }
+          }}
         >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </Button>
+          <span
+            id={`${id}-current`}
+            data-placeholder={selected ? undefined : ""}
+          >
+            {selected ? (
+              <>
+                {selected.avatar && (
+                  <span className="wl-react-avatar" aria-hidden="true">
+                    {selected.avatar}
+                  </span>
+                )}
+                {selected.label}
+              </>
+            ) : (
+              placeholder
+            )}
+          </span>
+          <svg
+            className="wl-react-select-chevron"
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </Button>
+      )}
       <ValidationMessage id={`${id}-message`} error={error} help={help} />
       <FloatingLayer
         open={open}
-        anchorRef={trigger}
+        anchorRef={inline ? inlineInput : trigger}
         onClose={close}
-        id={`${id}-list`}
-        role="listbox"
-        initialFocus
+        id={inline ? `${id}-popup` : `${id}-list`}
+        role={inline ? "group" : "listbox"}
+        initialFocus={!inline}
         label={label}
         minWidth
         className="wl-react-select-panel"
       >
-        {loadOptions && (
+        {loadOptions && !inline && (
           <input
             ref={search}
             className="ui-input"
@@ -223,7 +340,13 @@ export function Select({
             placeholder="Buscar opção"
           />
         )}
-        <div className="wl-react-option-list" aria-busy={busy}>
+        <div
+          className="wl-react-option-list"
+          id={inline ? `${id}-list` : undefined}
+          role={inline ? "listbox" : undefined}
+          aria-label={inline ? label : undefined}
+          aria-busy={busy}
+        >
           {items.map((item, index) => (
             <div
               key={item.value}
@@ -231,9 +354,14 @@ export function Select({
                 optionRefs.current[index] = node;
               }}
               role="option"
+              id={inline ? `${id}-option-${index}` : undefined}
               tabIndex={-1}
               aria-selected={item.value === value}
+              data-active={inline && index === activeIndex ? "" : undefined}
               className="wl-react-option"
+              onMouseDown={
+                inline ? (event) => event.preventDefault() : undefined
+              }
               onClick={() => choose(item)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -264,6 +392,8 @@ export function Select({
           <Button
             size="small"
             variant="outline"
+            tabIndex={inline ? -1 : undefined}
+            onMouseDown={inline ? (event) => event.preventDefault() : undefined}
             onClick={() => requestOptions(query)}
           >
             Tentar novamente

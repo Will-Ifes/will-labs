@@ -1759,6 +1759,13 @@
             "default": false
           },
           {
+            "name": "layout",
+            "required": false,
+            "type": "\"default\" | \"leading\"",
+            "event": false,
+            "default": "default"
+          },
+          {
             "name": "ref",
             "required": false,
             "type": "Ref<HTMLButtonElement>",
@@ -1768,6 +1775,53 @@
             "name": "key",
             "required": false,
             "type": "Key",
+            "event": false
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/Button.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
+    },
+    {
+      "id": "ButtonLink",
+      "name": "ButtonLink",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "variant",
+            "required": false,
+            "type": "ButtonVariant",
+            "event": false,
+            "default": "primary"
+          },
+          {
+            "name": "size",
+            "required": false,
+            "type": "ButtonSize",
+            "event": false,
+            "default": "medium"
+          },
+          {
+            "name": "className",
+            "required": false,
+            "type": "string",
+            "event": false,
+            "default": ""
+          },
+          {
+            "name": "as",
+            "required": false,
+            "type": "As",
             "event": false
           }
         ]
@@ -3583,6 +3637,12 @@
             "name": "loading",
             "required": false,
             "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "layout",
+            "required": false,
+            "type": "\"default\" | \"leading\"",
             "event": false
           },
           {
@@ -7062,6 +7122,12 @@
             "event": false
           },
           {
+            "name": "pattern",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
             "name": "accept",
             "required": false,
             "type": "string",
@@ -7125,12 +7191,6 @@
             "name": "multiple",
             "required": false,
             "type": "boolean",
-            "event": false
-          },
-          {
-            "name": "pattern",
-            "required": false,
-            "type": "string",
             "event": false
           },
           {
@@ -11314,6 +11374,12 @@
             "event": false
           },
           {
+            "name": "pattern",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
             "name": "accept",
             "required": false,
             "type": "string",
@@ -11365,12 +11431,6 @@
             "name": "multiple",
             "required": false,
             "type": "boolean",
-            "event": false
-          },
-          {
-            "name": "pattern",
-            "required": false,
-            "type": "string",
             "event": false
           },
           {
@@ -11493,14 +11553,14 @@
           {
             "name": "variant",
             "required": false,
-            "type": "\"search\" | \"error\" | \"default\"",
+            "type": "\"default\" | \"search\" | \"error\"",
             "event": false,
             "default": "default"
           },
           {
             "name": "context",
             "required": false,
-            "type": "\"search\" | \"general\" | \"vehicles\" | \"clients\" | \"orders\" | \"quotes\" | \"finance\" | \"appointments\" | \"inventory\" | \"filter\"",
+            "type": "\"search\" | \"filter\" | \"general\" | \"vehicles\" | \"clients\" | \"orders\" | \"quotes\" | \"finance\" | \"appointments\" | \"inventory\"",
             "event": false,
             "default": "general"
           }
@@ -11630,7 +11690,7 @@
           {
             "name": "align",
             "required": false,
-            "type": "\"start\" | \"center\" | \"end\"",
+            "type": "\"center\" | \"start\" | \"end\"",
             "event": false,
             "default": "start"
           },
@@ -11944,7 +12004,7 @@
           {
             "name": "align",
             "required": false,
-            "type": "\"start\" | \"center\" | \"end\"",
+            "type": "\"center\" | \"start\" | \"end\"",
             "event": false,
             "default": "start"
           },
@@ -12143,6 +12203,33 @@
             "required": false,
             "type": "string",
             "event": false
+          },
+          {
+            "name": "searchMode",
+            "required": false,
+            "type": "\"inline\" | \"panel\"",
+            "event": false,
+            "default": "panel"
+          },
+          {
+            "name": "name",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "required",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "clearable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           }
         ]
       },
@@ -16476,6 +16563,12 @@
             "event": false
           },
           {
+            "name": "pattern",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
             "name": "accept",
             "required": false,
             "type": "string",
@@ -16539,12 +16632,6 @@
             "name": "multiple",
             "required": false,
             "type": "boolean",
-            "event": false
-          },
-          {
-            "name": "pattern",
-            "required": false,
-            "type": "string",
             "event": false
           },
           {
@@ -18346,6 +18433,13 @@
             "required": false,
             "type": "TransitionEventHandler<HTMLFieldSetElement>",
             "event": true
+          },
+          {
+            "name": "columns",
+            "required": false,
+            "type": "\"auto\" | \"responsive\" | \"single\"",
+            "event": false,
+            "default": "responsive"
           }
         ]
       },
@@ -18894,7 +18988,7 @@
     },
     {
       "file": "packages/ui-react/src/Button.tsx",
-      "sha256": "e9780d2ec588515b8584e50a0b4aa52bc18385430a5a07da696a266072a15b3a"
+      "sha256": "e0d010ce949f357891c38e46c00e1a7ae15be0d8c23b6ed8ec2b59dfcb9442c0"
     },
     {
       "file": "packages/ui-react/src/CartesianChart.tsx",
@@ -18910,7 +19004,7 @@
     },
     {
       "file": "packages/ui-react/src/CinematicMedia.tsx",
-      "sha256": "6906868417ab884db1fd05b626e43c5f9551d35017b063fa5bc809f568da9ff9"
+      "sha256": "b2ab45ed29f6c3855ea9fd9b203d64364d799f3cb0a315f328aa2b05bd3d8fca"
     },
     {
       "file": "packages/ui-react/src/Code.tsx",
@@ -18926,7 +19020,7 @@
     },
     {
       "file": "packages/ui-react/src/DataTable.tsx",
-      "sha256": "e0bd03ba65e8ab12b765907dbfd3758c70b42e05e736f3c8ae5b8ad6c07ab053"
+      "sha256": "6e727faa210f0f3c429d9316f3e3c36f88c60ae12f2b832ea2080926f264adb7"
     },
     {
       "file": "packages/ui-react/src/Divider.tsx",
@@ -18938,7 +19032,7 @@
     },
     {
       "file": "packages/ui-react/src/ExperienceLayout.tsx",
-      "sha256": "f463e1fb674c9a316b51184283d7a19e90b740f5d8b500cdf61e685a4c1e1df1"
+      "sha256": "63196b576d9be1754c7804841b3806c6e41a317f906e31ee07168e7d0ea313b6"
     },
     {
       "file": "packages/ui-react/src/feedback.tsx",
@@ -18958,7 +19052,7 @@
     },
     {
       "file": "packages/ui-react/src/FormGrid.tsx",
-      "sha256": "5404c1354eb1843f4923bb5faf600db652748890a5a90c735940aa1b8f4baeb6"
+      "sha256": "7dc80b10f0050df94d076a19df65fde917580933b20c825c8ee5ff6363364579"
     },
     {
       "file": "packages/ui-react/src/IconButton.tsx",
@@ -18966,7 +19060,7 @@
     },
     {
       "file": "packages/ui-react/src/index.ts",
-      "sha256": "7d7a6f110c285d7b8e222193e4b49fab880eb002f78af24227c7d6e6a9e53d36"
+      "sha256": "adeff8c4ad6bc0de17faf8dcbe21f1d33605171ec6884a9d36271034fe1d9836"
     },
     {
       "file": "packages/ui-react/src/LabPage.tsx",
@@ -18994,7 +19088,7 @@
     },
     {
       "file": "packages/ui-react/src/RotatingText.tsx",
-      "sha256": "1ab7aa7227e278f59badf519bd49095e6960916b14a129ac657230c39ab2f230"
+      "sha256": "882d49aef617c0526a1e386f0952d5e6046e00328fbfefcc25b2a690f139fd4b"
     },
     {
       "file": "packages/ui-react/src/ScheduleCalendar.tsx",
@@ -19010,7 +19104,7 @@
     },
     {
       "file": "packages/ui-react/src/selectors.tsx",
-      "sha256": "ff3e3b9dcb727df9230309669f77d466a97aab300f2825417985a9b9fb2ecec5"
+      "sha256": "0807e95d7485a181e594e7459b3f5ce23c3295fdd973d298ae689159e08d8902"
     },
     {
       "file": "packages/ui-react/src/Stepper.tsx",
@@ -19053,10 +19147,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "d8b9886ceba29d0b4e06c2134b4599fc0f4b45e5ad6a9837d50e3043ae4d9cab",
+  "sourceDigest": "f92e07e71d0e22bd71a2bbe961748263d54b1ad8ee89ea2b0eb2c6f03d3eebd9",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.24",
-  "sourceCommit": "52d568cf29d12a144186f79c2b709cd5c11cb0fa",
+  "version": "1.1.0-preview.25",
+  "sourceCommit": "e029d847cd44be95fe93071bac1ff96c506554b1",
   "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }
