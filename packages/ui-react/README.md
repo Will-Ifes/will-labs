@@ -14,6 +14,8 @@ No repositório, a API é consumida por `apps/site` no catálogo, no Lab demonst
 
 Componentes: Button, IconButton, Surface, TextField, TextareaField, NumberField, DateField, TimeField, FileUpload, Select, Multiselect, ValidationMessage, Divider, Tag, Switch, Tabs, Code, Table, Banner, EmptyState, Progress, Stepper, Wizard, LabPage, Modal, Drawer, Popover, FloatingWidget, Dropdown, ContextMenu, Tooltip, Toast, Skeleton, Avatar, ImageFigure, Carousel, Diagram e Comparison. O pacote usa os tokens de `@will-labs/tokens` e as classes de `@will-labs/ui/styles.css`; essa dependência de CSS é transitória enquanto os estilos são migrados.
 
+O contêiner define o espaçamento entre `Surface`s. Use `gap: var(--wl-gap)` em uma grade ou em um flexbox vertical. Em um layout lado a lado, `align-items: stretch` alinha o topo e iguala a altura dos cards da mesma linha.
+
 ```tsx
 import "@will-labs/tokens/semantic.css";
 import "@will-labs/ui/styles.css";

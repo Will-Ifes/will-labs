@@ -40,9 +40,6 @@ wl-panel {
 .ui-surface > :last-child {
   margin-bottom: 0;
 }
-.ui-surface + .ui-surface {
-  margin-top: var(--wl-gap);
-}
 .ui-button {
   text-decoration: none;
   display: inline-flex;
