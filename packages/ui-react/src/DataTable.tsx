@@ -13,10 +13,16 @@ export function DataTable({
   label,
   columns,
   rows,
+  searchEnabled = true,
+  debounceMs = 0,
+  searchSeparator,
 }: {
   label: string;
   columns: string[];
   rows: DataRow[];
+  searchEnabled?: boolean;
+  debounceMs?: number;
+  searchSeparator?: string;
 }) {
   const [mobile, setMobile] = useState(
     () =>
@@ -33,22 +39,33 @@ export function DataTable({
     column: number;
     descending: boolean;
   } | null>(null);
-  const [filter, setFilter] = useState("");
+  const [scroll, setScroll] = useState(0);
+  const [draft, setDraft] = useState("");
+  const [settled, setSettled] = useState("");
+  const filter = searchEnabled ? (debounceMs ? settled : draft) : "";
+  useEffect(() => {
+    if (!debounceMs || !searchEnabled) return;
+    const timer = setTimeout(() => {
+      setSettled(draft);
+      setScroll(0);
+    }, debounceMs);
+    return () => clearTimeout(timer);
+  }, [draft, debounceMs, searchEnabled]);
   const [selected, setSelected] = useState<DataRow | null>(null);
   const [context, setContext] = useState<{
     row: DataRow;
     x: number;
     y: number;
   } | null>(null);
-  const [scroll, setScroll] = useState(0);
   const trigger = useRef<HTMLElement | null>(null);
   const visible = useMemo(() => {
-    const filtered = rows.filter((row) =>
-      row.search
-        .join(" ")
-        .toLocaleLowerCase("pt-BR")
-        .includes(filter.toLocaleLowerCase("pt-BR")),
-    );
+    const terms = searchSeparator ? filter.split(searchSeparator, 2) : [filter];
+    const filtered = rows.filter((row) => {
+      const text = row.search.join(" ").toLocaleLowerCase("pt-BR");
+      return terms.every((term) =>
+        text.includes(term.trim().toLocaleLowerCase("pt-BR")),
+      );
+    });
     if (sort)
       filtered.sort(
         (a, b) =>
@@ -59,7 +76,7 @@ export function DataTable({
           ) * (sort.descending ? -1 : 1),
       );
     return filtered;
-  }, [rows, sort, filter]);
+  }, [rows, sort, filter, searchSeparator]);
   const virtual = !mobile && visible.length > 50;
   const start = virtual ? Math.max(0, Math.floor(scroll / 80) - 5) : 0;
   const end = virtual ? Math.min(visible.length, start + 18) : visible.length;
@@ -77,19 +94,25 @@ export function DataTable({
   return (
     <div className="wl-react-data-table">
       <div className="wl-react-table-tools">
-        <label>
-          Filtrar nesta página
-          <input
-            className="ui-input"
-            type="search"
-            value={filter}
-            onChange={(event) => {
-              setFilter(event.target.value);
-              setScroll(0);
-            }}
-            placeholder="Encontrar um registro…"
-          />
-        </label>
+        {searchEnabled && (
+          <label>
+            Filtrar nesta página
+            <input
+              className="ui-input"
+              type="search"
+              value={draft}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                if (!debounceMs) setScroll(0);
+              }}
+              placeholder={
+                searchSeparator
+                  ? "Buscar dois termos com " + searchSeparator
+                  : "Encontrar um registro…"
+              }
+            />
+          </label>
+        )}
         <span>{visible.length} registros nesta página</span>
       </div>
       {mobile ? (
@@ -280,9 +303,18 @@ export function DataTable({
                 </button>
               ))}
             </div>
-          ) : undefined
+          ) : (
+            <button
+              type="button"
+              className="ui-button ui-button--outline"
+              onClick={() => setSelected(null)}
+            >
+              Voltar à tabela
+            </button>
+          )
         }
       >
+        {selected && selected.search[0] && <h3>{selected.search[0]}</h3>}
         {selected &&
           (selected.details ?? (
             <dl className="wl-react-record-details">

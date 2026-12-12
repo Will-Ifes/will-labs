@@ -34,6 +34,7 @@ export function Select({
   label,
   options = EMPTY_SELECT_OPTIONS,
   loadOptions,
+  debounceMs = SEARCH_DEBOUNCE_MS,
   value,
   onChange,
   placeholder = "Selecione",
@@ -49,6 +50,7 @@ export function Select({
   label: string;
   options?: SelectOption[];
   loadOptions?: SelectLoader;
+  debounceMs?: number;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -129,7 +131,7 @@ export function Select({
             if (!controller.signal.aborted) setBusy(false);
           });
       },
-      term ? SEARCH_DEBOUNCE_MS : 0,
+      term ? debounceMs : 0,
     );
     pendingLoad.current = { timer, controller };
   };
