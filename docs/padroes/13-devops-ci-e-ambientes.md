@@ -27,7 +27,7 @@ Todo PR e todo push na `main` passam pelos mesmos estágios, nesta ordem, e o pr
 | 5   | Unitários e componentes | `npm run test:unit`                                   | Teste falho ou cobertura abaixo do piso |
 | 6   | Build                   | `npm run build`                                       | Build quebra                            |
 | 7   | Integração e migrations | `npm run test:integration`                            | Migration ou rota quebrada              |
-| 8   | E2E e acessibilidade    | `npm run test:e2e`, `npm run test:audit`              | Caminho crítico ou axe falha            |
+| 8   | E2E e acessibilidade    | `npm test`, `npm run test:audit`                      | Caminho crítico ou axe falha            |
 | 9   | Segurança               | `npm audit --audit-level=high`, varredura de segredos | Vulnerabilidade alta ou segredo no diff |
 | 10  | Deploy                  | Preview no PR; produção na `main`                     | Health check pós-deploy falha           |
 

@@ -1,62 +1,48 @@
+import assert from "node:assert/strict";
+import { once } from "node:events";
 import { spawn } from "node:child_process";
-import { setTimeout } from "node:timers/promises";
-const run = (command, args) =>
-  new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: "inherit" });
-    child.on("error", reject);
-    child.on("exit", (code) =>
-      code === 0
-        ? resolve()
-        : reject(new Error(`${command} ${args.join(" ")}: ${code}`)),
-    );
-  });
-await run(process.execPath, ["packages/tokens/build.mjs"]);
-await run("npm", ["run", "build:react"]);
-await run("npm", ["run", "build:site"]);
-// A dedicated port avoids accidentally validating a different running application.
-const port = "4185";
+
+async function run(command, args, env = process.env) {
+  const child = spawn(command, args, { env, stdio: "inherit" });
+  const [code] = await once(child, "exit");
+  if (code !== 0) throw new Error(command + " " + args.join(" ") + ": " + code);
+}
+
+const npm = process.env.npm_execpath;
+await run(process.execPath, [npm, "run", "build"], {
+  ...process.env,
+  WILL_LABS_BASE_PATH: "/",
+});
+
 const server = spawn(process.execPath, ["scripts/serve.mjs"], {
-  env: { ...process.env, PORT: port },
-  stdio: "inherit",
+  env: { ...process.env, PORT: "4185" },
+  stdio: ["ignore", "pipe", "inherit"],
 });
-let serverError;
-server.on("error", (e) => {
-  serverError = e;
-});
-server.on("exit", (code) => {
-  if (code) serverError = new Error("Servidor de teste não iniciou");
-});
+
 try {
-  let ready = false;
-  for (let i = 0; i < 40; i++) {
-    if (serverError) throw serverError;
-    const response = await fetch(
-      `http://localhost:${port}/design-system`,
-    ).catch(() => null);
-    if (response?.ok) {
-      ready = true;
-      break;
-    }
-    await setTimeout(100);
+  await Promise.race([
+    once(server.stdout, "data").then(([data]) => process.stdout.write(data)),
+    once(server, "exit").then(() => {
+      throw new Error("Servidor de teste não iniciou");
+    }),
+  ]);
+
+  const base = "http://127.0.0.1:4185/";
+  const home = await fetch(base);
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /id="root"/);
+  for (const alias of ["react", "react/", "design-system", "design-system/"]) {
+    const response = await fetch(base + alias + "?source=old", {
+      redirect: "manual",
+    });
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), "/?source=old");
   }
-  if (!ready) throw new Error("Servidor de teste não respondeu");
-  process.env.BASE_URL = `http://localhost:${port}/design-system`;
-  process.env.REACT_BASE_URL = `http://localhost:${port}/react/`;
-  await run(process.execPath, ["tests/react-site.mjs"]);
-  await run(process.execPath, ["tests/react-advanced.mjs"]);
-  await run(process.execPath, ["tests/e2e.mjs"]);
-  await run(process.execPath, ["tests/states.mjs"]);
-  await run(process.execPath, ["tests/nontext.mjs"]);
-  await run(process.execPath, ["tests/contracts.mjs"]);
-  await run(process.execPath, ["tests/new-components.mjs"]);
-  await run(process.execPath, ["tests/audit-views.mjs"]);
-  await run(process.execPath, ["tests/audit-redesign.mjs"]);
-  await run(process.execPath, ["tests/audit-overlays.mjs"]);
-  await run(process.execPath, ["tests/audit-new.mjs"]);
-  await run(process.execPath, ["tests/audit-final.mjs"]);
-  await run(process.execPath, ["tests/audit-iteration.mjs"]);
-  await run(process.execPath, ["scripts/report.mjs"]);
-  await run(process.execPath, ["scripts/gallery.mjs"]);
+  assert.equal((await fetch(base + "package.json")).status, 404);
+
+  const env = { ...process.env, REACT_BASE_URL: base };
+  await run(process.execPath, [npm, "test"], env);
+  await run(process.execPath, [npm, "run", "test:audit"], env);
 } finally {
-  server.kill("SIGTERM");
+  server.kill();
 }

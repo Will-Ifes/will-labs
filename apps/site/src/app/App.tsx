@@ -1,25 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 import themes from "@will-labs/tokens/themes.json";
-import { Button, Modal } from "@will-labs/ui-react";
-import { ComponentCatalog } from "./ComponentCatalog";
-import { LabDesign } from "./LabDesign";
-import { LabAiStudio } from "./LabAiStudio";
-import { FlowDemo } from "./FlowDemo";
-import { AdvancedCatalog } from "./AdvancedCatalog";
-import { FoundationCatalog, foundationIds } from "./FoundationCatalog";
+import { Button, IconButton, Modal, TextField } from "@will-labs/ui-react";
+import { ComponentCatalog } from "../features/catalog/ComponentCatalog";
+import { LabDesign } from "../pages/LabDesign";
+import { LabAiStudio } from "../features/ai-studio/LabAiStudio";
+import { FlowDemo } from "../features/flow-demo/FlowDemo";
+import { AdvancedCatalog } from "../features/catalog/AdvancedCatalog";
+import {
+  FoundationCatalog,
+  foundationIds,
+} from "../features/catalog/FoundationCatalog";
 import {
   StructureNavigationCatalog,
   structureNavigationIds,
-} from "./StructureNavigationCatalog";
-import { FormsCatalog, formIds } from "./FormsCatalog";
-import { FeedbackCatalog, feedbackIds } from "./FeedbackCatalog";
-import { LayersCatalog, layerIds } from "./LayersCatalog";
-import { DataFlowCatalog, dataFlowIds } from "./DataFlowCatalog";
-import { GuideUsage } from "./GuideUsage";
-import { FirstPhaseGuide } from "./FirstPhaseGuide";
-import { CaseStudy } from "./CaseStudy";
+} from "../features/catalog/StructureNavigationCatalog";
+import { FormsCatalog, formIds } from "../features/catalog/FormsCatalog";
+import {
+  FeedbackCatalog,
+  feedbackIds,
+} from "../features/catalog/FeedbackCatalog";
+import { LayersCatalog, layerIds } from "../features/catalog/LayersCatalog";
+import {
+  DataFlowCatalog,
+  dataFlowIds,
+} from "../features/catalog/DataFlowCatalog";
+import { GuideUsage } from "../pages/GuideUsage";
+import { FirstPhaseGuide } from "../pages/FirstPhaseGuide";
+import { CaseStudy } from "../pages/CaseStudy";
 
 type Theme = keyof typeof themes;
+const SEARCH_DEBOUNCE_MS = 250;
 const themeNames: Record<Theme, string> = {
   paper: "Papel claro",
   forest: "Floresta escura",
@@ -141,6 +151,10 @@ const groups: { title: string; links: [string, string][] }[] = [
     ],
   },
 ];
+
+function normalizeSearch(value: string) {
+  return value.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
 
 function themeAttributes(theme: Theme): { palette: string; tone: string } {
   const [palette, tone] = theme.split("-");
@@ -264,9 +278,20 @@ export function App() {
   });
   const [route, setRoute] = useState(() => location.hash.slice(1) || "inicio");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isComposingSearch, setIsComposingSearch] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
   const shortcutTrigger = useRef<HTMLButtonElement>(null);
   useEffect(() => applyTheme(theme), [theme]);
+  useEffect(() => {
+    if (isComposingSearch) return;
+    const timeout = window.setTimeout(() => {
+      setSearchQuery(normalizeSearch(searchValue));
+    }, SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(timeout);
+  }, [searchValue, isComposingSearch]);
   useEffect(() => {
     const update = () => {
       setRoute(location.hash.slice(1) || "inicio");
@@ -275,6 +300,20 @@ export function App() {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
+  const visibleGroups = searchQuery
+    ? groups
+        .map((group) => ({
+          ...group,
+          links: group.links.filter(([label]) =>
+            normalizeSearch(label).includes(searchQuery),
+          ),
+        }))
+        .filter((group) => group.links.length > 0)
+    : groups;
+  const resultCount = visibleGroups.reduce(
+    (count, group) => count + group.links.length,
+    0,
+  );
   return (
     <div className="site-shell">
       <aside
@@ -285,9 +324,25 @@ export function App() {
         <a className="site-brand" href="#inicio">
           will labs <small>design system / v1</small>
         </a>
-        <nav aria-label="Índice do design system">
-          {groups.map((group) => (
-            <details className="site-nav-group" open key={group.title}>
+        <nav id="site-nav" aria-label="Índice do design system">
+          <div
+            role="status"
+            className={resultCount ? "ui-visually-hidden" : undefined}
+          >
+            {searchQuery && (
+              <p>
+                {resultCount === 0
+                  ? "Nenhum item encontrado."
+                  : `${resultCount} ${resultCount === 1 ? "item encontrado" : "itens encontrados"}.`}
+              </p>
+            )}
+          </div>
+          {visibleGroups.map((group) => (
+            <details
+              className="site-nav-group"
+              open
+              key={`${group.title}:${searchQuery}`}
+            >
               <summary>{group.title}</summary>
               {group.links.map(([label, id]) => (
                 <a
@@ -312,6 +367,36 @@ export function App() {
       <div className="site-main">
         <header className="site-toolbar">
           <span>WILL LABS / GUIA DE INTERFACE</span>
+          <div className="site-toolbar-search" role="search">
+            <TextField
+              ref={searchInput}
+              label="Pesquisar no menu lateral"
+              labelHidden
+              type="search"
+              placeholder="Pesquisar no menu lateral"
+              aria-controls="site-nav"
+              value={searchValue}
+              onChange={(event) => setSearchValue(event.currentTarget.value)}
+              onCompositionStart={() => setIsComposingSearch(true)}
+              onCompositionEnd={(event) => {
+                setSearchValue(event.currentTarget.value);
+                setIsComposingSearch(false);
+              }}
+            />
+            {searchValue && (
+              <IconButton
+                type="button"
+                className="site-search-clear"
+                aria-label="Limpar busca"
+                size="small"
+                onClick={() => {
+                  setSearchValue("");
+                  setSearchQuery("");
+                  searchInput.current?.focus();
+                }}
+              />
+            )}
+          </div>
           <div className="site-toolbar-actions">
             <ThemePicker value={theme} onChange={setTheme} />
             <button
@@ -333,7 +418,7 @@ export function App() {
           </div>
         </header>
         <main>
-          <div className="site-view">
+          <div className="site-view" data-view={route}>
             {foundationIds.includes(route) ? (
               <FoundationCatalog view={route} />
             ) : structureNavigationIds.includes(route) ? (

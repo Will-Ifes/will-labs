@@ -1,8 +1,10 @@
+import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
-const base = process.env.REACT_BASE_URL || "http://localhost:4174/react/";
+const base = process.env.REACT_BASE_URL || "http://127.0.0.1:4174/";
+await mkdir("evidence/catalog-react", { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
 });
@@ -21,7 +23,7 @@ try {
       })
       .waitFor();
     await page.screenshot({
-      path: `evidence/react-${width}.png`,
+      path: `evidence/catalog-react/react-${width}.png`,
       fullPage: true,
     });
     for (const theme of [
@@ -154,7 +156,7 @@ try {
       /\.agents\/skills\/will-art-pipeline\/SKILL\.md/,
     );
     await page.screenshot({
-      path: `evidence/react-lab-ai-studio-${width}.png`,
+      path: `evidence/catalog-react/react-lab-ai-studio-${width}.png`,
       fullPage: true,
     });
     const labAxe = await new AxeBuilder({ page })
@@ -192,7 +194,7 @@ try {
     await page.getByRole("button", { name: "Executar" }).click();
     assert.match(await flowTable.innerText(), /Executado/);
     await page.screenshot({
-      path: `evidence/react-flow-${width}.png`,
+      path: `evidence/catalog-react/react-flow-${width}.png`,
       fullPage: true,
     });
     const accessibility = await new AxeBuilder({ page })

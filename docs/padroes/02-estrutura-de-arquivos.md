@@ -31,31 +31,20 @@ packages/ui-react/
   styles.css                  ponto de entrada do CSS do pacote
 ```
 
-## Árvore alvo de `apps/site`
+## Estrutura do catálogo React
 
 ```
 apps/site/src/
-  app/
-    App.tsx                   shell: navegação, tema, roteamento por hash
-    routes.ts                 mapa de views → componente de página
-    main.tsx
-  pages/                      uma página por view do catálogo ou tela de guia
-    catalog/
-      ButtonsPage.tsx
-      SelectPage.tsx
-    foundations/
-    guides/
-  features/                   demonstrações com estado e regras (Fluxos, Lab de design)
-    flow-demo/
-      components/
-      model/
-      FlowDemoPage.tsx
-  shared/
-    components/               peças só do site (CatalogSection, CodeExample)
-    content/                  textos e dados de exemplo estáticos
-  styles/
-    site.css
+  app/               inicialização, navegação, tema e composição do catálogo
+  features/
+    catalog/         views de componentes e fundamentos
+    flow-demo/       demonstração de fluxos
+    ai-studio/       demonstração e modelo do conselho
+  pages/             guias, estudo de caso e Lab de design
+  styles/            estilos globais do site
 ```
+
+Estilos específicos ficam junto da página ou da feature que os usa.
 
 ## Regras
 

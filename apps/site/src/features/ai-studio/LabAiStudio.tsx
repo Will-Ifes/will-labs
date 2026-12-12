@@ -220,10 +220,12 @@ export function LabAiStudio() {
           <p>
             Troque o agente e veja os caminhos mudarem para as pastas de cada
             um. As regras do simulador estão testadas em{" "}
-            <code>apps/site/src/council-advice.model.test.ts</code>, e a página
-            em <code>tests/react-site.mjs</code>. O instalador tem testes
-            próprios no AI Studio, e <code>install.py . --check</code> prova a
-            paridade num repositório.
+            <code>
+              apps/site/src/features/ai-studio/council-advice.model.test.ts
+            </code>
+            , e a página em <code>tests/react-site.mjs</code>. O instalador tem
+            testes próprios no AI Studio, e <code>install.py . --check</code>{" "}
+            prova a paridade num repositório.
           </p>
         }
         production={

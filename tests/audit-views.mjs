@@ -1,65 +1,75 @@
-import { chromium } from "playwright";
+import { mkdir, writeFile } from "node:fs/promises";
 import { AxeBuilder } from "@axe-core/playwright";
-import { writeFile } from "node:fs/promises";
-const b = await chromium.launch({
+import { chromium } from "playwright";
+
+const base = process.env.REACT_BASE_URL || "http://127.0.0.1:4174/";
+const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
 });
 const report = [];
-for (const [width, theme] of [
-  [1440, "paper"],
-  [390, "petrol-dark"],
-]) {
-  const c = await b.newContext({ viewport: { width, height: 900 } });
-  const p = await c.newPage();
-  await p.goto(process.env.BASE_URL || "http://localhost:4174/design-system");
-  await p.locator(".docs-brand").waitFor();
-  await p.locator(".wl-theme-trigger").click();
-  await p.locator(`.wl-theme-option[data-theme="${theme}"]`).click();
-  const ids = await p
-    .locator("[data-view]")
-    .evaluateAll((es) => es.map((x) => x.dataset.view));
-  for (const id of ids) {
-    await p.goto(
-      (process.env.BASE_URL || "http://localhost:4174/design-system") +
-        "#" +
-        id,
-    );
-    const data = await new AxeBuilder({ page: p })
-      .include(".ds-main")
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    report.push({
-      view: id,
-      width,
-      theme,
-      status: await p
-        .locator(".ds-view:not([hidden])")
-        .getAttribute("data-status"),
-      violations: data.violations.map((v) => ({
-        id: v.id,
-        impact: v.impact,
-        description: v.description,
-        nodes: v.nodes.map((n) => ({
-          target: n.target,
-          summary: n.failureSummary,
-        })),
-      })),
+
+try {
+  for (const [width, theme] of [
+    [1440, "paper"],
+    [390, "petrol-dark"],
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
     });
+    try {
+      await context.addInitScript((choice) => {
+        localStorage.setItem("wl-react-theme-choice", choice);
+      }, theme);
+      const page = await context.newPage();
+      await page.goto(base);
+      const links = page.locator('#site-nav a[href^="#"]');
+      await links.first().waitFor({ state: "attached" });
+      const hashes = await links.evaluateAll((anchors) =>
+        anchors.map((anchor) => anchor.getAttribute("href")),
+      );
+      for (const hash of new Set([...hashes, "#avancados"])) {
+        const view = hash.slice(1);
+        await page.goto(base + hash);
+        await page.locator(`main [data-view="${view}"]`).waitFor();
+        const { violations } = await new AxeBuilder({ page })
+          .include("main")
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+          .analyze();
+        report.push({
+          view,
+          width,
+          theme,
+          violations: violations.map(({ id, impact, description, nodes }) => ({
+            id,
+            impact,
+            description,
+            nodes: nodes.map(({ target, failureSummary }) => ({
+              target,
+              failureSummary,
+            })),
+          })),
+        });
+      }
+    } finally {
+      await context.close();
+    }
   }
-  await c.close();
+} finally {
+  await browser.close();
 }
-await b.close();
-await writeFile("evidence/all-views-axe.json", JSON.stringify(report, null, 2));
+
+await mkdir("evidence/catalog-react", { recursive: true });
+await writeFile(
+  "evidence/catalog-react/all-views-axe.json",
+  JSON.stringify(report, null, 2),
+);
+const violations = report.reduce(
+  (total, result) => total + result.violations.length,
+  0,
+);
 console.log(
-  JSON.stringify(
-    report
-      .filter((x) => x.violations.length)
-      .map((x) => ({
-        view: x.view,
-        width: x.width,
-        violations: x.violations.map((v) => v.id),
-      })),
-    null,
-    2,
-  ),
+  new Set(report.map(({ view }) => view)).size +
+    " views auditadas no catálogo React; " +
+    violations +
+    " ocorrências axe. Relatório: evidence/catalog-react/all-views-axe.json",
 );

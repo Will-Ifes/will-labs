@@ -2,7 +2,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { CartesianChart } from "../src/CartesianChart";
 import { chartScale, curvePath } from "../src/chart-geometry";
-import { Multiselect } from "../src/selectors";
+import { useState } from "react";
+import { Multiselect, Select } from "../src/selectors";
 import { SegmentedControl } from "../src/SegmentedControl";
 import { FileUpload } from "../src/fields";
 beforeEach(() =>
@@ -16,6 +17,40 @@ beforeEach(() =>
   ),
 );
 afterEach(cleanup);
+
+it("restores the selected option after cancellation and submits an empty value when cleared", () => {
+  function OptionalField() {
+    const [value, setValue] = useState("a");
+    return (
+      <form aria-label="Record">
+        <Select
+          label="Cliente"
+          name="clientId"
+          searchMode="inline"
+          options={[{ value: "a", label: "Ana" }]}
+          value={value}
+          onChange={setValue}
+          clearable
+        />
+      </form>
+    );
+  }
+  render(<OptionalField />);
+  const field = screen.getByRole<HTMLInputElement>("combobox", {
+    name: "Cliente",
+  });
+  const form = screen.getByRole<HTMLFormElement>("form", { name: "Record" });
+  expect(field.value).toBe("Ana");
+  fireEvent.change(field, { target: { value: "Outra" } });
+  fireEvent.keyDown(field, { key: "Escape" });
+  expect(field.value).toBe("Ana");
+  expect(new FormData(form).get("clientId")).toBe("a");
+  fireEvent.click(field);
+  fireEvent.click(screen.getByRole("option", { name: "Limpar seleção" }));
+  expect(field.value).toBe("");
+  expect(new FormData(form).get("clientId")).toBe("");
+});
+
 const data = [
   { id: "a", label: "Primeiro", values: { income: 100, outcome: 25 } },
   { id: "b", label: "Último", values: { income: 200, outcome: 50 } },

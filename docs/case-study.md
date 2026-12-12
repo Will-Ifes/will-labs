@@ -31,7 +31,7 @@ Essa separação permite discutir uma mudança de identidade na origem dos token
 
 ### Preservar a referência visual durante a migração
 
-O guia original continua disponível em `apps/docs`. Preservá-lo mantém um ponto de comparação para cores, proporções, conteúdo e estados. A [ADR-004](adr/ADR-004-design-system.md) registra a decisão inicial por um pacote próprio e a responsabilidade de manter teclado, foco e contraste. A ADR retrata a etapa inicial; o estado mais recente das views está na [auditoria](../evidence/VIEW-AUDIT.md).
+Durante a migração, o guia original serviu de referência para cores, proporções, conteúdo e estados. Sua implementação permanece no histórico do Git. A [ADR-004](adr/ADR-004-design-system.md) registra a decisão inicial por um pacote próprio e a responsabilidade de manter teclado, foco e contraste. A ADR retrata a etapa inicial; a [auditoria histórica](../evidence/VIEW-AUDIT.md) registra os resultados daquela etapa.
 
 ### Usar a plataforma nativa como base
 

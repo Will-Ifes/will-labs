@@ -1683,13 +1683,35 @@ a:not([class]):is(:hover, :focus-visible) {
 .wl-react-form-grid .ui-field {
   margin-block: 0;
 }
+.wl-react-form-grid[data-columns="single"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wl-react-form-grid[data-columns="auto"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: end;
+}
 .wl-react-form-grid + [role="alert"] {
   margin-block-start: var(--wl-space-4);
 }
 @media (max-width: 650px) {
-  .wl-react-form-grid {
+  .wl-react-form-grid,
+  .wl-react-form-grid[data-columns="auto"] {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.wl-react-select .wl-react-option[data-active],
+.wl-react-select-panel .wl-react-option[data-active] {
+  background: var(--wl-muted);
+  outline: 2px solid var(--wl-accent);
+  outline-offset: -2px;
+}
+
+.ui-button[data-wl-button-layout="leading"] {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
 }
 
 .wl-react-segmented {

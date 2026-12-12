@@ -1,6 +1,6 @@
 # Will Labs · instruções para agentes
 
-- Preserve a arquitetura e o visual do guia original em `apps/docs` ao adaptar para React. Compare a tela correspondente antes de alterar layout, cores ou proporções.
+- Preserve o comportamento e o visual do catálogo React em `apps/site`. Compare a tela correspondente antes de alterar layout, cores ou proporções.
 - Faça mudanças pequenas e ligadas ao pedido. Não refatore áreas fora do escopo; reutilize tokens e componentes de `packages/tokens`, `packages/ui` e `packages/ui-react`.
 - Localize apenas os arquivos necessários. Consulte `docs/agentes/contexto.md` e `docs/plano/status-da-migracao.md` quando relevantes; evite reler arquivos ou explorar artefatos gerados e dependências.
 - Valide na medida da alteração: typecheck para contratos, teste direcionado para comportamento e comparação visual equivalente quando houver mudança de interface. Não declare conclusão sem evidência.
@@ -16,8 +16,7 @@ Comentários de código só onde o código não se explica sozinho, em inglês, 
 
 A especificação funcional fica em `docs/design-system/especificacao.md`.
 Leia somente os contratos globais necessários e a seção da view solicitada.
-Cada execução trata uma view ou um defeito isolado. Preserve `/design-system`
-como fonte de verdade visual. Não faça commits sem pedido explícito.
+Cada execução trata uma view ou um defeito isolado. Use o catálogo React como fonte de verdade visual. Não faça commits sem pedido explícito.
 
 ## Will Labs AI Studio
 - Preserve explicit user intent, current behavior, existing architecture and local rules. Do not silently expand scope or agree with unsupported claims.

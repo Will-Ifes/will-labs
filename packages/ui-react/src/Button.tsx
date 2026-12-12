@@ -1,21 +1,41 @@
-import { forwardRef, type ButtonHTMLAttributes } from "react";
+import {
+  forwardRef,
+  type ButtonHTMLAttributes,
+  type ComponentPropsWithoutRef,
+  type ElementType,
+} from "react";
 
 export type ButtonVariant = "primary" | "outline" | "text" | "danger";
 export type ButtonSize = "small" | "medium" | "large";
+type ButtonAppearance = {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+};
+
+function buttonClassName(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  className: string,
+) {
+  return `ui-button ui-button--${variant} ui-button--${size} ${className}`.trim();
+}
+
 export type ButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "size"
-> & {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  loading?: boolean;
-};
+> &
+  ButtonAppearance & {
+    loading?: boolean;
+    layout?: "default" | "leading";
+  };
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
     {
       variant = "primary",
       size = "medium",
       loading = false,
+      layout = "default",
       className = "",
       disabled,
       children,
@@ -27,7 +47,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type="button"
-        className={`ui-button ui-button--${variant} ui-button--${size} ${className}`.trim()}
+        className={buttonClassName(variant, size, className)}
+        data-wl-button-layout={layout === "leading" ? layout : undefined}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         {...props}
@@ -37,3 +58,22 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     );
   },
 );
+
+export function ButtonLink<As extends ElementType = "a">({
+  as,
+  variant = "primary",
+  size = "medium",
+  className = "",
+  ...props
+}: ButtonAppearance & { as?: As } & Omit<
+    ComponentPropsWithoutRef<As>,
+    keyof ButtonAppearance | "as"
+  >) {
+  const Component: ElementType = as ?? "a";
+  return (
+    <Component
+      {...props}
+      className={buttonClassName(variant, size, className)}
+    />
+  );
+}

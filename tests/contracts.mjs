@@ -1,18 +1,43 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+await mkdir("evidence/catalog-react", { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
 });
 const p = await browser.newPage();
-const base = process.env.BASE_URL || "http://localhost:4174/design-system";
+const fixtureOrigin = "http://will-labs.test";
+const repoRoot = new URL("../", import.meta.url);
+await p.route(fixtureOrigin + "/**", async (route) => {
+  const { pathname } = new URL(route.request().url());
+  if (
+    pathname !== "/tests/fixtures/native-consumer.html" &&
+    !/^\/packages\/(ui|tokens)\/[\w.-]+$/.test(pathname)
+  ) {
+    await route.abort();
+    return;
+  }
+  await route.fulfill({
+    path: fileURLToPath(new URL("." + pathname, repoRoot)),
+  });
+});
 const checks = [];
 const ok = (name, v) => {
   checks.push({ name, passed: !!v });
   assert.ok(v, name);
 };
 try {
-  await p.goto(new URL("/apps/docs/consumer.html", base).href);
+  await p.goto(fixtureOrigin + "/tests/fixtures/native-consumer.html");
+  ok(
+    "standalone consumer renders the package button",
+    await p.getByRole("button", { name: "Salvar", exact: true }).isVisible(),
+  );
+  await p.getByRole("tab", { name: "Try", exact: true }).click();
+  ok(
+    "standalone comparison renders a switch",
+    await p.getByRole("switch").isVisible(),
+  );
   await p.evaluate(() => {
     window.contractMulti = document.createElement("wl-async-multiselect");
     window.contractMulti.id = "contract";
@@ -90,7 +115,10 @@ try {
   checks.push({ error: e.stack });
   process.exitCode = 1;
 } finally {
-  await writeFile("evidence/contracts.json", JSON.stringify(checks, null, 2));
+  await writeFile(
+    "evidence/catalog-react/contracts.json",
+    JSON.stringify(checks, null, 2),
+  );
   await browser.close();
   console.log(JSON.stringify(checks, null, 2));
 }

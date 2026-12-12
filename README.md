@@ -98,7 +98,7 @@ Use **Node.js 22.12 ou superior**, npm e Git. Os comandos abaixo partem da raiz 
    npm start
    ```
 
-   Acesse [localhost:4174/react/](http://localhost:4174/react/) (React) ou [localhost:4174/design-system](http://localhost:4174/design-system) (guia original). Use HTTP; abrir `index.html` pelo sistema de arquivos não carrega os módulos. `Ctrl+C` encerra o servidor. Se a porta 4174 estiver ocupada (`EADDRINUSE`), use `PORT=4180 npm start` e abra a mesma rota na porta 4180.
+   Abra [localhost:4174](http://127.0.0.1:4174/) para ver o catálogo React. Use Ctrl+C para encerrar o servidor. Se precisar de outra porta, defina a variável de ambiente `PORT` antes de rodar `npm start`.
 
 ### Rodar também o WilFlowLab (API e app web)
 
@@ -147,11 +147,11 @@ npx playwright install chromium
 npm run verify
 ```
 
-Em Linux, o Playwright pode precisar de bibliotecas do sistema (`npx playwright install --with-deps chromium`). O Playwright 1.58.2 não instala Chromium em Ubuntu 26.04; use Ubuntu 24.04 como no CI ou indique um Chrome instalado: `CHROME_PATH=/caminho/do/google-chrome npm run verify`. Para testes individuais como `npm test` e `npm run test:audit`, mantenha `npm start` rodando. Se usar outra porta, ajuste `BASE_URL` e `REACT_BASE_URL` nos testes individuais.
+Em Linux, o Playwright pode precisar de bibliotecas do sistema (`npx playwright install --with-deps chromium`). O Playwright 1.58.2 não instala Chromium em Ubuntu 26.04; use Ubuntu 24.04 como no CI ou indique um Chrome instalado: `CHROME_PATH=/caminho/do/google-chrome npm run verify`. Para testes individuais como `npm test` e `npm run test:audit`, mantenha `npm start` rodando. Se usar outra porta, ajuste `REACT_BASE_URL` nos testes individuais.
 
 ### Nova versão e publicação
 
-Uma **release** é uma versão identificada dos pacotes npm. O guia original tem numeração histórica própria; os três pacotes (`tokens`, `ui` e `ui-react`) usam a mesma versão. Para testar uma versão localmente, atualize os manifests e o lockfile, execute as checagens acima e `npm run pack:check`, que confere o conteúdo distribuído. O [runbook de publicação](docs/runbooks/publicacao-npm.md) detalha a atualização e a primeira publicação.
+Uma **release** é uma versão identificada dos pacotes npm. Os pacotes de design system são `tokens`, `ui` e `ui-react`. Para testar uma versão localmente, atualize os manifests e o lockfile, execute as checagens acima e `npm run pack:check`, que confere o conteúdo distribuído. O [runbook de publicação](docs/runbooks/publicacao-npm.md) detalha a atualização e a primeira publicação.
 
 Após o merge de um PR com nova versão na `main`, o CI precisa passar. O workflow [`release.yml`](.github/workflows/release.yml) então cria a tag `vX.Y.Z` e publica os pacotes ainda ausentes no npm, na ordem das dependências, por trusted publishing. Merges só de documentação, sem mudança de versão, não publicam pacotes. O catálogo público é hospedado separadamente pelo GitHub Pages.
 
@@ -164,12 +164,14 @@ Após o merge de um PR com nova versão na `main`, o CI precisa passar. O workfl
 | ------------------- | -------------------------------------------------- |
 | `packages/tokens`   | Fonte única dos 8 temas                            |
 | `packages/ui-react` | Componentes React                                  |
-| `packages/ui`       | CSS compartilhado com o guia original, em migração |
+| `packages/ui`       | Componentes DOM e CSS compartilhado |
 | `apps/site`         | Catálogo publicado no Pages                        |
-| `apps/docs`         | Guia original, preservado como referência          |
+| `apps/web`, `apps/api` | Frontend e API do WilFlowLab |
+| `packages/contracts` | Contratos compartilhados entre frontend e API |
 | `docs/padroes`      | Padrões de engenharia                              |
 | `docs/adr`          | Decisões de arquitetura                            |
-| `tests`, `evidence` | Testes de navegador e evidências                   |
+| `tests`, `evidence/catalog-react` | Testes de navegador e resultados gerados |
+| `evidence` | Registros históricos da migração |
 
 </details>
 
