@@ -1,4 +1,4 @@
-export { Button } from "./Button";
+export { Button, ButtonLink } from "./Button";
 export { RotatingText } from "./RotatingText";
 export type { RotatingTextProps } from "./RotatingText";
 export type { ButtonVariant, ButtonSize, ButtonProps } from "./Button";

@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.25
+
+- Adiciona busca inline e envio do valor selecionado ao `Select`, além de opções públicas de layout para botões e formulários.
+
 ## Não lançado · ui-react 1.1.0-preview.24
 
 - Corrige a rolagem dupla de Modal e Drawer: o layout flexível respeita a altura interna do diálogo, mantendo cabeçalho e rodapé visíveis enquanto somente o corpo rola.

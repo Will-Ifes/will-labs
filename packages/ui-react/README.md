@@ -52,6 +52,19 @@ value/onChange ou defaultValue, name, required e aria-label. O select nativo
 auxiliar serve a FormData e validação; a apresentação e navegação são do Select.
 Não usar selectedOptions após callback assíncrono: leia o valor no evento.
 
+`Select` com `searchMode="inline"` usa o mesmo campo editável para buscar e
+mostrar a seleção. Aceita opções locais ou `loadOptions` com cancelamento,
+confirma apenas uma opção da lista, mantém o valor anterior ao cancelar e
+permite limpar a seleção com `clearable`. Use `name` para enviar o valor
+confirmado no formulário e `required` para exigir uma opção. O modo padrão
+continua a apresentar um botão e, na busca remota, o filtro no menu.
+
+`FormGrid` oferece `columns="single"` para uma coluna e `columns="auto"` para
+encaixar controles conforme o espaço disponível. `Button` oferece
+`layout="leading"` para conteúdo alinhado ao início em largura total.
+`ButtonLink` usa a aparência de botão com semântica de link e pode receber o
+componente de navegação do consumidor pela prop `as`.
+
 Frontend apresenta/valida campos e estados; backend decide autorização,
 consistência, persistência e validade; ambos validam limites de entrada.
 Esta versão é uma prévia local, não uma publicação no registro npm.
