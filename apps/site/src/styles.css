@@ -398,6 +398,12 @@ input {
 }
 .site-toolbar {
   position: sticky;
+  display: grid;
+  --site-search-max-width: 480px;
+  grid-template-columns:
+    minmax(auto, 1fr) minmax(0, var(--site-search-max-width))
+    minmax(auto, 1fr);
+  gap: var(--wl-space-4);
   top: 0;
   z-index: 35;
   min-height: 64px;
@@ -411,12 +417,39 @@ input {
 }
 .site-toolbar-actions {
   display: flex;
+  justify-self: end;
   align-items: center;
   gap: 12px;
+}
+.site-toolbar-search {
+  position: relative;
+}
+.site-toolbar-search > .ui-field {
+  margin-block: 0;
+}
+.site-toolbar-search .ui-input {
+  min-height: 44px;
+  font-size: 13px;
+}
+.site-toolbar-search .ui-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.site-toolbar-search:has(.site-search-clear) .ui-input {
+  padding-inline-end: 44px;
+}
+.site-toolbar-search > .site-search-clear {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 4px;
+  translate: 0 -50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
 }
 .site-toolbar-actions > .ui-button {
   min-height: 44px;
   padding: 7px 12px;
+  white-space: nowrap;
 }
 .site-main main {
   width: 100%;
@@ -590,6 +623,20 @@ input {
 .site-menu-backdrop {
   display: none;
 }
+@media (max-width: 1100px) {
+  .site-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: var(--wl-space-2);
+  }
+  .site-toolbar-search {
+    flex: 1 1 176px;
+    max-width: var(--site-search-max-width);
+  }
+  .site-toolbar-actions {
+    margin-inline-start: auto;
+  }
+}
 @media (max-width: 850px) {
   .site-shell {
     display: block;
@@ -622,7 +669,6 @@ input {
   }
   .site-toolbar {
     padding: 8px 16px;
-    flex-wrap: wrap;
   }
   .site-mobile-toggle {
     display: inline-block;
@@ -641,27 +687,39 @@ input {
   }
 }
 @media (max-width: 600px) {
-  .site-toolbar > span {
+  .site-toolbar > span,
+  .site-toolbar-search {
     width: 100%;
+  }
+  .site-toolbar-search {
+    flex-basis: 100%;
+    max-width: none;
   }
   .site-toolbar-actions {
     width: 100%;
   }
   .site-theme-picker {
     flex: 1;
+    position: static;
   }
   .site-theme-trigger {
     width: 100%;
     min-width: 0;
   }
   .site-theme-options {
-    position: fixed;
-    top: 112px;
     right: 16px;
   }
   .site-footer {
     position: static;
     flex-direction: column;
+  }
+}
+@media (max-width: 360px) {
+  .site-toolbar-actions {
+    flex-wrap: wrap;
+  }
+  .site-theme-picker {
+    flex-basis: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
