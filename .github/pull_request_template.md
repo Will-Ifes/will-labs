@@ -29,4 +29,4 @@
 - [ ] Testes novos em inglês, com `describe` / `context` / `it("should ...")`.
 - [ ] Comentários só onde o código não se explica, em inglês, no máximo 3 linhas.
 - [ ] ADR, changelog e documentação atualizados quando aplicável.
-- [ ] O guia original (`/design-system`) continua igual, ou a mudança é intencional e explicada.
+- [ ] As rotas e os exemplos do catálogo React continuam funcionando.

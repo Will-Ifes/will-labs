@@ -1,8 +1,10 @@
+import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
-const base = process.env.REACT_BASE_URL || "http://localhost:4174/react/";
+const base = process.env.REACT_BASE_URL || "http://127.0.0.1:4174/";
+await mkdir("evidence/catalog-react", { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
 });
@@ -221,7 +223,7 @@ try {
     await page.getByRole("button", { name: "O que é isto?" }).focus();
     await withinViewport(page.getByRole("tooltip"));
     await page.screenshot({
-      path: `evidence/react-advanced-${width}.png`,
+      path: `evidence/catalog-react/react-advanced-${width}.png`,
       fullPage: true,
     });
     assert.deepEqual(errors, []);

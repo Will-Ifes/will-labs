@@ -2,12 +2,12 @@
 
 ## Onde fica cada CSS
 
-| Arquivo                        | Conteúdo                                                                                                  |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `packages/tokens/themes.json`  | Cores dos 8 temas. Fonte única; `semantic.css` é gerado por `build.mjs`.                                  |
-| `packages/ui/styles.css`       | Contratos compartilhados com o guia original. Só muda quando a mudança também vale para `/design-system`. |
-| `packages/ui-react/styles.css` | Tudo o que é só do React. Alvo: um `Componente.css` por pasta, importado por este arquivo.                |
-| `apps/site/src/*.css`          | Layout do site e das páginas do catálogo. Nunca estiliza o interior de um componente do pacote.           |
+| Arquivo                        | Conteúdo                                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `packages/tokens/themes.json`  | Cores dos 8 temas. Fonte única; `semantic.css` é gerado por `build.mjs`.                        |
+| `packages/ui/styles.css`       | Estilos compartilhados pelo pacote DOM e pelos consumidores React.                              |
+| `packages/ui-react/styles.css` | Tudo o que é só do React. Alvo: um `Componente.css` por pasta, importado por este arquivo.      |
+| `apps/site/src/**/*.css`       | Layout do site e das páginas do catálogo. Nunca estiliza o interior de um componente do pacote. |
 
 ## Tokens (obrigatório)
 

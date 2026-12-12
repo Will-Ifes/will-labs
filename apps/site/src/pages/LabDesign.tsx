@@ -77,8 +77,7 @@ export function LabDesign() {
         }
         related={
           <p>
-            <a href="#componentes">Abrir o catálogo React</a> ·{" "}
-            <a href="/design-system">Ver o guia herdado</a>
+            <a href="#componentes">Abrir o catálogo React</a>
           </p>
         }
       />

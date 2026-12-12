@@ -1,23 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import themes from "@will-labs/tokens/themes.json";
 import { Button, IconButton, Modal, TextField } from "@will-labs/ui-react";
-import { ComponentCatalog } from "./ComponentCatalog";
-import { LabDesign } from "./LabDesign";
-import { LabAiStudio } from "./LabAiStudio";
-import { FlowDemo } from "./FlowDemo";
-import { AdvancedCatalog } from "./AdvancedCatalog";
-import { FoundationCatalog, foundationIds } from "./FoundationCatalog";
+import { ComponentCatalog } from "../features/catalog/ComponentCatalog";
+import { LabDesign } from "../pages/LabDesign";
+import { LabAiStudio } from "../features/ai-studio/LabAiStudio";
+import { FlowDemo } from "../features/flow-demo/FlowDemo";
+import { AdvancedCatalog } from "../features/catalog/AdvancedCatalog";
+import {
+  FoundationCatalog,
+  foundationIds,
+} from "../features/catalog/FoundationCatalog";
 import {
   StructureNavigationCatalog,
   structureNavigationIds,
-} from "./StructureNavigationCatalog";
-import { FormsCatalog, formIds } from "./FormsCatalog";
-import { FeedbackCatalog, feedbackIds } from "./FeedbackCatalog";
-import { LayersCatalog, layerIds } from "./LayersCatalog";
-import { DataFlowCatalog, dataFlowIds } from "./DataFlowCatalog";
-import { GuideUsage } from "./GuideUsage";
-import { FirstPhaseGuide } from "./FirstPhaseGuide";
-import { CaseStudy } from "./CaseStudy";
+} from "../features/catalog/StructureNavigationCatalog";
+import { FormsCatalog, formIds } from "../features/catalog/FormsCatalog";
+import {
+  FeedbackCatalog,
+  feedbackIds,
+} from "../features/catalog/FeedbackCatalog";
+import { LayersCatalog, layerIds } from "../features/catalog/LayersCatalog";
+import {
+  DataFlowCatalog,
+  dataFlowIds,
+} from "../features/catalog/DataFlowCatalog";
+import { GuideUsage } from "../pages/GuideUsage";
+import { FirstPhaseGuide } from "../pages/FirstPhaseGuide";
+import { CaseStudy } from "../pages/CaseStudy";
 
 type Theme = keyof typeof themes;
 const SEARCH_DEBOUNCE_MS = 250;
@@ -409,7 +418,7 @@ export function App() {
           </div>
         </header>
         <main>
-          <div className="site-view">
+          <div className="site-view" data-view={route}>
             {foundationIds.includes(route) ? (
               <FoundationCatalog view={route} />
             ) : structureNavigationIds.includes(route) ? (

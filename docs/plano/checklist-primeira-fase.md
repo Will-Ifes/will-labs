@@ -95,7 +95,7 @@ Este checklist une a **Sprint 1** de _Will Labs — projeto e plano de execuçã
 - [ ] Verificar Firefox e Safari ou documentar explicitamente a limitação.
 - [ ] Rodar typecheck/build do site e testes direcionados dos fluxos críticos após as correções.
 - [ ] Atualizar README, estado da migração, ADR de escolha do Design System e instruções para rodar localmente.
-- [ ] Revisar a página pública `/react/`: links corretos, nenhuma view que envia à versão antiga sem aviso e dados simulados identificados.
+- [ ] Revisar a página pública do catálogo React e conferir links e identificação dos dados simulados.
 - [ ] Publicar somente após escolher o escopo da primeira fase e listar, no release, os itens E# ainda não concluídos.
 
 ## Evidência já registrada nesta rodada
