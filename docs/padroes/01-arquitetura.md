@@ -2,20 +2,19 @@
 
 ## Visão geral
 
-O Will Labs é um monorepo (npm workspaces, [ADR-002](../adr/ADR-002-repositorio.md)) com duas metades:
+O Will Labs é um monorepo com npm workspaces. O design system e o WilFlowLab têm responsabilidades distintas. A decisão está na [ADR-002](../adr/ADR-002-repositorio.md).
 
-- **Design system:** tokens, componentes e a documentação que os exibe. É o que existe hoje.
+- **Design system:** tokens, componentes e a documentação que os exibe. O catálogo React abre em `/` e é publicado no GitHub Pages.
 - **Produto (WilFlowLab):** a aplicação que gera os problemas reais dos Labs. Começa na Sprint 2. Este guia já define a arquitetura dele, para que o código nasça no lugar certo.
 
 ```
 packages/
   tokens/        camada 0 · fundação visual
-  ui/            camada 0' · contratos e CSS compartilhados com o guia original (legado em migração)
+  ui/            camada 0' · componentes DOM e CSS compartilhado
   ui-react/      camada 1 e 2 · primitivas e componentes compostos
   contracts/     schemas Zod compartilhados entre api e web (ADR-012)
 apps/
   site/          camada 3 · catálogo, Lab e demonstrações (consumidor do design system)
-  docs/          guia original, congelado
   web/           frontend do produto (WilFlowLab), por feature
   api/           backend do produto, por módulo (ver 11-backend-e-api.md)
 labs/            conteúdo e demonstrações dos 16 Labs (ver 15-labs.md)
@@ -40,7 +39,7 @@ consumidores (apps/*)  →  componentes  →  primitivas  →  tokens
 
 - Primitiva não importa componente. `Button` nunca importa `Select`.
 - Nada em `packages/` importa de `apps/`. Um texto do catálogo ou um dado de demonstração dentro de `packages/ui-react` é defeito.
-- `packages/ui-react` não importa de `packages/ui` em TypeScript. Ele só consome o CSS compartilhado durante a migração (ver dívida abaixo).
+- `packages/ui-react` não importa de `packages/ui` em TypeScript. Ele consome o CSS compartilhado do pacote DOM.
 - Import entre componentes da mesma camada é permitido quando um é parte natural do outro (o `Wizard` usa o `Stepper`), mas nunca em ciclo.
 
 ### Critério para decidir a camada
@@ -104,6 +103,5 @@ Desvios do padrão que já existem. Código novo não repete nenhum deles.
 | Um arquivo com 20+ componentes e o barrel juntos | `packages/ui-react/src/index.tsx` (728 linhas)                | Um componente por pasta; `index.ts` só reexporta     |
 | Arquivos agrupados por tema com nomes minúsculos | `fields.tsx`, `selectors.tsx`, `overlays.tsx`, `content.tsx`  | `DateField/DateField.tsx`, `Select/Select.tsx`…      |
 | Código minificado em uma linha                   | `ContextMenu.tsx`, `content.tsx`, `feedback.tsx`, CSS do site | Formatado pelo Prettier                              |
-| `apps/site/src` sem pastas                       | 20 arquivos no mesmo nível                                    | `pages/`, `features/`, `catalog/`                    |
 | Domínio misturado com texto de interface         | `FlowDemo`: `status: "Rascunho" \| "Executado"`               | Código estável no modelo, rótulo no view model       |
 | Dependência de CSS legado                        | `@will-labs/ui-react` usa classes `ui-*` de `packages/ui`     | CSS próprio do pacote, sem depender do guia original |

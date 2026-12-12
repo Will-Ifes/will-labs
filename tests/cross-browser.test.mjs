@@ -4,7 +4,7 @@ import { after, before, describe, it } from "node:test";
 import { firefox, webkit } from "playwright";
 
 const context = describe;
-const BASE_URL = process.env.REACT_BASE_URL || "http://localhost:4174/react/";
+const BASE_URL = process.env.REACT_BASE_URL || "http://127.0.0.1:4174/";
 const ENGINES = { firefox, webkit };
 const selected = (process.env.BROWSERS || "firefox,webkit").split(",");
 

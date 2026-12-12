@@ -2,6 +2,8 @@
 
 Status: aceito em 12/10/2026. Substitui a decisão anterior **apenas quanto à stack principal**; o histórico da migração local permanece no Git.
 
+> O catálogo público hoje roda exclusivamente em React. A remoção do guia HTML e as rotas locais estão registradas no [status da migração](../plano/status-da-migracao.md). A decisão abaixo descreve a adoção da stack em 2026.
+
 ## Contexto
 
 O guia v2.3 começou como HTML com scripts globais. A Sprint 1 extraiu tokens, contratos e componentes DOM em `packages/ui`, permitindo corrigir e testar a interface sem reescrever todas as views. O plano pede uma stack principal para o site e para os Labs. O autor escolheu React e decidiu usar **Will Labs** também como nome do produto de fluxos; “Fluxos” passa a designar a funcionalidade, não uma segunda marca.

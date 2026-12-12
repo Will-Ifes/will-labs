@@ -2,7 +2,7 @@
 
 > **Status:** especificação de produto e engenharia; não é declaração de que as funcionalidades estão implementadas.
 > **Escopo:** 48 views do catálogo React fornecidas pelo proprietário do projeto.
-> **Referência visual:** implementação original `/design-system`; implementação a evoluir: `/react/`.
+> **Referência visual:** catálogo React em `apps/site`, servido em `/` no ambiente local.
 > **Idioma:** documentação, exemplos e mensagens em português brasileiro, exceto nomes técnicos de APIs.
 > **Princípio:** preservar a identidade original, corrigir problemas verificáveis e nunca trocar funcionalidades existentes por demos superficiais.
 

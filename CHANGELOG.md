@@ -8,6 +8,8 @@ Versões seguem [versionamento semântico](https://semver.org/lang/pt-BR/), com 
 
 ## Não lançado
 
+- Unifica o catálogo no site React. O servidor local redireciona os endereços antigos, e a auditoria de acessibilidade percorre as views do catálogo atual.
+
 ## 1.0.1 · Selects padronizados
 
 - Catálogo e paginações passam a reutilizar o Select Will Labs em React e JavaScript; o texto e a seta respeitam o padding do componente.

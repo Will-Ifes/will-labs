@@ -48,7 +48,7 @@ Os exemplos usam código real do repositório. "Antes" é o que existe hoje; "De
 3. **Um conceito, uma implementação.** Se dois lugares resolvem o mesmo problema, um deles vira bug. Reutilize antes de criar.
 4. **A menor mudança que resolve.** Um defeito de CSS não justifica reescrever o componente.
 5. **Nada de sucesso simulado.** Não declare pronto o que não foi verificado.
-6. **O guia original é referência.** `/design-system` (`apps/docs`, `src/legacy`, `packages/ui`) não muda para esconder diferença do React.
+6. **O catálogo React é a referência visual.** Compare a mesma view, tema e viewport quando alterar a interface.
 
 ## Estado atual e migração
 
