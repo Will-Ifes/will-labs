@@ -97,6 +97,7 @@ export function Select({
       : matchingOptions.find((item) => item?.value === value);
   useEffect(() => () => cancelPendingLoad(pendingLoad), []);
   useLayoutEffect(() => {
+    if (!inline) return;
     inlineInput.current?.setCustomValidity(
       required && !value ? "Selecione uma opção da lista." : "",
     );
