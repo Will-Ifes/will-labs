@@ -2056,7 +2056,8 @@ a:not([class]):is(:hover, :focus-visible) {
   min-inline-size: 0;
   flex: 1 1 auto;
 }
-.wl-react-schedule-period[data-view="month"] .wl-react-select-control:first-of-type {
+.wl-react-schedule-period[data-view="month"]
+  .wl-react-select-control:first-of-type {
   inline-size: 9rem;
 }
 .wl-react-schedule-period .wl-react-select-trigger.ui-button {
@@ -2105,12 +2106,16 @@ a:not([class]):is(:hover, :focus-visible) {
 @container schedule (max-width: 19rem) {
   .wl-react-schedule-period:not([data-view="month"]) {
     display: grid;
-    grid-template-columns: var(--period-control) minmax(0,1fr) minmax(0,1fr) var(--period-control);
+    grid-template-columns: var(--period-control) minmax(0, 1fr) minmax(
+        0,
+        1fr
+      ) var(--period-control);
   }
   .wl-react-schedule-period:not([data-view="month"]) .wl-react-select-control {
     inline-size: 100%;
   }
-  .wl-react-schedule-period:not([data-view="month"]) .wl-react-select-control:first-of-type {
+  .wl-react-schedule-period:not([data-view="month"])
+    .wl-react-select-control:first-of-type {
     grid-row: 2;
     grid-column: 1 / -1;
   }
@@ -2250,7 +2255,10 @@ a:not([class]):is(:hover, :focus-visible) {
 .wl-react-all-day,
 .wl-react-hour-columns {
   display: grid;
-  grid-template-columns: var(--hour-axis) repeat(var(--hour-days), minmax(0, 1fr));
+  grid-template-columns: var(--hour-axis) repeat(
+      var(--hour-days),
+      minmax(0, 1fr)
+    );
 }
 .wl-react-hour-heading {
   position: sticky;

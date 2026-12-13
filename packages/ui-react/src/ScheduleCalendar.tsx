@@ -188,10 +188,11 @@ export function ScheduleCalendar({
   const month = Number(date.slice(5, 7));
   const period = view === "month" ? date.slice(0, 7) + "-01" : date;
   const choices = useMemo(() => {
-    const first = dayKey(new Date(Date.UTC(year, month - 1, 1, 12)));
+    if (view === "month") return [];
+    const first = date.slice(0, 7) + "-01";
     const last = calendarShift(shiftPeriod(first, "month", 1), -1);
     const values = [];
-    for (let day = first; view !== "month" && day <= last;) {
+    for (let day = first; day <= last;) {
       if (view === "day") {
         values.push(
           <option key={day} value={day}>
@@ -210,7 +211,7 @@ export function ScheduleCalendar({
       }
     }
     return values;
-  }, [year, month, view]);
+  }, [date, view]);
   const navigate = (direction: number) =>
     onDateChange(shiftPeriod(period, view, direction));
   const announce = (event: CalendarEvent) =>

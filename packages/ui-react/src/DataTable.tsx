@@ -124,13 +124,17 @@ export function DataTable({
     return filtered;
   }, [rows, sort, filter, searchSeparator]);
   const loading = pendingRows > 0;
-  useEffect(() => {
+  const [wasLoading, setWasLoading] = useState(loading);
+  if (loading !== wasLoading) {
+    setWasLoading(loading);
     if (loading) {
       setContext(null);
       setSelected(null);
       setScroll(0);
-      if (scrollArea.current) scrollArea.current.scrollTop = 0;
     }
+  }
+  useEffect(() => {
+    if (loading && scrollArea.current) scrollArea.current.scrollTop = 0;
   }, [loading]);
   const placeholders = Array.from(
     { length: Math.min(pendingRows, showCards ? 4 : 12) },
