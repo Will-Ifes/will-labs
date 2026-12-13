@@ -61,11 +61,22 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
       const range = total - viewport;
       thumb.hidden = range <= 0;
       if (thumb.hidden) return;
-      const length = Math.min(
+      const header = vertical
+        ? page
+          ? document.querySelector("[data-wl-scroll-header]")
+          : view.querySelector("thead")
+        : null;
+      const inset = Math.min(
         viewport,
-        Math.max(28, (viewport * viewport) / total),
+        header?.getBoundingClientRect().height ?? 0,
       );
-      ratio = (viewport - length) / range;
+      const track = viewport - inset;
+      if (vertical) thumb.style.top = inset + "px";
+      const length = Math.min(
+        track,
+        Math.max(28, (track * track) / (track + range)),
+      );
+      ratio = (track - length) / range;
       const shift = Math.max(0, Math.min(range, position())) * ratio;
       if (vertical) thumb.style.height = length + "px";
       else thumb.style.width = length + "px";
@@ -87,6 +98,10 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
   };
   const resize = new ResizeObserver(measure);
   resize.observe(view);
+  const header = page
+    ? document.querySelector("[data-wl-scroll-header]")
+    : view.querySelector("thead");
+  if (header) resize.observe(header);
   const content = page ? document.body : view.firstElementChild;
   if (content) resize.observe(content);
   source.addEventListener("scroll", scroll, { passive: true });

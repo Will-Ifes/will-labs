@@ -14,7 +14,7 @@ import { FloatingLayer } from "./floating";
 import { FieldLabel, ValidationMessage } from "./validation";
 
 const EMPTY_SELECT_OPTIONS: SelectOption[] = [];
-const SEARCH_DEBOUNCE_MS = 150;
+export const SEARCH_DEBOUNCE_MS = 300;
 
 type PendingLoad = { timer: number; controller: AbortController };
 function cancelPendingLoad(pending: RefObject<PendingLoad | null>) {
@@ -25,7 +25,13 @@ function cancelPendingLoad(pending: RefObject<PendingLoad | null>) {
 }
 const EMPTY_MULTI_OPTIONS: MultiOption[] = [];
 
-export type SelectOption = { value: string; label: string; avatar?: string };
+export type SelectOption = {
+  value: string;
+  label: string;
+  avatar?: string;
+  disabled?: boolean;
+  reason?: string;
+};
 export type SelectLoader = (args: {
   query: string;
   signal: AbortSignal;
@@ -86,10 +92,16 @@ export function Select({
           item.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
         )
       : options;
-  const items =
+  const items: SelectOption[] =
     inline && clearable && value && !query
       ? [{ value: "", label: "Limpar seleção" }, ...source]
       : source;
+  const hintAnchor = useRef<HTMLDivElement | null>(null);
+  const [hint, setHint] = useState<SelectOption | null>(null);
+  function explain(item: SelectOption, node: HTMLDivElement) {
+    hintAnchor.current = node;
+    setHint(item.disabled && item.reason ? item : null);
+  }
   const matchingOptions = inline
     ? [chosen, ...loaded, ...options]
     : [...options, ...loaded, chosen];
@@ -137,6 +149,7 @@ export function Select({
   };
   const close = (focus: boolean) => {
     cancelPendingLoad(pendingLoad);
+    setHint(null);
     setOpen(false);
     if (focus)
       (inline ? inlineInput.current : trigger.current)?.focus({
@@ -167,6 +180,7 @@ export function Select({
     }
   };
   const choose = (item: SelectOption) => {
+    if (item.disabled) return;
     setChosen(item);
     onChange(item.value);
     close(true);
@@ -189,7 +203,11 @@ export function Select({
           : event.key === "ArrowDown"
             ? (index + 1) % items.length
             : (index - 1 + items.length) % items.length;
-    optionRefs.current[next]?.focus();
+    const node = optionRefs.current[next];
+    if (node && items[next]) {
+      node.focus();
+      explain(items[next], node);
+    }
   };
   return (
     <div className="ui-field wl-react-select">
@@ -360,16 +378,31 @@ export function Select({
               id={inline ? `${id}-option-${index}` : undefined}
               tabIndex={-1}
               aria-selected={item.value === value}
+              aria-disabled={item.disabled || undefined}
+              aria-description={item.reason}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "touch")
+                  explain(item, event.currentTarget);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType !== "touch") setHint(null);
+              }}
+              onBlur={() => setHint(null)}
               data-active={inline && index === activeIndex ? "" : undefined}
               className="wl-react-option"
               onMouseDown={
                 inline ? (event) => event.preventDefault() : undefined
               }
-              onClick={() => choose(item)}
+              onClick={(event) =>
+                item.disabled
+                  ? explain(item, event.currentTarget)
+                  : choose(item)
+              }
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
-                  choose(item);
+                  if (item.disabled) explain(item, event.currentTarget);
+                  else choose(item);
                 } else move(event);
               }}
             >
@@ -382,6 +415,22 @@ export function Select({
             </div>
           ))}
         </div>
+        {hint?.reason && (
+          <FloatingLayer
+            key={hint.value}
+            open
+            anchorRef={hintAnchor}
+            onClose={() => setHint(null)}
+            id={id + "-reason"}
+            role="tooltip"
+            label={hint.reason}
+            placement="auto"
+            align="center"
+            className="wl-react-tooltip"
+          >
+            {hint.reason}
+          </FloatingLayer>
+        )}
         <p className="wl-react-option-status" role="status">
           {busy
             ? "Carregando opções…"

@@ -17,6 +17,9 @@ export function Pagination({
   onPageSizeChange,
 }: PaginationProps) {
   const lastPage = Math.max(1, pages);
+  const sizes = [10, 20, 50, 100];
+  const limit = sizes.find((size) => size >= count) ?? sizes[sizes.length - 1]!;
+  const displayed = Math.min(pageSize, limit);
   return (
     <nav className="wl-react-pagination" aria-label="Paginação">
       <span className="wl-react-pagination-count">
@@ -25,11 +28,24 @@ export function Pagination({
       <div className="wl-react-pagination-controls">
         <SelectControl
           aria-label="Itens por página"
-          value={String(pageSize)}
-          onChange={(event) => onPageSizeChange(Number(event.target.value))}
+          value={String(displayed)}
+          onChange={(event) => {
+            const size = Number(event.target.value);
+            if (sizes.includes(size) && size <= limit && size !== displayed)
+              onPageSizeChange(size);
+          }}
         >
-          {[10, 20, 50, 100].map((size) => (
-            <option key={size} value={size}>
+          {sizes.map((size) => (
+            <option
+              key={size}
+              value={size}
+              disabled={size > limit}
+              title={
+                size > limit
+                  ? `Com ${limit} por página, todos os registros já cabem em uma página.`
+                  : undefined
+              }
+            >
               {`${size} por página`}
             </option>
           ))}
@@ -39,6 +55,7 @@ export function Pagination({
             variant="outline"
             aria-label="Página anterior"
             disabled={page <= 1}
+            disabledReason="Você já está na primeira página."
             onClick={() => onPageChange(page - 1)}
           >
             <svg
@@ -60,6 +77,7 @@ export function Pagination({
             variant="outline"
             aria-label="Próxima página"
             disabled={page >= lastPage}
+            disabledReason="Não há mais registros para exibir."
             onClick={() => onPageChange(page + 1)}
           >
             <svg

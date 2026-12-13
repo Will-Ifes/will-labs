@@ -1,10 +1,14 @@
 import {
   forwardRef,
+  useRef,
+  useState,
+  useId,
   type ButtonHTMLAttributes,
   type ComponentPropsWithoutRef,
   type ElementType,
 } from "react";
 
+import { FloatingLayer } from "./floating";
 export type ButtonVariant = "primary" | "outline" | "text" | "quiet" | "danger";
 export type ButtonSize = "small" | "medium" | "large";
 type ButtonAppearance = {
@@ -27,6 +31,7 @@ export type ButtonProps = Omit<
 > &
   ButtonAppearance & {
     loading?: boolean;
+    disabledReason?: string;
     layout?: "default" | "leading" | "icon";
     tone?: "accent" | "danger";
   };
@@ -36,6 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "primary",
       size = "medium",
       loading = false,
+      disabledReason,
       layout = "default",
       tone,
       className = "",
@@ -45,7 +51,16 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) {
-    return (
+    const anchor = useRef<HTMLSpanElement>(null);
+    const id = useId();
+    const [open, setOpen] = useState(false);
+    const reason =
+      disabledReason ??
+      props.title ??
+      (loading
+        ? "Aguarde a conclusão da operação."
+        : "Esta ação está indisponível no momento.");
+    const button = (
       <button
         ref={ref}
         type="button"
@@ -58,6 +73,47 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading ? "Aguarde…" : children}
       </button>
+    );
+    if (!disabled && !loading) return button;
+    return (
+      <span
+        className="wl-disabled-hint"
+        ref={anchor}
+        tabIndex={0}
+        aria-label={
+          props["aria-label"] ??
+          (typeof children === "string" ? children : "Ação indisponível")
+        }
+        aria-description={reason}
+        role="group"
+        onPointerEnter={() => setOpen(true)}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "touch") setOpen(false);
+        }}
+        onClick={(event) => {
+          event.stopPropagation();
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+      >
+        {button}
+        {open && (
+          <FloatingLayer
+            open
+            anchorRef={anchor}
+            onClose={() => setOpen(false)}
+            id={id}
+            role="tooltip"
+            label={reason}
+            placement="auto"
+            align="center"
+            className="wl-react-tooltip"
+          >
+            {reason}
+          </FloatingLayer>
+        )}
+      </span>
     );
   },
 );
