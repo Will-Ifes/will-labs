@@ -153,3 +153,31 @@
 --wl-avatar-bg:var(--wl-muted);--wl-avatar-fg:var(--wl-text);--wl-inline-action:var(--wl-accent);--wl-inline-action-hover:var(--wl-hover);
 --wl-switch-off:var(--wl-off);--wl-switch-on:var(--wl-accent);--wl-surface-radius:var(--wl-radius-surface);
 }
+:root {
+  --wl-font-size-root: 100%;
+  --wl-font-size-xs: .875rem;
+  --wl-font-size-sm: 1rem;
+  --wl-font-size-md: 1.125rem;
+  --wl-font-size-lg: 1.25rem;
+  --wl-font-size-xl: 1.5rem;
+  --wl-font-size-2xl: 1.75rem;
+  --wl-font-size-3xl: 2.125rem;
+  --wl-font-size-4xl: 2.5rem;
+  --wl-font-size-5xl: 3rem;
+  --wl-font-size-6xl: 3.5rem;
+  --wl-font-size-display: clamp(var(--wl-font-size-2xl), 2.5vw, var(--wl-font-size-3xl));
+  --wl-font-weight-regular: 400;
+  --wl-font-weight-medium: 500;
+  --wl-font-weight-bold: 700;
+  --wl-font-weight-heavy: 800;
+  --wl-line-height-body: 1.55;
+  --wl-line-height-heading: 1.25;
+  --wl-border-width: 1px;
+  --wl-focus-width: 2px;
+  --wl-focus-offset: 3px;
+  --wl-dialog-max-height: calc(100dvh - var(--wl-space-8));
+  --wl-control-min-height: 2.75rem;
+  --wl-control-min-height-small: 2.25rem;
+  --wl-data-row-height: 112px;
+  --wl-data-cell-max-height: 88px;
+}

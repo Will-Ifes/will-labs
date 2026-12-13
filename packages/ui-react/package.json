@@ -1,6 +1,6 @@
 {
   "name": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26",
+  "version": "1.1.0-preview.26-readability.13",
   "description": "Componentes React acessíveis do Will Labs Design System.",
   "keywords": [
     "design-system",
@@ -26,8 +26,8 @@
     "react-dom": "^19.3.0"
   },
   "dependencies": {
-    "@will-labs/tokens": "1.0.1",
-    "@will-labs/ui": "1.0.1"
+    "@will-labs/tokens": "1.0.1-readability.2",
+    "@will-labs/ui": "1.0.1-readability.2"
   },
   "exports": {
     ".": {

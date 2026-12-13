@@ -5,12 +5,13 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { Button } from "./Button";
+import { Button, type ButtonProps, type ButtonVariant } from "./Button";
 import { FloatingLayer } from "./floating";
 
 export type ActionMenuItem = {
   id: string;
   label: string;
+  icon?: ReactNode;
   disabled?: boolean;
   danger?: boolean;
   onSelect: (event: MouseEvent<HTMLButtonElement>) => void;
@@ -19,12 +20,18 @@ export function ActionMenu({
   label,
   items,
   trigger = "⋮",
+  triggerVariant = "text",
+  triggerLayout = "default",
+  header,
   point,
   onClose,
 }: {
   label: string;
   items: ActionMenuItem[];
   trigger?: ReactNode;
+  triggerVariant?: ButtonVariant;
+  triggerLayout?: ButtonProps["layout"];
+  header?: ReactNode;
   point?: { x: number; y: number };
   onClose?: () => void;
 }) {
@@ -53,7 +60,8 @@ export function ActionMenu({
       ) : (
         <Button
           ref={button}
-          variant="text"
+          variant={triggerVariant}
+          layout={triggerLayout}
           className="wl-react-action-trigger"
           aria-label={label}
           aria-haspopup="menu"
@@ -71,13 +79,14 @@ export function ActionMenu({
         open={Boolean(point) || open}
         anchorRef={point ? anchor : button}
         onClose={close}
-        id={id}
-        role="menu"
+        {...(header ? { align: "end" as const } : { id })}
+        role={header ? "group" : "menu"}
         label={label}
         initialFocus
-        className="wl-react-menu wl-react-action-panel"
+        className={`wl-react-menu wl-react-action-panel${header ? " wl-react-action-panel--with-header" : ""}`}
       >
-        <div role="group" aria-label="Opções">
+        {header && <div className="wl-react-action-header">{header}</div>}
+        <div id={header ? id : undefined} role={header ? "menu" : "group"} aria-label={header ? label : "Opções"}>
           {items.map((item) => (
             <button
               key={item.id}
@@ -117,6 +126,7 @@ export function ActionMenu({
                 item.onSelect(event);
               }}
             >
+              {item.icon && <span className="wl-react-action-icon" aria-hidden="true">{item.icon}</span>}
               {item.label}
             </button>
           ))}

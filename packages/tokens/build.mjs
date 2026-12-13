@@ -30,6 +30,8 @@ css += `:root {--wl-space-1:4px;--wl-space-2:8px;--wl-space-3:12px;--wl-space-4:
 --wl-switch-off:var(--wl-off);--wl-switch-on:var(--wl-accent);--wl-surface-radius:var(--wl-radius-surface);
 }
 `;
+const typography = JSON.parse(readFileSync(new URL("./typography.json", import.meta.url)));
+css += `:root {\n${Object.entries(typography).map(([name, value]) => `  --wl-${name}: ${value};`).join("\n")}\n}\n`;
 writeFileSync(new URL("./semantic.css", import.meta.url), css);
 const labels = {
   paper: "Papel claro",

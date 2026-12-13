@@ -1,6 +1,6 @@
 {
   "name": "@will-labs/tokens",
-  "version": "1.0.1",
+  "version": "1.0.1-readability.2",
   "description": "Tokens de design do Will Labs: CSS semântico e oito temas.",
   "keywords": [
     "design-system",
@@ -28,7 +28,8 @@
   "files": [
     "semantic.css",
     "themes.json",
-    "themes.js"
+    "themes.js",
+    "typography.json"
   ],
   "publishConfig": {
     "access": "public"

@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "./Button";
 
 export type ExperienceLayoutProps = {
@@ -11,8 +11,9 @@ export type ExperienceLayoutProps = {
   variant?: "arrival" | "missing" | "restricted";
   contained?: boolean;
   visual?: ReactNode;
-  presentation?: "editorial" | "compact";
+  presentation?: "editorial" | "compact" | "immersive";
   legal?: ReactNode;
+  highlights?: readonly string[];
 };
 
 /** A branded entry or recovery composition; it never owns authentication or navigation. */
@@ -28,6 +29,7 @@ export function ExperienceLayout({
   visual,
   presentation = "editorial",
   legal,
+  highlights,
 }: ExperienceLayoutProps) {
   const [paused, setPaused] = useState(false);
   return (
@@ -45,6 +47,7 @@ export function ExperienceLayout({
           <span className="wl-react-experience-eyebrow">{eyebrow}</span>
           <h2>{title}</h2>
           <p>{description}</p>
+          {highlights?.length ? <ExperienceHighlights items={highlights} /> : null}
         </div>
         {visual ? (
           <div className="wl-react-experience-scene">{visual}</div>
@@ -86,6 +89,38 @@ export function ExperienceLayout({
         </div>
       </div>
     </div>
+  );
+}
+
+function ExperienceHighlights({ items }: { items: readonly string[] }) {
+  const root = useRef<HTMLUListElement>(null);
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (!root.current || typeof IntersectionObserver === "undefined") {
+      setRevealed(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setRevealed(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <ul ref={root} className="wl-react-experience-highlights" aria-label="Recursos do sistema" data-revealed={revealed}>
+      {items.map((item, index) => (
+        <li key={item} style={{ "--wl-highlight-delay": `${index * 550}ms` } as CSSProperties}>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" opacity=".4" />
+            <path d="m6.5 10 2.2 2.3 4.8-4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
