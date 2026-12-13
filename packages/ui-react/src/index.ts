@@ -15,6 +15,7 @@ export { Tabs } from "./Tabs";
 export type { TabItem } from "./Tabs";
 export { Code } from "./Code";
 export { Table } from "./Table";
+export { useScrollbars } from "./useScrollbars";
 export { DataTable } from "./DataTable";
 export type { DataRow } from "./DataTable";
 export { ActionMenu } from "./ActionMenu";

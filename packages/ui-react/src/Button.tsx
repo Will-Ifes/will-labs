@@ -5,7 +5,7 @@ import {
   type ElementType,
 } from "react";
 
-export type ButtonVariant = "primary" | "outline" | "text" | "danger";
+export type ButtonVariant = "primary" | "outline" | "text" | "quiet" | "danger";
 export type ButtonSize = "small" | "medium" | "large";
 type ButtonAppearance = {
   variant?: ButtonVariant;
@@ -27,7 +27,8 @@ export type ButtonProps = Omit<
 > &
   ButtonAppearance & {
     loading?: boolean;
-    layout?: "default" | "leading";
+    layout?: "default" | "leading" | "icon";
+    tone?: "accent" | "danger";
   };
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(
@@ -36,6 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       size = "medium",
       loading = false,
       layout = "default",
+      tone,
       className = "",
       disabled,
       children,
@@ -48,7 +50,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type="button"
         className={buttonClassName(variant, size, className)}
-        data-wl-button-layout={layout === "leading" ? layout : undefined}
+        data-wl-button-layout={layout === "default" ? undefined : layout}
+        data-wl-button-tone={tone}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         {...props}

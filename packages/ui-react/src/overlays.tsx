@@ -11,6 +11,7 @@ import {
 import { Button, type ButtonVariant } from "./Button";
 import { IconButton } from "./IconButton";
 import { FloatingLayer } from "./floating";
+import { DialogContentContext } from "./dialog-context";
 
 export type DialogProps = {
   open: boolean;
@@ -99,7 +100,9 @@ function DialogBase({
             disabled={!dismissible}
           />
         </header>
-        <div className="wl-react-dialog-body">{children}</div>
+        <div className="wl-react-dialog-body">
+          <DialogContentContext value={true}>{children}</DialogContentContext>
+        </div>
         {footer && <footer>{footer}</footer>}
       </div>
     </dialog>

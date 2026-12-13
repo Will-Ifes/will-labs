@@ -6,6 +6,7 @@ export type RotatingTextProps = {
   deletingMs?: number;
   holdMs?: number;
   pauseMs?: number;
+  showCaret?: boolean;
 };
 const query = "(prefers-reduced-motion: reduce)";
 function subscribe(listener: () => void) {
@@ -20,6 +21,7 @@ export function RotatingText({
   deletingMs = 35,
   holdMs = 1700,
   pauseMs = 300,
+  showCaret = true,
 }: RotatingTextProps) {
   const reduced = useSyncExternalStore(
     subscribe,
@@ -102,7 +104,7 @@ export function RotatingText({
       <span className="ui-visually-hidden">{items.join(". ")}</span>
       <span className="wl-react-rotating-text-visual" aria-hidden="true">
         {reduced ? items[0] : letters.slice(0, state.count).join("")}
-        <span className="wl-react-rotating-text-caret" />
+        {showCaret && <span className="wl-react-rotating-text-caret" />}
       </span>
     </span>
   );
