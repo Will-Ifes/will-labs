@@ -2106,10 +2106,9 @@ a:not([class]):is(:hover, :focus-visible) {
 @container schedule (max-width: 19rem) {
   .wl-react-schedule-period:not([data-view="month"]) {
     display: grid;
-    grid-template-columns: var(--period-control) minmax(0, 1fr) minmax(
-        0,
-        1fr
-      ) var(--period-control);
+    grid-template-columns:
+      var(--period-control) minmax(0, 1fr) minmax(0, 1fr)
+      var(--period-control);
   }
   .wl-react-schedule-period:not([data-view="month"]) .wl-react-select-control {
     inline-size: 100%;
