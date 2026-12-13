@@ -53,7 +53,7 @@ for (const [index, manifest] of manifests.entries()) {
   // Local consumer previews are checked without enabling a tagged release.
   const expectedVersion =
     tag === undefined && manifest.name === "@will-labs/ui-react"
-      ? "1.1.0-preview.26"
+      ? "1.1.0-preview.26-readability.14"
       : version;
   if (manifest.version !== expectedVersion) {
     errors.push(
