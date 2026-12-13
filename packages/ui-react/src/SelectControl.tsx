@@ -18,15 +18,29 @@ export function SelectControl({
 }: SelectHTMLAttributes<HTMLSelectElement>) {
   const [internal, setInternal] = useState(String(defaultValue ?? ""));
   const native = useRef<HTMLSelectElement>(null);
-  const options: { value: string; label: string }[] = [];
+  const options: {
+    value: string;
+    label: string;
+    disabled?: boolean;
+    reason?: string;
+  }[] = [];
   const collect = (nodes: ReactNode) =>
     Children.forEach(nodes, (node) => {
-      if (!isValidElement<{ value?: string; children?: ReactNode }>(node))
+      if (
+        !isValidElement<{
+          value?: string;
+          children?: ReactNode;
+          disabled?: boolean;
+          title?: string;
+        }>(node)
+      )
         return;
       if (node.type === "option")
         options.push({
           value: String(node.props.value ?? ""),
           label: String(node.props.children ?? ""),
+          disabled: Boolean(node.props.disabled),
+          ...(node.props.title ? { reason: node.props.title } : {}),
         });
       else collect(node.props.children);
     });

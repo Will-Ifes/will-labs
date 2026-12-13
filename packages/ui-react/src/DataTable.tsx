@@ -8,6 +8,8 @@ import {
 } from "react";
 import { useScrollbars } from "./useScrollbars";
 import { ActionMenu, type ActionMenuItem } from "./ActionMenu";
+import { SEARCH_DEBOUNCE_MS } from "./selectors";
+import { Button } from "./Button";
 import { Drawer } from "./overlays";
 import { DialogContentContext } from "./dialog-context";
 
@@ -17,6 +19,7 @@ export type DataRow = {
   search: string[];
   actions?: ActionMenuItem[];
   details?: ReactNode;
+  footer?: ReactNode;
 };
 export function DataTable({
   label,
@@ -24,7 +27,9 @@ export function DataTable({
   rows,
   scrollbar = "native",
   searchEnabled = true,
-  debounceMs = 0,
+  mobileLayout = "cards",
+  staticColumns = [],
+  debounceMs = SEARCH_DEBOUNCE_MS,
   searchSeparator,
 }: {
   label: string;
@@ -32,6 +37,8 @@ export function DataTable({
   rows: DataRow[];
   scrollbar?: "native" | "thin" | "rounded" | "auto-hide";
   searchEnabled?: boolean;
+  mobileLayout?: "cards" | "table";
+  staticColumns?: readonly string[];
   debounceMs?: number;
   searchSeparator?: string;
 }) {
@@ -57,16 +64,23 @@ export function DataTable({
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-  useScrollbars(
-    850,
-    scrollArea,
-    !mobile && !inDialog && scrollbar === "auto-hide",
-  );
+  const showCards = inDialog || (mobile && mobileLayout === "cards");
+  useScrollbars(850, scrollArea, !showCards && scrollbar === "auto-hide");
   const [sort, setSort] = useState<{
     column: number;
     descending: boolean;
   } | null>(null);
   const [scroll, setScroll] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState(0);
+  useEffect(() => {
+    const element = scrollArea.current;
+    if (showCards || !element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() =>
+      setViewportHeight(element.clientHeight),
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [showCards]);
   const [draft, setDraft] = useState("");
   const [settled, setSettled] = useState("");
   const filter = searchEnabled ? (debounceMs ? settled : draft) : "";
@@ -87,12 +101,14 @@ export function DataTable({
   const trigger = useRef<HTMLElement | null>(null);
   const visible = useMemo(() => {
     const terms = searchSeparator ? filter.split(searchSeparator, 2) : [filter];
-    const filtered = rows.filter((row) => {
-      const text = row.search.join(" ").toLocaleLowerCase("pt-BR");
-      return terms.every((term) =>
-        text.includes(term.trim().toLocaleLowerCase("pt-BR")),
-      );
-    });
+    const filtered = !filter
+      ? [...rows]
+      : rows.filter((row) => {
+          const text = row.search.join(" ").toLocaleLowerCase("pt-BR");
+          return terms.every((term) =>
+            text.includes(term.trim().toLocaleLowerCase("pt-BR")),
+          );
+        });
     if (sort)
       filtered.sort(
         (a, b) =>
@@ -104,9 +120,14 @@ export function DataTable({
       );
     return filtered;
   }, [rows, sort, filter, searchSeparator]);
-  const virtual = !mobile && !inDialog && visible.length > 50;
+  const virtual = !showCards && visible.length > 50;
   const start = virtual ? Math.max(0, Math.floor(scroll / rowHeight) - 5) : 0;
-  const end = virtual ? Math.min(visible.length, start + 18) : visible.length;
+  const end = virtual
+    ? Math.min(
+        visible.length,
+        start + Math.max(18, Math.ceil(viewportHeight / rowHeight) + 10),
+      )
+    : visible.length;
   const open = (row: DataRow) => {
     trigger.current =
       document.activeElement instanceof HTMLElement
@@ -142,7 +163,7 @@ export function DataTable({
         )}
         <span>{visible.length} registros nesta página</span>
       </div>
-      {mobile || inDialog ? (
+      {showCards ? (
         <section className="wl-react-data-cards" aria-label={label}>
           {visible.map((row) => (
             <article className="wl-react-data-card" key={row.id}>
@@ -182,60 +203,68 @@ export function DataTable({
             <table aria-label={label} aria-rowcount={visible.length + 1}>
               <thead>
                 <tr>
-                  {columns.map((column, index) => (
-                    <th
-                      key={index}
-                      scope="col"
-                      aria-sort={
-                        sort?.column === index
-                          ? sort.descending
-                            ? "descending"
-                            : "ascending"
-                          : "none"
-                      }
-                    >
-                      <button
-                        type="button"
-                        title="Ordenar nesta página"
-                        onClick={() =>
-                          setSort({
-                            column: index,
-                            descending:
-                              sort?.column === index ? !sort.descending : false,
-                          })
+                  {columns.map((column, index) =>
+                    staticColumns.includes(column) ? (
+                      <th key={index} scope="col">
+                        {column}
+                      </th>
+                    ) : (
+                      <th
+                        key={index}
+                        scope="col"
+                        aria-sort={
+                          sort?.column === index
+                            ? sort.descending
+                              ? "descending"
+                              : "ascending"
+                            : "none"
                         }
                       >
-                        {column}
-                        <svg
-                          className="wl-react-sort-icon"
-                          aria-hidden="true"
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                        <button
+                          type="button"
+                          title="Ordenar nesta página"
+                          onClick={() =>
+                            setSort({
+                              column: index,
+                              descending:
+                                sort?.column === index
+                                  ? !sort.descending
+                                  : false,
+                            })
+                          }
                         >
-                          {sort?.column === index ? (
-                            <path
-                              d={
-                                sort.descending
-                                  ? "M12 4v16m-6-6 6 6 6-6"
-                                  : "M12 20V4m-6 6 6-6 6 6"
-                              }
-                            />
-                          ) : (
-                            <>
-                              <path d="M8 20V4m-4 4 4-4 4 4" />
-                              <path d="M16 4v16m-4-4 4 4 4-4" />
-                            </>
-                          )}
-                        </svg>
-                      </button>
-                    </th>
-                  ))}
+                          {column}
+                          <svg
+                            className="wl-react-sort-icon"
+                            aria-hidden="true"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            {sort?.column === index ? (
+                              <path
+                                d={
+                                  sort.descending
+                                    ? "M12 4v16m-6-6 6 6 6-6"
+                                    : "M12 20V4m-6 6 6-6 6 6"
+                                }
+                              />
+                            ) : (
+                              <>
+                                <path d="M8 20V4m-4 4 4-4 4 4" />
+                                <path d="M16 4v16m-4-4 4 4 4-4" />
+                              </>
+                            )}
+                          </svg>
+                        </button>
+                      </th>
+                    ),
+                  )}
                   <th scope="col" className="wl-react-actions-column">
                     Ações
                   </th>
@@ -328,28 +357,24 @@ export function DataTable({
         title={`Detalhes · ${label}`}
         triggerRef={trigger}
         footer={
-          selected?.actions?.length ? (
+          selected?.footer || selected?.actions?.length ? (
             <div className="wl-react-detail-actions">
-              {selected.actions.map((action) => (
-                <button
-                  className="ui-button ui-button--outline"
-                  type="button"
+              {selected.footer}
+              {selected.actions?.map((action) => (
+                <Button
+                  variant="outline"
                   key={action.id}
                   disabled={action.disabled}
                   onClick={action.onSelect}
                 >
                   {action.label}
-                </button>
+                </Button>
               ))}
             </div>
           ) : (
-            <button
-              type="button"
-              className="ui-button ui-button--outline"
-              onClick={() => setSelected(null)}
-            >
+            <Button variant="outline" onClick={() => setSelected(null)}>
               Voltar à tabela
-            </button>
+            </Button>
           )
         }
       >

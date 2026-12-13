@@ -4,6 +4,7 @@ import {
   render,
   screen,
   within,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { DataTable } from "../src/DataTable";
@@ -27,7 +28,7 @@ const rows = [
   { id: "a", cells: ["Revisão", "Aprovada"], search: ["Revisão", "Aprovada"] },
   { id: "b", cells: ["Freios", "Pendente"], search: ["Freios", "Pendente"] },
 ];
-it("uses cards inside a desktop modal and preserves filtering and record details", () => {
+it("uses cards inside a desktop modal and preserves filtering and record details", async () => {
   render(
     <Modal open title="Serviços" onClose={() => {}}>
       <DataTable
@@ -43,7 +44,9 @@ it("uses cards inside a desktop modal and preserves filtering and record details
   fireEvent.change(within(modal).getByRole("searchbox"), {
     target: { value: "Freios" },
   });
-  expect(within(modal).getAllByRole("article")).toHaveLength(1);
+  await waitFor(() =>
+    expect(within(modal).getAllByRole("article")).toHaveLength(1),
+  );
   fireEvent.click(within(modal).getByRole("button", { name: "Ver detalhes" }));
   expect(
     screen.getByRole("dialog", { name: "Detalhes · Itens da ordem" }),

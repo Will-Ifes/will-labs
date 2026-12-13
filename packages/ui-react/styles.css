@@ -191,7 +191,7 @@
 .wl-react-menu button:disabled {
   color: var(--wl-secondary);
   opacity: 0.55;
-  cursor: not-allowed;
+  cursor: default;
 }
 .wl-react-tooltip {
   max-width: min(280px, calc(100vw - 16px));
@@ -514,13 +514,41 @@
 .ui-notice-icon svg {
   display: block;
 }
-/* Dashed border keeps disabled buttons distinct from the outline variant. */
-.ui-button.ui-button:disabled:not(.ui-button--text) {
-  border-style: dashed;
-  border-color: var(--wl-off);
+.ui-button.ui-button:disabled {
+  opacity: 0.78;
+  border-style: solid;
+  border-color: transparent;
   background: var(--wl-muted);
   color: var(--wl-secondary);
-  cursor: not-allowed;
+  cursor: default;
+}
+.wl-disabled-hint {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+  cursor: default;
+}
+.wl-disabled-explanation {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  cursor: default;
+  background: transparent;
+}
+.wl-disabled-explanation:focus-visible {
+  outline: var(--wl-focus-width) solid var(--wl-color-focus);
+}
+.wl-react-option.wl-react-option[aria-disabled="true"] {
+  color: var(--wl-secondary);
+  background: transparent;
+  opacity: 0.65;
+  cursor: default;
+}
+.ui-button.ui-button--medium:not([data-wl-button-layout]),
+.wl-react-select-trigger.ui-button:not(.ui-button--small) {
+  min-block-size: var(--wl-control-min-height);
+  box-sizing: border-box;
 }
 .ui-wizard {
   gap: var(--wl-space-4);
@@ -648,7 +676,7 @@
 }
 .wl-react-calendar-grid button:disabled {
   opacity: 0.35;
-  cursor: not-allowed;
+  cursor: default;
 }
 .wl-react-time-panel {
   width: min(240px, calc(100vw - 16px));
@@ -695,7 +723,7 @@
 }
 .wl-react-time-wheel button:disabled {
   opacity: 0.35;
-  cursor: not-allowed;
+  cursor: default;
 }
 .wl-react-time-footer {
   display: flex;
@@ -861,7 +889,7 @@
 }
 .wl-react-context-menu button:disabled {
   opacity: 0.5;
-  cursor: not-allowed;
+  cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
   .wl-react-skeleton span {
@@ -1709,7 +1737,7 @@
   white-space: nowrap;
   min-height: var(--wl-control-min-height);
 }
-.wl-react-pagination-steps > .ui-button {
+.wl-react-pagination-steps .ui-button {
   min-width: 44px;
   padding: var(--wl-space-2);
 }
@@ -1780,7 +1808,7 @@ a:not([class]):is(:hover, :focus-visible) {
   cursor: inherit;
 }
 .wl-react-checkbox label:has(input:disabled) {
-  cursor: not-allowed;
+  cursor: default;
   opacity: 0.6;
 }
 .wl-react-checkbox small {
@@ -3093,7 +3121,7 @@ a:not([class]):is(:hover, :focus-visible) {
 }
 .wl-react-dialog-body {
   overscroll-behavior: contain;
-  scrollbar-gutter: stable;
+  padding-block-end: var(--wl-space-6);
   container-type: inline-size;
 }
 .wl-react-data-card {

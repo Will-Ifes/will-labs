@@ -57,8 +57,9 @@ export function SegmentedControl({
             if (!next) return;
             event.preventDefault();
             onChange(next.value);
-            const buttons =
-              group.current?.querySelectorAll<HTMLButtonElement>("button");
+            const buttons = group.current?.querySelectorAll<HTMLButtonElement>(
+              "button[aria-pressed]",
+            );
             buttons?.item(options.indexOf(next))?.focus();
           }}
         >

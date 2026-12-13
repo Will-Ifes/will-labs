@@ -39,7 +39,7 @@ export type { PopoverProps } from "./overlays";
 export type { DialogProps } from "./overlays";
 export type { FileUploadProps } from "./fields";
 export { Modal, Drawer, Popover, Dropdown, Tooltip } from "./overlays";
-export { Select, Multiselect } from "./selectors";
+export { Select, Multiselect, SEARCH_DEBOUNCE_MS } from "./selectors";
 export { SelectControl } from "./SelectControl";
 export type {
   SelectOption,
