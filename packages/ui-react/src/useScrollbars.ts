@@ -27,8 +27,9 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
     let ratio = 0;
     let start = 0;
     let offset = 0;
-    const position = () => vertical ? view.scrollTop : view.scrollLeft;
-    const coordinate = (event: PointerEvent) => vertical ? event.clientY : event.clientX;
+    const position = () => (vertical ? view.scrollTop : view.scrollLeft);
+    const coordinate = (event: PointerEvent) =>
+      vertical ? event.clientY : event.clientX;
 
     thumb.onpointerdown = (event) => {
       if (event.button !== 0) return;
@@ -60,12 +61,17 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
       const range = total - viewport;
       thumb.hidden = range <= 0;
       if (thumb.hidden) return;
-      const length = Math.min(viewport, Math.max(28, viewport * viewport / total));
+      const length = Math.min(
+        viewport,
+        Math.max(28, (viewport * viewport) / total),
+      );
       ratio = (viewport - length) / range;
       const shift = Math.max(0, Math.min(range, position())) * ratio;
       if (vertical) thumb.style.height = length + "px";
       else thumb.style.width = length + "px";
-      thumb.style.transform = vertical ? "translateY(" + shift + "px)" : "translateX(" + shift + "px)";
+      thumb.style.transform = vertical
+        ? "translateY(" + shift + "px)"
+        : "translateX(" + shift + "px)";
     };
   }
 
@@ -97,7 +103,11 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
 }
 
 /** Apply transient scrollbars to the document or a mounted table viewport. */
-export function useScrollbars(idleMs = 850, scope?: RefObject<HTMLElement | null>, enabled = true) {
+export function useScrollbars(
+  idleMs = 850,
+  scope?: RefObject<HTMLElement | null>,
+  enabled = true,
+) {
   useEffect(() => {
     const root = document.documentElement;
     if (!enabled || typeof ResizeObserver === "undefined") return;
@@ -115,14 +125,20 @@ export function useScrollbars(idleMs = 850, scope?: RefObject<HTMLElement | null
       delete target.dataset["wlFading"];
       target.dataset["wlScrolling"] = "true";
       window.clearTimeout(timers.get(target));
-      timers.set(target, window.setTimeout(() => {
-        target.dataset["wlFading"] = "true";
-        delete target.dataset["wlScrolling"];
-        timers.set(target, window.setTimeout(() => {
-          delete target.dataset["wlFading"];
-          timers.delete(target);
-        }, 400));
-      }, idleMs));
+      timers.set(
+        target,
+        window.setTimeout(() => {
+          target.dataset["wlFading"] = "true";
+          delete target.dataset["wlScrolling"];
+          timers.set(
+            target,
+            window.setTimeout(() => {
+              delete target.dataset["wlFading"];
+              timers.delete(target);
+            }, 400),
+          );
+        }, idleMs),
+      );
     };
     root.dataset["wlScrollbars"] = "auto-hide";
     document.addEventListener("scroll", activate, true);

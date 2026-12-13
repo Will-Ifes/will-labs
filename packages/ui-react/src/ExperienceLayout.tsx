@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Button } from "./Button";
 
 export type ExperienceLayoutProps = {
@@ -47,7 +54,9 @@ export function ExperienceLayout({
           <span className="wl-react-experience-eyebrow">{eyebrow}</span>
           <h2>{title}</h2>
           <p>{description}</p>
-          {highlights?.length ? <ExperienceHighlights items={highlights} /> : null}
+          {highlights?.length ? (
+            <ExperienceHighlights items={highlights} />
+          ) : null}
         </div>
         {visual ? (
           <div className="wl-react-experience-scene">{visual}</div>
@@ -100,22 +109,47 @@ function ExperienceHighlights({ items }: { items: readonly string[] }) {
       setRevealed(true);
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setRevealed(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.1 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
   return (
-    <ul ref={root} className="wl-react-experience-highlights" aria-label="Recursos do sistema" data-revealed={revealed}>
+    <ul
+      ref={root}
+      className="wl-react-experience-highlights"
+      aria-label="Recursos do sistema"
+      data-revealed={revealed}
+    >
       {items.map((item, index) => (
-        <li key={item} style={{ "--wl-highlight-delay": `${index * 550}ms` } as CSSProperties}>
-          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <li
+          key={item}
+          style={
+            { "--wl-highlight-delay": `${index * 550}ms` } as CSSProperties
+          }
+        >
+          <svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            fill="none"
+            aria-hidden="true"
+          >
             <circle cx="10" cy="10" r="8" stroke="currentColor" opacity=".4" />
-            <path d="m6.5 10 2.2 2.3 4.8-4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="m6.5 10 2.2 2.3 4.8-4.6"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           <span>{item}</span>
         </li>

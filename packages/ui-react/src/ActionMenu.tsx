@@ -86,7 +86,11 @@ export function ActionMenu({
         className={`wl-react-menu wl-react-action-panel${header ? " wl-react-action-panel--with-header" : ""}`}
       >
         {header && <div className="wl-react-action-header">{header}</div>}
-        <div id={header ? id : undefined} role={header ? "menu" : "group"} aria-label={header ? label : "Opções"}>
+        <div
+          id={header ? id : undefined}
+          role={header ? "menu" : "group"}
+          aria-label={header ? label : "Opções"}
+        >
           {items.map((item) => (
             <button
               key={item.id}
@@ -126,7 +130,11 @@ export function ActionMenu({
                 item.onSelect(event);
               }}
             >
-              {item.icon && <span className="wl-react-action-icon" aria-hidden="true">{item.icon}</span>}
+              {item.icon && (
+                <span className="wl-react-action-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+              )}
               {item.label}
             </button>
           ))}

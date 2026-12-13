@@ -1,4 +1,11 @@
-import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useScrollbars } from "./useScrollbars";
 import { ActionMenu, type ActionMenuItem } from "./ActionMenu";
 import { Drawer } from "./overlays";
@@ -30,8 +37,15 @@ export function DataTable({
 }) {
   const scrollArea = useRef<HTMLDivElement>(null);
   const inDialog = useContext(DialogContentContext);
-  const [rowHeight] = useState(() => typeof document === "undefined" ? 112 :
-    Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wl-data-row-height")) || 112);
+  const [rowHeight] = useState(() =>
+    typeof document === "undefined"
+      ? 112
+      : Number.parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--wl-data-row-height",
+          ),
+        ) || 112,
+  );
   const [mobile, setMobile] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -43,7 +57,11 @@ export function DataTable({
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-  useScrollbars(850, scrollArea, !mobile && !inDialog && scrollbar === "auto-hide");
+  useScrollbars(
+    850,
+    scrollArea,
+    !mobile && !inDialog && scrollbar === "auto-hide",
+  );
   const [sort, setSort] = useState<{
     column: number;
     descending: boolean;
@@ -252,8 +270,13 @@ export function DataTable({
                       if (event.key === "Enter") open(row);
                       if (event.shiftKey && event.key === "F10") {
                         event.preventDefault();
-                        const rect = event.currentTarget.getBoundingClientRect();
-                        setContext({ row, x: rect.left + 16, y: rect.top + 16 });
+                        const rect =
+                          event.currentTarget.getBoundingClientRect();
+                        setContext({
+                          row,
+                          x: rect.left + 16,
+                          y: rect.top + 16,
+                        });
                       }
                     }}
                     onContextMenu={(event) => {
@@ -279,7 +302,10 @@ export function DataTable({
                     <td
                       aria-label="Espaço de linhas virtualizadas"
                       colSpan={columns.length + 1}
-                      style={{ height: (visible.length - end) * rowHeight, padding: 0 }}
+                      style={{
+                        height: (visible.length - end) * rowHeight,
+                        padding: 0,
+                      }}
                     />
                   </tr>
                 )}
