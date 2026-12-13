@@ -36,7 +36,21 @@ export function Toast({
     </div>
   );
 }
-export function Skeleton({ lines = 3 }: { lines?: number }) {
+export function Skeleton({
+  lines = 3,
+  inline,
+}: {
+  lines?: number;
+  inline?: "text" | "number" | "icon" | "media";
+}) {
+  if (inline)
+    return (
+      <span
+        aria-hidden="true"
+        className="wl-react-placeholder"
+        data-shape={inline}
+      />
+    );
   return (
     <div className="wl-react-skeleton" aria-hidden="true">
       {Array.from({ length: lines }, (_, i) => (

@@ -1,3 +1,4 @@
+import { Skeleton } from "./feedback";
 import {
   useContext,
   useEffect,
@@ -26,6 +27,7 @@ export function DataTable({
   columns,
   rows,
   scrollbar = "native",
+  pendingRows = 0,
   searchEnabled = true,
   mobileLayout = "cards",
   staticColumns = [],
@@ -36,6 +38,7 @@ export function DataTable({
   columns: string[];
   rows: DataRow[];
   scrollbar?: "native" | "thin" | "rounded" | "auto-hide";
+  pendingRows?: number;
   searchEnabled?: boolean;
   mobileLayout?: "cards" | "table";
   staticColumns?: readonly string[];
@@ -120,6 +123,19 @@ export function DataTable({
       );
     return filtered;
   }, [rows, sort, filter, searchSeparator]);
+  const loading = pendingRows > 0;
+  useEffect(() => {
+    if (loading) {
+      setContext(null);
+      setSelected(null);
+      setScroll(0);
+      if (scrollArea.current) scrollArea.current.scrollTop = 0;
+    }
+  }, [loading]);
+  const placeholders = Array.from(
+    { length: Math.min(pendingRows, showCards ? 4 : 12) },
+    (_, i) => i,
+  );
   const virtual = !showCards && visible.length > 50;
   const start = virtual ? Math.max(0, Math.floor(scroll / rowHeight) - 5) : 0;
   const end = virtual
@@ -140,7 +156,7 @@ export function DataTable({
     ...(row.actions ?? []),
   ];
   return (
-    <div className="wl-react-data-table">
+    <div className="wl-react-data-table" aria-busy={loading}>
       <div className="wl-react-table-tools">
         {searchEnabled && (
           <label>
@@ -161,36 +177,67 @@ export function DataTable({
             />
           </label>
         )}
-        <span>{visible.length} registros nesta página</span>
+        <span>
+          {loading ? <Skeleton inline="number" /> : visible.length} registros
+          nesta página
+        </span>
       </div>
       {showCards ? (
         <section className="wl-react-data-cards" aria-label={label}>
-          {visible.map((row) => (
-            <article className="wl-react-data-card" key={row.id}>
+          {placeholders.map((i) => (
+            <article key={i} className="wl-react-data-card" aria-hidden="true">
               <header>
-                <div className="wl-react-card-title">{row.cells[0]}</div>
-                <ActionMenu
-                  label={`Ações de ${row.search[0] || label}`}
-                  items={actions(row)}
-                />
+                <div className="wl-react-card-title">
+                  <Skeleton inline="text" />
+                </div>
+                <Skeleton inline="icon" />
               </header>
               <dl>
-                {columns.slice(1).map((column, index) => (
-                  <div key={index}>
+                {columns.slice(1).map((column, j) => (
+                  <div key={j}>
                     <dt>{column}</dt>
-                    <dd>{row.cells[index + 1] ?? "Não informado"}</dd>
+                    <dd>
+                      <Skeleton inline="text" />
+                    </dd>
                   </div>
                 ))}
               </dl>
               <button
                 type="button"
+                disabled
                 className="ui-button ui-button--outline"
-                onClick={() => open(row)}
               >
                 Ver detalhes
               </button>
             </article>
           ))}
+          {!loading &&
+            visible.map((row) => (
+              <article className="wl-react-data-card" key={row.id}>
+                <header>
+                  <div className="wl-react-card-title">{row.cells[0]}</div>
+                  <ActionMenu
+                    label={`Ações de ${row.search[0] || label}`}
+                    items={actions(row)}
+                  />
+                </header>
+                <dl>
+                  {columns.slice(1).map((column, index) => (
+                    <div key={index}>
+                      <dt>{column}</dt>
+                      <dd>{row.cells[index + 1] ?? "Não informado"}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <button
+                  type="button"
+                  className="ui-button ui-button--outline"
+                  onClick={() => open(row)}
+                >
+                  Ver detalhes
+                </button>
+              </article>
+            ))}
         </section>
       ) : (
         <div className="wl-react-table-frame">
@@ -200,7 +247,10 @@ export function DataTable({
             data-wl-scrollbar={scrollbar === "native" ? undefined : scrollbar}
             onScroll={(event) => setScroll(event.currentTarget.scrollTop)}
           >
-            <table aria-label={label} aria-rowcount={visible.length + 1}>
+            <table
+              aria-label={label}
+              aria-rowcount={loading ? -1 : visible.length + 1}
+            >
               <thead>
                 <tr>
                   {columns.map((column, index) =>
@@ -271,7 +321,31 @@ export function DataTable({
                 </tr>
               </thead>
               <tbody>
-                {start > 0 && (
+                {placeholders.map((i) => (
+                  <tr
+                    key={i}
+                    aria-hidden="true"
+                    data-virtual={pendingRows > 50}
+                  >
+                    {columns.map((column, j) => (
+                      <td key={j}>
+                        <div className="wl-react-cell-content">
+                          <Skeleton
+                            inline={
+                              staticColumns.includes(column) ? "icon" : "text"
+                            }
+                          />
+                        </div>
+                      </td>
+                    ))}
+                    <td className="wl-react-actions-column">
+                      <span className="wl-react-pending-action">
+                        <Skeleton inline="icon" />
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+                {!loading && start > 0 && (
                   <tr aria-hidden="true">
                     <td
                       aria-label="Espaço de linhas virtualizadas"
@@ -280,53 +354,54 @@ export function DataTable({
                     />
                   </tr>
                 )}
-                {visible.slice(start, end).map((row, index) => (
-                  <tr
-                    key={row.id}
-                    aria-rowindex={start + index + 2}
-                    tabIndex={0}
-                    data-virtual={virtual}
-                    onClick={(event) => {
-                      if (
-                        !(event.target as HTMLElement).closest(
-                          "a,button,input,select,textarea,summary",
+                {!loading &&
+                  visible.slice(start, end).map((row, index) => (
+                    <tr
+                      key={row.id}
+                      aria-rowindex={start + index + 2}
+                      tabIndex={0}
+                      data-virtual={virtual}
+                      onClick={(event) => {
+                        if (
+                          !(event.target as HTMLElement).closest(
+                            "a,button,input,select,textarea,summary",
+                          )
                         )
-                      )
-                        open(row);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.target !== event.currentTarget) return;
-                      if (event.key === "Enter") open(row);
-                      if (event.shiftKey && event.key === "F10") {
+                          open(row);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.target !== event.currentTarget) return;
+                        if (event.key === "Enter") open(row);
+                        if (event.shiftKey && event.key === "F10") {
+                          event.preventDefault();
+                          const rect =
+                            event.currentTarget.getBoundingClientRect();
+                          setContext({
+                            row,
+                            x: rect.left + 16,
+                            y: rect.top + 16,
+                          });
+                        }
+                      }}
+                      onContextMenu={(event) => {
                         event.preventDefault();
-                        const rect =
-                          event.currentTarget.getBoundingClientRect();
-                        setContext({
-                          row,
-                          x: rect.left + 16,
-                          y: rect.top + 16,
-                        });
-                      }
-                    }}
-                    onContextMenu={(event) => {
-                      event.preventDefault();
-                      setContext({ row, x: event.clientX, y: event.clientY });
-                    }}
-                  >
-                    {row.cells.map((cell, i) => (
-                      <td key={i}>
-                        <div className="wl-react-cell-content">{cell}</div>
+                        setContext({ row, x: event.clientX, y: event.clientY });
+                      }}
+                    >
+                      {row.cells.map((cell, i) => (
+                        <td key={i}>
+                          <div className="wl-react-cell-content">{cell}</div>
+                        </td>
+                      ))}
+                      <td className="wl-react-actions-column">
+                        <ActionMenu
+                          label={`Ações de ${row.search[0] || label}`}
+                          items={actions(row)}
+                        />
                       </td>
-                    ))}
-                    <td className="wl-react-actions-column">
-                      <ActionMenu
-                        label={`Ações de ${row.search[0] || label}`}
-                        items={actions(row)}
-                      />
-                    </td>
-                  </tr>
-                ))}
-                {end < visible.length && (
+                    </tr>
+                  ))}
+                {!loading && end < visible.length && (
                   <tr aria-hidden="true">
                     <td
                       aria-label="Espaço de linhas virtualizadas"

@@ -1,8 +1,10 @@
+import { Skeleton } from "./feedback";
 import { Button } from "./Button";
 import { SelectControl } from "./SelectControl";
 export type PaginationProps = {
   page: number;
   pages: number;
+  pending?: boolean;
   count: number;
   pageSize: number;
   onPageChange: (page: number) => void;
@@ -12,6 +14,7 @@ export function Pagination({
   page,
   pages,
   count,
+  pending = false,
   pageSize,
   onPageChange,
   onPageSizeChange,
@@ -23,12 +26,14 @@ export function Pagination({
   return (
     <nav className="wl-react-pagination" aria-label="Paginação">
       <span className="wl-react-pagination-count">
-        {count} {count === 1 ? "registro" : "registros"}
+        {pending ? <Skeleton inline="number" /> : count}{" "}
+        {count === 1 ? "registro" : "registros"}
       </span>
       <div className="wl-react-pagination-controls">
         <SelectControl
           aria-label="Itens por página"
-          value={String(displayed)}
+          disabled={pending}
+          value={String(pending ? pageSize : displayed)}
           onChange={(event) => {
             const size = Number(event.target.value);
             if (sizes.includes(size) && size <= limit && size !== displayed)
@@ -54,8 +59,12 @@ export function Pagination({
           <Button
             variant="outline"
             aria-label="Página anterior"
-            disabled={page <= 1}
-            disabledReason="Você já está na primeira página."
+            disabled={pending || page <= 1}
+            disabledReason={
+              pending
+                ? "Carregando registros."
+                : "Você já está na primeira página."
+            }
             onClick={() => onPageChange(page - 1)}
           >
             <svg
@@ -71,13 +80,17 @@ export function Pagination({
             </svg>
           </Button>
           <span aria-live="polite">
-            {page} de {lastPage}
+            {page} de {pending ? <Skeleton inline="number" /> : lastPage}
           </span>
           <Button
             variant="outline"
             aria-label="Próxima página"
-            disabled={page >= lastPage}
-            disabledReason="Não há mais registros para exibir."
+            disabled={pending || page >= lastPage}
+            disabledReason={
+              pending
+                ? "Carregando registros."
+                : "Não há mais registros para exibir."
+            }
             onClick={() => onPageChange(page + 1)}
           >
             <svg

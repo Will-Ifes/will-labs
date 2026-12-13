@@ -7343,7 +7343,9 @@
         "limitations": [
           "Hidden labels remain accessible; the icon is decorative, not an action. Native date/number semantics are retained."
         ],
-        "tests": ["test/SharedForms.test.tsx"],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -7613,6 +7615,13 @@
             "type": "\"native\" | \"thin\" | \"rounded\" | \"auto-hide\"",
             "event": false,
             "default": "native"
+          },
+          {
+            "name": "pendingRows",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 0
           },
           {
             "name": "searchEnabled",
@@ -9724,7 +9733,13 @@
       "design": {
         "category": "forms",
         "purpose": "Multiline form field retaining external and internal accessible descriptions.",
-        "states": ["default", "disabled", "read-only", "required", "invalid"],
+        "states": [
+          "default",
+          "disabled",
+          "read-only",
+          "required",
+          "invalid"
+        ],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -9733,8 +9748,12 @@
         ],
         "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
         "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
-        "limitations": ["Native maxlength and form attributes; no rich text."],
-        "tests": ["test/SharedForms.test.tsx"],
+        "limitations": [
+          "Native maxlength and form attributes; no rich text."
+        ],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -11955,7 +11974,12 @@
       "design": {
         "category": "overlays",
         "purpose": "Responsive dialog with optional description and dismissal lock for pending actions.",
-        "states": ["open", "closed", "dismissible", "locked"],
+        "states": [
+          "open",
+          "closed",
+          "dismissible",
+          "locked"
+        ],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -11967,7 +11991,9 @@
         "limitations": [
           "The consumer owns form submission and confirmation policies. dismissible=false must be released after errors."
         ],
-        "tests": ["test/SharedForms.test.tsx"],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -14500,7 +14526,12 @@
       "design": {
         "category": "forms",
         "purpose": "Local file selection with extension/MIME/size validation and native form reference.",
-        "states": ["empty", "selected", "invalid", "disabled"],
+        "states": [
+          "empty",
+          "selected",
+          "invalid",
+          "disabled"
+        ],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -14512,7 +14543,9 @@
         "limitations": [
           "Client checks do not replace server validation. onChange supplies a local File; no network upload. One file only."
         ],
-        "tests": ["test/SharedForms.test.tsx"],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -14589,6 +14622,12 @@
             "type": "number",
             "event": false,
             "default": 3
+          },
+          {
+            "name": "inline",
+            "required": false,
+            "type": "\"number\" | \"text\" | \"icon\" | \"media\"",
+            "event": false
           }
         ]
       },
@@ -14878,6 +14917,13 @@
             "required": true,
             "type": "number",
             "event": false
+          },
+          {
+            "name": "pending",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           },
           {
             "name": "count",
@@ -16803,7 +16849,9 @@
       "design": {
         "category": "forms",
         "purpose": "Binary selection with native form semantics and a consistently spaced label.",
-        "variants": ["native binary checkbox"],
+        "variants": [
+          "native binary checkbox"
+        ],
         "states": [
           "unchecked",
           "checked",
@@ -16824,7 +16872,9 @@
         ],
         "accessibility": "Native checkbox, associated label, merged descriptions and invalid state; no claim of complete WCAG certification.",
         "responsive": "Wrapping text, 20px input and minimum 44px label interaction height.",
-        "limitations": ["No indeterminate/tri-state API in this version."],
+        "limitations": [
+          "No indeterminate/tri-state API in this version."
+        ],
         "tests": [
           "test/Checkbox.test.tsx: form value/label/descriptions and disabled change prevention"
         ],
@@ -18550,8 +18600,13 @@
       "design": {
         "category": "forms",
         "purpose": "Responsive fieldset for two-column desktop forms and one-column narrow layouts.",
-        "states": ["default", "disabled fieldset"],
-        "tokens": ["--wl-space-4"],
+        "states": [
+          "default",
+          "disabled fieldset"
+        ],
+        "tokens": [
+          "--wl-space-4"
+        ],
         "responsive": "Single column at 650px and below; child fields have no outer block margin.",
         "accessibility": "Native fieldset disabled semantics; accepts a legend as children where grouping needs a name.",
         "limitations": [
@@ -18617,11 +18672,23 @@
       "design": {
         "category": "forms",
         "purpose": "Single active choice among adjacent buttons.",
-        "states": ["active", "inactive", "disabled", "keyboard focus"],
-        "tokens": ["--wl-accent", "--wl-on", "--wl-border", "--wl-space-1"],
+        "states": [
+          "active",
+          "inactive",
+          "disabled",
+          "keyboard focus"
+        ],
+        "tokens": [
+          "--wl-accent",
+          "--wl-on",
+          "--wl-border",
+          "--wl-space-1"
+        ],
         "accessibility": "Named group; pressed buttons; arrows/Home/End skip disabled choices and move focus.",
         "responsive": "44px targets on coarse pointers.",
-        "tests": ["test/RemainingMigration.test.tsx"],
+        "tests": [
+          "test/RemainingMigration.test.tsx"
+        ],
         "documentation": "README.md#segmentedcontrol",
         "compatibility": "New export in preview.7."
       }
@@ -18845,7 +18912,11 @@
       "design": {
         "category": "scheduling",
         "purpose": "Controlled civil-date calendar with day, week and month views; products own filtering, permissions, data fetching and record details.",
-        "variants": ["day", "week", "month"],
+        "variants": [
+          "day",
+          "week",
+          "month"
+        ],
         "states": [
           "loading skeleton",
           "empty period",
@@ -18882,7 +18953,9 @@
           "packages/ui-react/test/ScheduleCalendar.test.tsx",
           "Consumer Wert Flow calendar-profiles-tow.spec.ts (desktop/mobile); visual/axe checks recorded by consumer."
         ],
-        "documentation": ["packages/ui-react/README.md"],
+        "documentation": [
+          "packages/ui-react/README.md"
+        ],
         "compatibility": [
           "Requires React 19 and official Will Labs tokens/styles."
         ],
@@ -18987,8 +19060,17 @@
       "design": {
         "category": "composition",
         "purpose": "Branded entry and recovery composition; consumers own authentication, permissions, text and navigation.",
-        "variants": ["arrival", "missing", "restricted", "contained"],
-        "states": ["playing", "paused", "reduced motion"],
+        "variants": [
+          "arrival",
+          "missing",
+          "restricted",
+          "contained"
+        ],
+        "states": [
+          "playing",
+          "paused",
+          "reduced motion"
+        ],
         "accessibility": [
           "Decorative illustration is hidden from assistive technology.",
           "Continuous motion has a pause/resume control; reduced motion disables animation."
@@ -18996,7 +19078,9 @@
         "responsive": [
           "Stacked story/content on narrow screens, two columns on desktop."
         ],
-        "tests": ["packages/ui-react/test/ExperienceLayout.test.tsx"],
+        "tests": [
+          "packages/ui-react/test/ExperienceLayout.test.tsx"
+        ],
         "documentation": "README.md#experiencelayout",
         "compatibility": "New optional composition; no authentication behavior is implemented by the library."
       }
@@ -19122,7 +19206,7 @@
     },
     {
       "file": "packages/ui-react/src/DataTable.tsx",
-      "sha256": "cf76bf87ff05923be1bf03a92ab252f84650e6dda70e78b6090c8d89d5bbd9ae"
+      "sha256": "d6f354b1b05d2f8475e062f250b1911e4b0afad2438d66267d95735d522961e5"
     },
     {
       "file": "packages/ui-react/src/dialog-context.ts",
@@ -19142,7 +19226,7 @@
     },
     {
       "file": "packages/ui-react/src/feedback.tsx",
-      "sha256": "d1f0a7f240f800074b3f6ac75ae278fae83870ffa08ed34341f9d008e5f095dc"
+      "sha256": "0fbf956c8576df875a387434ed0c0f6329332c5026c66ca6e1d82c4e2e36a980"
     },
     {
       "file": "packages/ui-react/src/fields.tsx",
@@ -19186,7 +19270,7 @@
     },
     {
       "file": "packages/ui-react/src/Pagination.tsx",
-      "sha256": "bdf0420c74d95ae3308606380220b0affb9ce2eaaac2569a82371560dcf600dc"
+      "sha256": "383d2c768ce9100b93d39f3cdfdb1923bccf6da51be29592ab323b45185ed2b3"
     },
     {
       "file": "packages/ui-react/src/Progress.tsx",
@@ -19198,7 +19282,7 @@
     },
     {
       "file": "packages/ui-react/src/ScheduleCalendar.tsx",
-      "sha256": "a456b1f458a705907cad09ffc680504816392fdc0d07cbcbede7d4576d836001"
+      "sha256": "26fef2d9cf74200847b48330428bff4a2c399ef7c0c47cfb75d5afc03de4fc9a"
     },
     {
       "file": "packages/ui-react/src/SegmentedControl.tsx",
@@ -19257,10 +19341,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "0939baff51b7722b3dd9505c4c4ae5dd8b5fbed015ccabfcc37f5b4fb0bc300a",
+  "sourceDigest": "f23c1689e92a8d1a13b70c9ac3ee4778e5bc00c34715c740683a91f5aa20a2e7",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.22",
-  "sourceCommit": "8dda8a79c2f1249afac4831d3dd3f17fa46659d1",
+  "version": "1.1.0-preview.26-readability.29",
+  "sourceCommit": "3f08ce8c03e112e1d89e113351945295ed8152c2",
   "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }
