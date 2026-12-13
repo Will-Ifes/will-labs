@@ -19202,7 +19202,7 @@
     },
     {
       "file": "packages/ui-react/src/SegmentedControl.tsx",
-      "sha256": "f66d999cada4533aa7c5df55922920dae39f2c270093e20f7e028e452fe9a82c"
+      "sha256": "fd4f8975c7747c9a0108b6758fbaf88067f19884250616de85766163d58fa3dc"
     },
     {
       "file": "packages/ui-react/src/SelectControl.tsx",
@@ -19257,10 +19257,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "7e8281469a99ed5f525c7b96183e1021ffe1846ef81da96f40adae71bcfe5f2c",
+  "sourceDigest": "0939baff51b7722b3dd9505c4c4ae5dd8b5fbed015ccabfcc37f5b4fb0bc300a",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.21",
-  "sourceCommit": "51e0befec88b548e8147b532337f64ac4b1daca9",
+  "version": "1.1.0-preview.26-readability.22",
+  "sourceCommit": "8dda8a79c2f1249afac4831d3dd3f17fa46659d1",
   "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }
