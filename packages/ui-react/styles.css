@@ -817,6 +817,43 @@
   margin: 4px 0 0;
   color: var(--wl-secondary);
 }
+.wl-react-pending-action {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--wl-control-min-height);
+  block-size: var(--wl-control-min-height);
+}
+.wl-react-placeholder {
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: 14ch;
+  max-inline-size: 100%;
+  block-size: 0.8em;
+  border-radius: var(--wl-radius-control);
+  background: var(--wl-muted);
+}
+.wl-react-placeholder[data-shape="number"] {
+  inline-size: 6ch;
+}
+.wl-react-placeholder[data-shape="icon"] {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+}
+.wl-react-placeholder[data-shape="media"] {
+  inline-size: 100%;
+  block-size: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wl-react-pending-action {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--wl-control-min-height);
+    block-size: var(--wl-control-min-height);
+  }
+  .wl-react-placeholder {
+    animation: wl-react-skeleton-pulse 1.2s ease-in-out infinite;
+  }
+}
 .wl-react-skeleton {
   display: grid;
   gap: 10px;
@@ -1526,6 +1563,10 @@
   max-height: 56px;
   overflow: hidden;
 }
+.wl-react-data-scroll tbody tr[aria-hidden="true"] {
+  cursor: default;
+  pointer-events: none;
+}
 .wl-react-data-scroll tbody tr {
   cursor: pointer;
 }
@@ -1977,31 +2018,106 @@ a:not([class]):is(:hover, :focus-visible) {
 
 .wl-react-schedule {
   min-width: 0;
+  container: schedule / inline-size;
 }
 .wl-react-schedule-toolbar,
 .wl-react-schedule-period,
-.wl-react-schedule-options,
-.wl-react-schedule-navigation {
+.wl-react-schedule-options {
   display: flex;
   align-items: center;
-  gap: var(--wl-space-3);
+  gap: var(--wl-space-2);
+  min-width: 0;
 }
 .wl-react-schedule-toolbar {
+  --period-control: var(--wl-control-min-height);
   justify-content: space-between;
   flex-wrap: wrap;
   margin-bottom: var(--wl-space-4);
 }
-.wl-react-schedule-toolbar h2 {
+.wl-react-schedule-toolbar .ui-button,
+.wl-react-schedule-toolbar .wl-react-segmented {
+  box-sizing: border-box;
+  block-size: var(--period-control);
+  min-block-size: 0;
+  padding-block: 0;
+}
+.wl-react-schedule-period > .ui-button {
+  flex: none;
+  inline-size: var(--period-control);
+  min-inline-size: 0;
+  padding-inline: 0;
+}
+.wl-react-schedule-period .ui-field {
   margin: 0;
-  font-size: var(--wl-font-size-lg);
-  text-transform: capitalize;
+  gap: 0;
 }
-.wl-react-schedule-navigation {
+.wl-react-schedule-period .wl-react-select-control {
+  inline-size: 5.5rem;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+.wl-react-schedule-period[data-view="month"]
+  .wl-react-select-control:first-of-type {
+  inline-size: 9rem;
+}
+.wl-react-schedule-period .wl-react-select-trigger.ui-button {
   gap: var(--wl-space-1);
+  padding-inline: var(--wl-space-2);
+  font-weight: var(--wl-font-weight-bold);
+  font-size: var(--wl-font-size-sm);
 }
-.wl-react-schedule-navigation .ui-button {
-  min-width: 34px;
-  padding: var(--wl-space-2);
+.wl-react-schedule-period .wl-react-select-trigger > span:first-child {
+  justify-content: center;
+  text-align: center;
+}
+.wl-react-schedule-toolbar .wl-react-segmented {
+  padding: var(--wl-space-1);
+}
+.wl-react-schedule-toolbar .wl-react-segmented .ui-button.ui-button--medium {
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding-inline: var(--wl-space-2);
+}
+@container schedule (max-width: 43rem) {
+  .wl-react-schedule-period,
+  .wl-react-schedule-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .wl-react-schedule-options .wl-react-segmented {
+    flex: 1;
+  }
+  .wl-react-schedule-options .wl-react-segmented .ui-button {
+    flex: 1 0 auto;
+  }
+}
+@container schedule (max-width: 24rem) {
+  .wl-react-schedule-period,
+  .wl-react-schedule-options {
+    gap: var(--wl-space-1);
+  }
+  .wl-react-schedule-period .wl-react-select-trigger.ui-button,
+  .wl-react-schedule-options .wl-react-segmented .ui-button.ui-button--medium {
+    padding-inline: var(--wl-space-1);
+    font-size: var(--wl-font-size-xs);
+  }
+}
+@container schedule (max-width: 19rem) {
+  .wl-react-schedule-period:not([data-view="month"]) {
+    display: grid;
+    grid-template-columns:
+      var(--period-control) minmax(0, 1fr) minmax(0, 1fr)
+      var(--period-control);
+  }
+  .wl-react-schedule-period:not([data-view="month"]) .wl-react-select-control {
+    inline-size: 100%;
+  }
+  .wl-react-schedule-period:not([data-view="month"])
+    .wl-react-select-control:first-of-type {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
 }
 .wl-react-schedule-grid {
   border: 1px solid var(--wl-border);
@@ -2125,17 +2241,51 @@ a:not([class]):is(:hover, :focus-visible) {
   max-height: 640px;
   overflow: auto;
 }
+.wl-react-hour-content {
+  --hour-axis: 7em;
+  --hour-days: 1;
+  font-size: var(--wl-font-size-xs);
+}
+.wl-react-schedule-grid--week .wl-react-hour-content {
+  --hour-days: 7;
+  min-width: calc(var(--hour-axis) + 7 * 7.5rem);
+}
 .wl-react-hour-header,
 .wl-react-all-day,
 .wl-react-hour-columns {
   display: grid;
+  grid-template-columns: var(--hour-axis) repeat(
+      var(--hour-days),
+      minmax(0, 1fr)
+    );
 }
-.wl-react-hour-header {
+.wl-react-hour-heading {
   position: sticky;
   top: 0;
   z-index: 4;
   background: var(--wl-surface);
   border-bottom: 1px solid var(--wl-border);
+}
+.wl-react-hour-header {
+  background: var(--wl-muted);
+}
+.wl-react-hour-header > :first-child,
+.wl-react-all-day > [role="rowheader"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 3;
+  background: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: var(--wl-font-weight-medium);
+}
+.wl-react-hour-header > :not(:last-child),
+.wl-react-all-day > :not(:last-child),
+.wl-react-hour-axis,
+.wl-react-hour-day:not(:last-child) {
+  border-inline-end: 1px solid var(--wl-border);
 }
 .wl-react-hour-header > * {
   display: flex;
@@ -2161,13 +2311,19 @@ a:not([class]):is(:hover, :focus-visible) {
   box-shadow: inset 0 -2px var(--wl-accent);
 }
 .wl-react-all-day {
-  border-bottom: 1px solid var(--wl-border);
-  min-height: 38px;
+  background: var(--wl-surface);
 }
 .wl-react-all-day > * {
-  padding: 4px;
-  border-inline-end: 1px solid var(--wl-border);
-  font-size: var(--wl-font-size-xs);
+  min-width: 0;
+  padding: var(--wl-space-2) var(--wl-space-1);
+}
+.wl-react-all-day > [role="gridcell"] {
+  display: grid;
+  align-content: start;
+  gap: var(--wl-space-1);
+  max-height: min(10rem, 25vh);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .wl-react-hour-axis {
   position: sticky;
@@ -2188,7 +2344,6 @@ a:not([class]):is(:hover, :focus-visible) {
   position: relative;
   height: 1152px;
   min-width: 0;
-  border-inline-end: 1px solid var(--wl-border);
 }
 .wl-react-hour-slot {
   display: block;
@@ -2205,17 +2360,6 @@ a:not([class]):is(:hover, :focus-visible) {
   inset-inline: 6px;
 }
 @media (max-width: 640px) {
-  .wl-react-schedule-period {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .wl-react-schedule-options {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .wl-react-schedule-toolbar h2 {
-    font-size: var(--wl-font-size-md);
-  }
   .wl-react-month-day {
     min-height: 106px;
     padding-inline: 2px;
@@ -2297,13 +2441,6 @@ a:not([class]):is(:hover, :focus-visible) {
 .wl-react-schedule .ui-button:focus-visible {
   outline: none;
   box-shadow: inset 0 -2px var(--wl-accent);
-}
-
-.wl-react-all-day {
-  position: sticky;
-  top: 42px;
-  z-index: 4;
-  background: var(--wl-surface);
 }
 
 .wl-react-data-scroll .wl-react-actions-column {

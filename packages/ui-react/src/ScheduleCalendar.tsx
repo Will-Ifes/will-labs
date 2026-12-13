@@ -1,11 +1,13 @@
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
 import { Skeleton } from "./feedback";
+import { SelectControl } from "./SelectControl";
 import { Button } from "./Button";
 import { SegmentedControl } from "./SegmentedControl";
 import { Tooltip } from "./overlays";
@@ -73,6 +75,29 @@ const shortDate = new Intl.DateTimeFormat("pt-BR", {
   month: "2-digit",
   timeZone: "UTC",
 });
+const monthNames = Array.from({ length: 12 }, (_, i) => {
+  const name = new Date(Date.UTC(2024, i, 1)).toLocaleString("pt-BR", {
+    month: "long",
+    timeZone: "UTC",
+  });
+  return name.charAt(0).toUpperCase() + name.slice(1);
+});
+function changeMonth(date: string, year: number, month: number) {
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return dayKey(
+    new Date(
+      Date.UTC(year, month - 1, Math.min(Number(date.slice(8)), lastDay), 12),
+    ),
+  );
+}
+function shiftPeriod(date: string, view: CalendarView, offset: number) {
+  if (view !== "month")
+    return calendarShift(date, offset * (view === "week" ? 7 : 1));
+  const next = parse(date);
+  next.setUTCDate(1);
+  next.setUTCMonth(next.getUTCMonth() + offset);
+  return dayKey(next);
+}
 export function calendarMinutes(value?: string) {
   if (!value || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null;
   return Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
@@ -159,26 +184,36 @@ export function ScheduleCalendar({
   useEffect(() => {
     if (view !== "month" && scroll.current) scroll.current.scrollTop = 8 * 48;
   }, [view]);
-  const navigate = (direction: number) => {
-    if (view !== "month")
-      return onDateChange(
-        calendarShift(date, direction * (view === "week" ? 7 : 1)),
-      );
-    const next = parse(date);
-    next.setUTCDate(1);
-    next.setUTCMonth(next.getUTCMonth() + direction);
-    onDateChange(dayKey(next));
-  };
-  const heading =
-    view === "month"
-      ? new Intl.DateTimeFormat("pt-BR", {
-          month: "long",
-          year: "numeric",
-          timeZone: "UTC",
-        }).format(parse(date))
-      : view === "day"
-        ? fullDate.format(parse(date))
-        : `${shortDate.format(parse(range.start))} – ${shortDate.format(parse(range.end))}`;
+  const year = Number(date.slice(0, 4));
+  const month = Number(date.slice(5, 7));
+  const period = view === "month" ? date.slice(0, 7) + "-01" : date;
+  const choices = useMemo(() => {
+    if (view === "month") return [];
+    const first = date.slice(0, 7) + "-01";
+    const last = calendarShift(shiftPeriod(first, "month", 1), -1);
+    const values = [];
+    for (let day = first; day <= last;) {
+      if (view === "day") {
+        values.push(
+          <option key={day} value={day}>
+            {day.slice(8)}
+          </option>,
+        );
+        day = calendarShift(day, 1);
+      } else {
+        const week = calendarRange(day, "week");
+        values.push(
+          <option key={week.start} value={week.start}>
+            {week.start.slice(8) + "–" + week.end.slice(8)}
+          </option>,
+        );
+        day = calendarShift(week.end, 1);
+      }
+    }
+    return values;
+  }, [date, view]);
+  const navigate = (direction: number) =>
+    onDateChange(shiftPeriod(period, view, direction));
   const announce = (event: CalendarEvent) =>
     `${event.title}; ${fullDate.format(parse(event.date))}; ${event.time ? event.time + (event.endTime ? ` até ${event.endTime}` : "") : "Horário a combinar"}${event.description ? `; ${event.description}` : ""}`;
   const eventButton = (event: CalendarEvent, style?: CSSProperties) => (
@@ -262,24 +297,80 @@ export function ScheduleCalendar({
   return (
     <section className="wl-react-schedule" aria-label={label}>
       <header className="wl-react-schedule-toolbar">
-        <div className="wl-react-schedule-period">
-          <h2 aria-live="polite">{heading}</h2>
-          <div className="wl-react-schedule-navigation">
-            <Button
-              variant="outline"
-              aria-label="Período anterior"
-              onClick={() => navigate(-1)}
+        <div className="wl-react-schedule-period" data-view={view}>
+          <Button
+            variant="outline"
+            aria-label="Período anterior"
+            onClick={() => navigate(-1)}
+          >
+            {chevron(false)}
+          </Button>
+          {view !== "month" && (
+            <SelectControl
+              aria-label={
+                view === "day" ? "Selecionar dia" : "Selecionar semana"
+              }
+              value={view === "day" ? date : range.start}
+              onChange={(event) => {
+                const value = event.currentTarget.value;
+                onDateChange(
+                  view === "week" && value.slice(0, 7) !== date.slice(0, 7)
+                    ? date.slice(0, 7) + "-01"
+                    : value,
+                );
+              }}
             >
-              {chevron(false)}
-            </Button>
-            <Button
-              variant="outline"
-              aria-label="Próximo período"
-              onClick={() => navigate(1)}
-            >
-              {chevron(true)}
-            </Button>
-          </div>
+              {choices}
+            </SelectControl>
+          )}
+          <SelectControl
+            aria-label="Selecionar mês"
+            value={month}
+            onChange={(event) =>
+              onDateChange(
+                changeMonth(period, year, Number(event.currentTarget.value)),
+              )
+            }
+          >
+            {monthNames.map((name, i) => (
+              <option key={name} value={i + 1}>
+                {view === "month" ? name : name.slice(0, 3)}
+              </option>
+            ))}
+          </SelectControl>
+          <SelectControl
+            aria-label="Selecionar ano"
+            value={year}
+            onChange={(event) =>
+              onDateChange(
+                changeMonth(period, Number(event.currentTarget.value), month),
+              )
+            }
+          >
+            {Array.from({ length: 21 }, (_, i) => year + i - 10).map(
+              (value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ),
+            )}
+          </SelectControl>
+          <Button
+            variant="outline"
+            aria-label="Próximo período"
+            onClick={() => navigate(1)}
+          >
+            {chevron(true)}
+          </Button>
+          <span className="ui-visually-hidden" aria-live="polite">
+            {view === "week"
+              ? shortDate.format(parse(range.start)) +
+                " – " +
+                shortDate.format(parse(range.end))
+              : view === "day"
+                ? fullDate.format(parse(date))
+                : monthNames[month - 1] + " " + year}
+          </span>
         </div>
         <div className="wl-react-schedule-options">
           <Button
@@ -385,58 +476,39 @@ export function ScheduleCalendar({
             aria-busy={loading}
             tabIndex={0}
           >
-            <div
-              className="wl-react-hour-content"
-              style={{ minWidth: view === "week" ? 892 : 0 }}
-            >
-              <div
-                role="row"
-                className="wl-react-hour-header"
-                style={{
-                  gridTemplateColumns: `52px repeat(${days.length},minmax(0,1fr))`,
-                }}
-              >
-                <span role="columnheader">Hora</span>
-                {days.map((day) => (
-                  <div role="columnheader" key={day}>
-                    <button
-                      type="button"
-                      data-calendar-date={day}
-                      aria-label={fullDate.format(parse(day))}
-                      aria-current={day === today ? "date" : undefined}
-                      onClick={() => onDaySelect(day)}
-                    >
-                      {shortDate.format(parse(day))}
-                    </button>
-                  </div>
-                ))}
+            <div className="wl-react-hour-content">
+              <div className="wl-react-hour-heading" role="rowgroup">
+                <div role="row" className="wl-react-hour-header">
+                  <span role="columnheader">Hora</span>
+                  {days.map((day) => (
+                    <div role="columnheader" key={day}>
+                      <button
+                        type="button"
+                        data-calendar-date={day}
+                        aria-label={fullDate.format(parse(day))}
+                        aria-current={day === today ? "date" : undefined}
+                        onClick={() => onDaySelect(day)}
+                      >
+                        {shortDate.format(parse(day))}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div role="row" className="wl-react-all-day">
+                  <span role="rowheader">A combinar</span>
+                  {days.map((day) => (
+                    <div role="gridcell" key={day}>
+                      {events
+                        .filter(
+                          (e) =>
+                            e.date === day && calendarMinutes(e.time) === null,
+                        )
+                        .map((event) => eventButton(event))}
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div
-                role="row"
-                className="wl-react-all-day"
-                style={{
-                  gridTemplateColumns: `52px repeat(${days.length},minmax(0,1fr))`,
-                }}
-              >
-                <span role="rowheader">A combinar</span>
-                {days.map((day) => (
-                  <div role="gridcell" key={day}>
-                    {events
-                      .filter(
-                        (e) =>
-                          e.date === day && calendarMinutes(e.time) === null,
-                      )
-                      .map((event) => eventButton(event))}
-                  </div>
-                ))}
-              </div>
-              <div
-                role="row"
-                className="wl-react-hour-columns"
-                style={{
-                  gridTemplateColumns: `52px repeat(${days.length},minmax(0,1fr))`,
-                }}
-              >
+              <div role="row" className="wl-react-hour-columns">
                 <div role="rowheader" className="wl-react-hour-axis">
                   {Array.from({ length: 24 }, (_, h) => (
                     <span key={h}>{String(h).padStart(2, "0")}:00</span>

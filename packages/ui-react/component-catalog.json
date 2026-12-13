@@ -7615,6 +7615,13 @@
             "default": "native"
           },
           {
+            "name": "pendingRows",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 0
+          },
+          {
             "name": "searchEnabled",
             "required": false,
             "type": "boolean",
@@ -14589,6 +14596,12 @@
             "type": "number",
             "event": false,
             "default": 3
+          },
+          {
+            "name": "inline",
+            "required": false,
+            "type": "\"number\" | \"text\" | \"icon\" | \"media\"",
+            "event": false
           }
         ]
       },
@@ -14878,6 +14891,13 @@
             "required": true,
             "type": "number",
             "event": false
+          },
+          {
+            "name": "pending",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           },
           {
             "name": "count",
@@ -19122,7 +19142,7 @@
     },
     {
       "file": "packages/ui-react/src/DataTable.tsx",
-      "sha256": "cf76bf87ff05923be1bf03a92ab252f84650e6dda70e78b6090c8d89d5bbd9ae"
+      "sha256": "229a72db01c515d9ead44e06f5461a997535ad9c58a294caf16c0f80f0d675cc"
     },
     {
       "file": "packages/ui-react/src/dialog-context.ts",
@@ -19142,7 +19162,7 @@
     },
     {
       "file": "packages/ui-react/src/feedback.tsx",
-      "sha256": "d1f0a7f240f800074b3f6ac75ae278fae83870ffa08ed34341f9d008e5f095dc"
+      "sha256": "0fbf956c8576df875a387434ed0c0f6329332c5026c66ca6e1d82c4e2e36a980"
     },
     {
       "file": "packages/ui-react/src/fields.tsx",
@@ -19186,7 +19206,7 @@
     },
     {
       "file": "packages/ui-react/src/Pagination.tsx",
-      "sha256": "bdf0420c74d95ae3308606380220b0affb9ce2eaaac2569a82371560dcf600dc"
+      "sha256": "383d2c768ce9100b93d39f3cdfdb1923bccf6da51be29592ab323b45185ed2b3"
     },
     {
       "file": "packages/ui-react/src/Progress.tsx",
@@ -19198,7 +19218,7 @@
     },
     {
       "file": "packages/ui-react/src/ScheduleCalendar.tsx",
-      "sha256": "a456b1f458a705907cad09ffc680504816392fdc0d07cbcbede7d4576d836001"
+      "sha256": "00e8e7f2a9dfc4808009108b2fd608e2edbb047cbbc9d9222b3a9039ba9915ea"
     },
     {
       "file": "packages/ui-react/src/SegmentedControl.tsx",
@@ -19257,10 +19277,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "0939baff51b7722b3dd9505c4c4ae5dd8b5fbed015ccabfcc37f5b4fb0bc300a",
+  "sourceDigest": "efca7764f0cbfbbbba2d1824efe8ae8f6dc8b8c63db89c5417c4cd1e4996aa7a",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.22",
-  "sourceCommit": "8dda8a79c2f1249afac4831d3dd3f17fa46659d1",
+  "version": "1.1.0-preview.26-readability.30",
+  "sourceCommit": "b292b7ec7c114ad61b305ae8237c94e3758abcd4",
   "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }

@@ -6,7 +6,10 @@ import {
   calendarShift,
   ScheduleCalendar,
 } from "../src/ScheduleCalendar";
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 it("keeps civil dates across leap years, Sundays and month boundaries", () => {
   expect(calendarShift("2028-02-28", 1)).toBe("2028-02-29");
   expect(calendarShift("2026-12-31", 1)).toBe("2027-01-01");
@@ -161,4 +164,50 @@ it("selects the entire blank day surface and renders an hourly day view", () => 
     }),
   );
   expect(select).toHaveBeenCalledWith("2026-12-09");
+});
+
+it.each([
+  ["day", "2027-01-01"],
+  ["week", "2027-01-07"],
+  ["month", "2027-01-01"],
+] as const)("selects the next %s across the year boundary", (view, next) => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+  const change = vi.fn();
+  render(
+    <ScheduleCalendar
+      label="Agenda"
+      date="2026-12-31"
+      today="2026-12-31"
+      view={view}
+      events={[]}
+      onDateChange={change}
+      onDaySelect={vi.fn()}
+      onEventSelect={vi.fn()}
+      onViewChange={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: /Selecionar ano/ }));
+  const options = screen.getAllByRole("option");
+  const index = options.findIndex(
+    (item) => item.getAttribute("aria-selected") === "true",
+  );
+  expect(index).toBeGreaterThan(0);
+  fireEvent.click(options[index + 1]!);
+  expect(change).toHaveBeenCalledWith(
+    view === "month" ? "2027-12-01" : "2027-12-31",
+  );
+  fireEvent.click(screen.getByRole("button", { name: /Selecionar mês/ }));
+  fireEvent.click(screen.getAllByRole("option")[1]!);
+  expect(change).toHaveBeenLastCalledWith(
+    view === "month" ? "2026-02-01" : "2026-02-28",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Próximo período" }));
+  expect(change).toHaveBeenLastCalledWith(next);
 });
