@@ -18,7 +18,7 @@ export function Pagination({
 }: PaginationProps) {
   const lastPage = Math.max(1, pages);
   const sizes = [10, 20, 50, 100];
-  const limit = sizes.find((size) => size >= count) ?? sizes[sizes.length - 1]!;
+  const limit = sizes.find((size) => size >= count) ?? 100;
   const displayed = Math.min(pageSize, limit);
   return (
     <nav className="wl-react-pagination" aria-label="Paginação">

@@ -379,7 +379,7 @@ export function Select({
               tabIndex={-1}
               aria-selected={item.value === value}
               aria-disabled={item.disabled || undefined}
-              aria-description={item.reason}
+              aria-describedby={hint === item ? id + "-reason" : undefined}
               onPointerEnter={(event) => {
                 if (event.pointerType !== "touch")
                   explain(item, event.currentTarget);

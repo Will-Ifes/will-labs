@@ -523,14 +523,20 @@
   cursor: default;
 }
 .wl-disabled-hint {
+  position: relative;
   display: inline-flex;
   max-inline-size: 100%;
   cursor: default;
 }
-.wl-disabled-hint > button {
-  pointer-events: none;
+.wl-disabled-explanation {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  cursor: default;
+  background: transparent;
 }
-.wl-disabled-hint:focus-visible {
+.wl-disabled-explanation:focus-visible {
   outline: var(--wl-focus-width) solid var(--wl-color-focus);
 }
 .wl-react-option.wl-react-option[aria-disabled="true"] {

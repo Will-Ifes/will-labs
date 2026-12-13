@@ -74,7 +74,7 @@ export function DataTable({
   const [viewportHeight, setViewportHeight] = useState(0);
   useEffect(() => {
     const element = scrollArea.current;
-    if (!element || typeof ResizeObserver === "undefined") return;
+    if (showCards || !element || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() =>
       setViewportHeight(element.clientHeight),
     );

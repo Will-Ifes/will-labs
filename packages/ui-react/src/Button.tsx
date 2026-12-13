@@ -76,28 +76,23 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     );
     if (!disabled && !loading) return button;
     return (
-      <span
-        className="wl-disabled-hint"
-        ref={anchor}
-        tabIndex={0}
-        aria-label={
-          props["aria-label"] ??
-          (typeof children === "string" ? children : "Ação indisponível")
-        }
-        aria-description={reason}
-        role="group"
-        onPointerEnter={() => setOpen(true)}
-        onPointerLeave={(e) => {
-          if (e.pointerType !== "touch") setOpen(false);
-        }}
-        onClick={(event) => {
-          event.stopPropagation();
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-      >
+      <span className="wl-disabled-hint" ref={anchor}>
         {button}
+        <button
+          type="button"
+          className="wl-disabled-explanation"
+          aria-label={`Por que está indisponível? ${reason}`}
+          onPointerEnter={() => setOpen(true)}
+          onPointerLeave={(e) => {
+            if (e.pointerType !== "touch") setOpen(false);
+          }}
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+        />
         {open && (
           <FloatingLayer
             open
