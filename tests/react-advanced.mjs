@@ -136,6 +136,7 @@ try {
         .count(),
       0,
     );
+    await page.setViewportSize({ width, height: 650 });
     await page.getByRole("combobox", { name: "Participantes" }).click();
     const multiOptions = page
       .getByRole("dialog", { name: "Participantes", exact: true })
@@ -166,6 +167,7 @@ try {
       await page.locator("#react-multiselect p[role=status]").innerText(),
       /1 pessoa selecionada/,
     );
+    await page.setViewportSize({ width, height: 820 });
     await page
       .getByRole("button", { name: "Abrir calendário de Data prevista" })
       .click();

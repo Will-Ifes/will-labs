@@ -159,6 +159,10 @@ export function FloatingLayer({
           position();
         });
     };
+    const onScroll = (event: Event) => {
+      if (event.target instanceof Node && panel.contains(event.target)) return;
+      schedule();
+    };
     const outside = (event: PointerEvent) => {
       if (
         !panel.contains(event.target as Node) &&
@@ -178,7 +182,7 @@ export function FloatingLayer({
     observer.observe(anchor);
     observer.observe(panel);
     window.addEventListener("resize", schedule);
-    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("scroll", onScroll, true);
     window.visualViewport?.addEventListener("resize", schedule);
     window.visualViewport?.addEventListener("scroll", schedule);
     document.addEventListener("pointerdown", outside, true);
@@ -198,7 +202,7 @@ export function FloatingLayer({
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", schedule);
-      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("scroll", onScroll, true);
       window.visualViewport?.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("scroll", schedule);
       document.removeEventListener("pointerdown", outside, true);
