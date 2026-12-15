@@ -31,7 +31,7 @@
   position: relative;
 }
 .sn-card-overlay > .ui-surface {
-  opacity: 0.55;
+  opacity: 0.85;
 }
 .sn-card-overlay > span {
   position: absolute;
@@ -184,4 +184,9 @@
 
 .sn-collapsible[hidden] {
   display: none;
+}
+
+.sn-inline-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

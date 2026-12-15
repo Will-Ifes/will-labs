@@ -1,3 +1,4 @@
+import { IconButton } from "./IconButton";
 import {
   forwardRef,
   useId,
@@ -18,6 +19,9 @@ export type TextFieldProps = Omit<
   labelHidden?: boolean;
   showRequired?: boolean;
   leadingIcon?: ReactNode;
+  trailingAction?: ReactNode;
+  clearable?: boolean;
+  onClear?: () => void;
 };
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(
@@ -31,6 +35,9 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       labelHidden = false,
       showRequired = false,
       leadingIcon,
+      trailingAction,
+      clearable = false,
+      onClear,
       ...props
     },
     ref,
@@ -38,6 +45,12 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const generated = useId();
     const controlId = id || generated;
     const messageId = `${controlId}-message`;
+    const showClear =
+      clearable &&
+      onClear &&
+      !props.disabled &&
+      !props.readOnly &&
+      Boolean(props.value ?? props.defaultValue);
     return (
       <div className={`ui-field ${labelHidden ? "wl-react-field-inline" : ""}`}>
         <FieldLabel
@@ -48,6 +61,9 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           {label}
         </FieldLabel>
         <div
+          data-trailing={
+            showClear ? "clear" : trailingAction ? "action" : undefined
+          }
           className={`ui-input-shell ${leadingIcon ? "wl-react-input-adorned" : ""}`}
         >
           {leadingIcon && (
@@ -67,6 +83,21 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                 .join(" ") || undefined
             }
           />
+          {showClear ? (
+            <IconButton
+              className="wl-clear-selection"
+              size="small"
+              aria-label={`Limpar ${label}`}
+              onClick={() => {
+                onClear();
+                document.getElementById(controlId)?.focus();
+              }}
+            />
+          ) : (
+            trailingAction && (
+              <span className="wl-input-end">{trailingAction}</span>
+            )
+          )}
         </div>
         <ValidationMessage id={messageId} error={error} help={help} />
       </div>

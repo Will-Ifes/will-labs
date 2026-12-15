@@ -7,6 +7,7 @@ import {
 } from "react";
 import { Button, type ButtonProps, type ButtonVariant } from "./Button";
 import { FloatingLayer } from "./floating";
+import { useOverlayAction } from "./useOverlayAction";
 
 export type ActionMenuItem = {
   id: string;
@@ -14,12 +15,14 @@ export type ActionMenuItem = {
   icon?: ReactNode;
   disabled?: boolean;
   danger?: boolean;
-  onSelect: (event: MouseEvent<HTMLButtonElement>) => void;
+  onSelect: (event: MouseEvent<HTMLButtonElement>) => unknown;
+  closeOnSuccess?: boolean;
+  onError?: (error: unknown) => void;
 };
 export function ActionMenu({
   label,
   items,
-  trigger = "⋮",
+  trigger,
   triggerVariant = "text",
   triggerLayout = "default",
   header,
@@ -35,11 +38,13 @@ export function ActionMenu({
   point?: { x: number; y: number };
   onClose?: () => void;
 }) {
+  const { pending, run, isRunning } = useOverlayAction();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const anchor = useRef<HTMLSpanElement>(null);
   const id = useId();
   const close = (restore: boolean) => {
+    if (isRunning()) return;
     setOpen(false);
     onClose?.();
     if (restore) button.current?.focus();
@@ -69,10 +74,25 @@ export function ActionMenu({
           aria-controls={id}
           onClick={(event) => {
             event.stopPropagation();
-            setOpen(!open);
+            if (!isRunning()) setOpen(!open);
           }}
         >
-          {trigger}
+          {trigger === undefined ? (
+            <svg
+              width="1em"
+              height="1em"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="8" cy="3" r="1.3" />
+              <circle cx="8" cy="8" r="1.3" />
+              <circle cx="8" cy="13" r="1.3" />
+            </svg>
+          ) : (
+            trigger
+          )}
         </Button>
       )}
       <FloatingLayer
@@ -97,6 +117,7 @@ export function ActionMenu({
               type="button"
               role="menuitem"
               onKeyDown={(event) => {
+                if (isRunning()) return;
                 const enabled = Array.from(
                   (
                     event.currentTarget.parentElement ?? event.currentTarget
@@ -123,17 +144,32 @@ export function ActionMenu({
                 }
               }}
               data-danger={item.danger}
+              aria-busy={pending === item.id || undefined}
               disabled={item.disabled}
+              aria-disabled={pending !== null || undefined}
               onClick={(event) => {
                 event.stopPropagation();
-                close(true);
-                item.onSelect(event);
+                run(
+                  item.id,
+                  () => item.onSelect(event),
+                  () => {
+                    if (
+                      item.closeOnSuccess !== false &&
+                      !event.defaultPrevented
+                    )
+                      close(true);
+                  },
+                  item.onError,
+                );
               }}
             >
               {item.icon && (
                 <span className="wl-react-action-icon" aria-hidden="true">
                   {item.icon}
                 </span>
+              )}
+              {pending === item.id && (
+                <span aria-hidden="true" className="wl-react-button-spinner" />
               )}
               {item.label}
             </button>

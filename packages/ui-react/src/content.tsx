@@ -1,10 +1,14 @@
 import {
+  useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { NavigationIcon } from "./NavigationIcon";
 import { Button } from "./Button";
 import { Surface } from "./Surface";
 
@@ -35,12 +39,30 @@ export function ImageFigure({
   src,
   alt,
   caption,
+  interactive = false,
 }: {
   src: string;
   alt: string;
-  caption?: string;
+  caption?: string | undefined;
+  interactive?: boolean;
 }) {
+  return <ImageViewer key={src} {...{ src, alt, caption, interactive }} />;
+}
+function ImageViewer({
+  src,
+  alt,
+  caption,
+  interactive,
+}: Parameters<typeof ImageFigure>[0]) {
   const [failed, setFailed] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  const [rotation, rotate] = useState(0);
+  const [offset, pan] = useState({ x: 0, y: 0 });
+  const start = useRef<{ x: number; y: number } | null>(null);
+  function scale(value: number) {
+    setZoom(value);
+    pan({ x: 0, y: 0 });
+  }
   return (
     <figure className="ui-image-figure">
       <div className="ui-image-frame">
@@ -49,9 +71,103 @@ export function ImageFigure({
             Imagem indisponível
           </span>
         ) : (
-          <img src={src} alt={alt} onError={() => setFailed(true)} />
+          <img
+            src={src}
+            alt={alt}
+            onError={() => setFailed(true)}
+            draggable={false}
+            style={
+              interactive
+                ? {
+                    transform:
+                      "translate(" +
+                      offset.x +
+                      "px," +
+                      offset.y +
+                      "px) rotate(" +
+                      rotation +
+                      "deg) scale(" +
+                      zoom +
+                      ")",
+                    touchAction: zoom > 1 ? "none" : "auto",
+                    cursor: zoom > 1 ? "grab" : "auto",
+                  }
+                : undefined
+            }
+            onPointerDown={(e) => {
+              if (zoom <= 1) return;
+              start.current = {
+                x: e.clientX - offset.x,
+                y: e.clientY - offset.y,
+              };
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }}
+            onLostPointerCapture={() => {
+              start.current = null;
+            }}
+            onPointerMove={(e) => {
+              if (
+                !start.current ||
+                !e.currentTarget.hasPointerCapture(e.pointerId)
+              )
+                return;
+              const clamp = (v: number, size: number) =>
+                Math.sign(v) * Math.min(Math.abs(v), (size * (zoom - 1)) / 2);
+              pan({
+                x: clamp(
+                  e.clientX - start.current.x,
+                  e.currentTarget.clientWidth,
+                ),
+                y: clamp(
+                  e.clientY - start.current.y,
+                  e.currentTarget.clientHeight,
+                ),
+              });
+            }}
+          />
         )}
       </div>
+      {interactive && !failed && (
+        <div className="wl-image-actions">
+          <Button
+            size="small"
+            variant="outline"
+            disabled={zoom <= 1}
+            onClick={() => scale(zoom - 0.5)}
+          >
+            Reduzir
+          </Button>
+          <output>{zoom * 100}%</output>
+          <Button
+            size="small"
+            variant="outline"
+            disabled={zoom >= 4}
+            onClick={() => scale(zoom + 0.5)}
+          >
+            Ampliar
+          </Button>
+          <Button
+            size="small"
+            variant="text"
+            onClick={() => {
+              rotate((rotation + 90) % 360);
+              scale(zoom);
+            }}
+          >
+            Girar
+          </Button>
+          <Button
+            size="small"
+            variant="text"
+            onClick={() => {
+              scale(1);
+              rotate(0);
+            }}
+          >
+            Restaurar
+          </Button>
+        </div>
+      )}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
@@ -65,77 +181,147 @@ export type CarouselItem = {
 export function Carousel({
   title,
   items,
+  visibleCount = 3,
 }: {
   title: string;
   items: CarouselItem[];
+  visibleCount?: number;
 }) {
   const region = useRef<HTMLDivElement>(null),
-    drag = useRef<{ x: number; scroll: number } | null>(null);
+    drag = useRef<{ id: number; x: number; scroll: number } | null>(null);
   const [active, setActive] = useState(0);
-  const move = (index: number) => {
-    const next = Math.max(0, Math.min(items.length - 1, index));
-    region.current?.children[next]?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "start",
-    });
-  };
-  const syncActive = () => {
+  const [atEnd, setAtEnd] = useState(false);
+  const count = Math.min(
+    Math.max(1, items.length),
+    Math.max(1, Math.min(6, Math.floor(visibleCount) || 3)),
+  );
+  const move = useCallback(
+    (index: number) => {
+      const next = Math.max(0, Math.min(items.length - 1, index));
+      region.current?.children[next]?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+        block: "nearest",
+        inline: "start",
+      });
+    },
+    [items.length],
+  );
+  useEffect(() => {
+    const track = region.current;
+    function navigate(event: KeyboardEvent) {
+      if (
+        event.target !== track ||
+        event.defaultPrevented ||
+        !["ArrowLeft", "ArrowRight"].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      move(active + (event.key === "ArrowRight" ? 1 : -1));
+    }
+    const preventNativeDrag = (event: DragEvent) => event.preventDefault();
+    track?.addEventListener("keydown", navigate);
+    track?.addEventListener("dragstart", preventNativeDrag);
+    return () => {
+      track?.removeEventListener("keydown", navigate);
+      track?.removeEventListener("dragstart", preventNativeDrag);
+    };
+  }, [active, move]);
+  const syncActive = useCallback(() => {
     const track = region.current;
     const [first, second] = Array.from(track?.children ?? []) as HTMLElement[];
     if (!track || !first) return;
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 1);
     const step = second
       ? second.offsetLeft - first.offsetLeft
       : first.offsetWidth;
-    const next = atEnd ? items.length - 1 : Math.round(track.scrollLeft / step);
-    setActive(Math.max(0, Math.min(items.length - 1, next)));
-  };
+    setActive(
+      Math.max(
+        0,
+        Math.min(items.length - 1, Math.round(track.scrollLeft / (step || 1))),
+      ),
+    );
+  }, [items.length]);
+  useEffect(() => {
+    const track = region.current;
+    if (!track) return;
+    syncActive();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(syncActive);
+    observer.observe(track);
+    if (track.firstElementChild) observer.observe(track.firstElementChild);
+    return () => observer.disconnect();
+  }, [syncActive]);
   const down = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") return;
+    drag.current = null;
+    if (
+      event.pointerType === "touch" ||
+      event.button !== 0 ||
+      (event.target as Element).closest(
+        "a,button,input,select,textarea,[contenteditable],[role=button]",
+      )
+    )
+      return;
     drag.current = {
+      id: event.pointerId,
       x: event.clientX,
       scroll: region.current?.scrollLeft || 0,
     };
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
   const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (!drag.current || !region.current) return;
+    if (drag.current?.id !== event.pointerId || !region.current) return;
+    if (!(event.buttons & 1)) {
+      drag.current = null;
+      return;
+    }
+    if (
+      Math.abs(event.clientX - drag.current.x) < 5 &&
+      !region.current.hasPointerCapture(event.pointerId)
+    )
+      return;
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.setAttribute("data-dragging", "");
+    }
     region.current.scrollLeft =
       drag.current.scroll + drag.current.x - event.clientX;
   };
   const pointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return;
+    if (drag.current?.id !== event.pointerId) return;
     drag.current = null;
-    event.currentTarget.releasePointerCapture(event.pointerId);
+    event.currentTarget.removeAttribute("data-dragging");
+    if (event.currentTarget.hasPointerCapture(event.pointerId))
+      event.currentTarget.releasePointerCapture(event.pointerId);
   };
   return (
     <section className="ui-carousel" aria-label={title}>
-      <div className="ui-carousel-head">
+      <header className="ui-carousel-head">
         <h2>{title}</h2>
         <div>
           <Button
-            size="small"
+            layout="icon"
             variant="outline"
             onClick={() => move(active - 1)}
             disabled={active === 0}
             aria-label="Card anterior"
           >
-            ←
+            <NavigationIcon direction="left" arrow />
           </Button>
           <Button
-            size="small"
+            layout="icon"
             variant="outline"
             onClick={() => move(active + 1)}
-            disabled={active === items.length - 1}
+            disabled={!items.length || atEnd}
             aria-label="Próximo card"
           >
-            →
+            <NavigationIcon direction="right" arrow />
           </Button>
         </div>
-      </div>
+      </header>
       <div
         className="ui-carousel-track"
+        style={{ "--wl-carousel-requested": count } as CSSProperties}
         ref={region}
         tabIndex={0}
         role="region"
@@ -143,19 +329,23 @@ export function Carousel({
         onPointerDown={down}
         onPointerMove={pointerMove}
         onPointerUp={pointerUp}
+        onPointerCancel={pointerUp}
+        onLostPointerCapture={pointerUp}
         onScroll={syncActive}
       >
         {items.map((item) => (
           <article className="ui-carousel-card" key={item.id}>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-            {item.action}
+            <footer>{item.action}</footer>
           </article>
         ))}
       </div>
-      <p role="status">
-        Card {active + 1} de {items.length}
-      </p>
+      {items.length > 0 && (
+        <p role="status">
+          Card {active + 1} de {items.length}
+        </p>
+      )}
     </section>
   );
 }

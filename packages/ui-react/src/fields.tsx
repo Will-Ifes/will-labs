@@ -210,7 +210,8 @@ export function DateField({
               height="20"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -563,7 +564,22 @@ export function TimeField({
         />
         <IconButton
           ref={trigger}
-          icon="◷"
+          icon={
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 6v4l3 2" />
+            </svg>
+          }
           aria-label={`Abrir seleção de hora de ${label}`}
           aria-expanded={open}
           aria-controls={`${id}-time`}
@@ -659,6 +675,8 @@ export type FileUploadProps = {
   id?: string;
   name?: string;
   disabled?: boolean;
+  loading?: boolean;
+  loadingLabel?: string;
   inputRef?: RefObject<HTMLInputElement | null>;
   onChange: (file: File | null) => void;
 };
@@ -670,8 +688,11 @@ export function FileUpload({
   id: suppliedId,
   name,
   disabled = false,
+  loading = false,
+  loadingLabel,
   inputRef,
 }: FileUploadProps) {
+  const unavailable = disabled || loading;
   const internalInput = useRef<HTMLInputElement>(null);
   const input = inputRef ?? internalInput;
   const [file, setFile] = useState<File | null>(null);
@@ -694,7 +715,7 @@ export function FileUpload({
     onChange(null);
   };
   const receive = (next: File | null) => {
-    if (disabled || input.current?.matches(":disabled")) return;
+    if (unavailable || input.current?.matches(":disabled")) return;
     setDragging(false);
     if (!next) return reject("");
     if (
@@ -728,7 +749,7 @@ export function FileUpload({
         data-dragging={dragging}
         onDragOver={(event) => {
           event.preventDefault();
-          setDragging(true);
+          if (!unavailable) setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={drop}
@@ -741,6 +762,8 @@ export function FileUpload({
         <Button
           variant="outline"
           disabled={disabled}
+          loading={loading}
+          {...(loadingLabel ? { loadingLabel } : {})}
           onClick={() => input.current?.click()}
         >
           Escolher arquivo
@@ -749,7 +772,7 @@ export function FileUpload({
           ref={input}
           id={id}
           name={name}
-          disabled={disabled}
+          disabled={unavailable}
           type="file"
           accept={accept.join(",")}
           aria-labelledby={`${id}-label`}
@@ -785,7 +808,7 @@ export function FileUpload({
           <Button
             size="small"
             variant="text"
-            disabled={disabled}
+            disabled={unavailable}
             onClick={() => {
               receive(null);
             }}

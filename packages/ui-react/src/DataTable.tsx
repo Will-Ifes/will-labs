@@ -11,7 +11,13 @@ import { useScrollbars } from "./useScrollbars";
 import { ActionMenu, type ActionMenuItem } from "./ActionMenu";
 import { SEARCH_DEBOUNCE_MS } from "./selectors";
 import { Button } from "./Button";
+import { TableCell } from "./TableCell";
 import { Drawer } from "./overlays";
+import {
+  isRequiredColumn,
+  TableColumnPicker,
+  type TableColumnSettings,
+} from "./TableColumnPicker";
 import { DialogContentContext } from "./dialog-context";
 
 export type DataRow = {
@@ -26,6 +32,9 @@ export function DataTable({
   label,
   columns,
   rows,
+  columnSettings,
+  showColumnPicker = true,
+  showPageCount = true,
   scrollbar = "native",
   pendingRows = 0,
   searchEnabled = true,
@@ -37,6 +46,9 @@ export function DataTable({
   label: string;
   columns: string[];
   rows: DataRow[];
+  columnSettings?: TableColumnSettings;
+  showColumnPicker?: boolean;
+  showPageCount?: boolean;
   scrollbar?: "native" | "thin" | "rounded" | "auto-hide";
   pendingRows?: number;
   searchEnabled?: boolean;
@@ -45,16 +57,23 @@ export function DataTable({
   debounceMs?: number;
   searchSeparator?: string;
 }) {
+  const fields = columns
+    .map((name, i) => ({ name, i }))
+    .filter(
+      ({ name, i }) =>
+        isRequiredColumn(name, i, columnSettings?.required) ||
+        !columnSettings?.hidden.includes(name),
+    );
   const scrollArea = useRef<HTMLDivElement>(null);
   const inDialog = useContext(DialogContentContext);
   const [rowHeight] = useState(() =>
     typeof document === "undefined"
-      ? 112
+      ? 56
       : Number.parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue(
             "--wl-data-row-height",
           ),
-        ) || 112,
+        ) || 56,
   );
   const [mobile, setMobile] = useState(
     () =>
@@ -68,11 +87,12 @@ export function DataTable({
     return () => query.removeEventListener("change", update);
   }, []);
   const showCards = inDialog || (mobile && mobileLayout === "cards");
-  useScrollbars(850, scrollArea, !showCards && scrollbar === "auto-hide");
+  useScrollbars(500, scrollArea, !showCards && scrollbar === "auto-hide");
   const [sort, setSort] = useState<{
     column: number;
     descending: boolean;
   } | null>(null);
+  if (sort && !fields.some(({ i }) => i === sort.column)) setSort(null);
   const [scroll, setScroll] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
   useEffect(() => {
@@ -159,33 +179,42 @@ export function DataTable({
     { id: "details", label: "Ver detalhes", onSelect: () => open(row) },
     ...(row.actions ?? []),
   ];
+  const picker =
+    columnSettings && showColumnPicker && columns.length > 1 && !inDialog ? (
+      <TableColumnPicker label={label} columns={columns} {...columnSettings} />
+    ) : null;
   return (
     <div className="wl-react-data-table" aria-busy={loading}>
-      <div className="wl-react-table-tools">
-        {searchEnabled && (
-          <label>
-            Filtrar nesta página
-            <input
-              className="ui-input"
-              type="search"
-              value={draft}
-              onChange={(event) => {
-                setDraft(event.target.value);
-                if (!debounceMs) setScroll(0);
-              }}
-              placeholder={
-                searchSeparator
-                  ? "Buscar dois termos com " + searchSeparator
-                  : "Encontrar um registro…"
-              }
-            />
-          </label>
-        )}
-        <span>
-          {loading ? <Skeleton inline="number" /> : visible.length} registros
-          nesta página
-        </span>
-      </div>
+      {(searchEnabled || showPageCount || picker) && (
+        <div className="wl-react-table-tools">
+          {searchEnabled && (
+            <label>
+              Filtrar nesta página
+              <input
+                className="ui-input"
+                type="search"
+                value={draft}
+                onChange={(event) => {
+                  setDraft(event.target.value);
+                  if (!debounceMs) setScroll(0);
+                }}
+                placeholder={
+                  searchSeparator
+                    ? "Buscar dois termos com " + searchSeparator
+                    : "Encontrar um registro…"
+                }
+              />
+            </label>
+          )}
+          {showPageCount && (
+            <span>
+              {loading ? <Skeleton inline="number" /> : visible.length}{" "}
+              {visible.length === 1 ? "registro" : "registros"} nesta página
+            </span>
+          )}
+          {picker}
+        </div>
+      )}
       {showCards ? (
         <section className="wl-react-data-cards" aria-label={label}>
           {placeholders.map((i) => (
@@ -197,7 +226,7 @@ export function DataTable({
                 <Skeleton inline="icon" />
               </header>
               <dl>
-                {columns.slice(1).map((column, j) => (
+                {fields.slice(1).map(({ name: column, i: j }) => (
                   <div key={j}>
                     <dt>{column}</dt>
                     <dd>
@@ -226,10 +255,10 @@ export function DataTable({
                   />
                 </header>
                 <dl>
-                  {columns.slice(1).map((column, index) => (
+                  {fields.slice(1).map(({ name: column, i: index }) => (
                     <div key={index}>
                       <dt>{column}</dt>
-                      <dd>{row.cells[index + 1] ?? "Não informado"}</dd>
+                      <dd>{row.cells[index] ?? "Não informado"}</dd>
                     </div>
                   ))}
                 </dl>
@@ -253,11 +282,20 @@ export function DataTable({
           >
             <table
               aria-label={label}
+              style={{
+                minInlineSize: `calc(${fields.length} * var(--wl-table-column-min) + var(--wl-table-action-width))`,
+              }}
               aria-rowcount={loading ? -1 : visible.length + 1}
             >
+              <colgroup>
+                {fields.map(({ i }) => (
+                  <col key={i} />
+                ))}
+                <col className="wl-react-action-width" />
+              </colgroup>
               <thead>
                 <tr>
-                  {columns.map((column, index) =>
+                  {fields.map(({ name: column, i: index }) =>
                     staticColumns.includes(column) ? (
                       <th key={index} scope="col">
                         {column}
@@ -266,6 +304,7 @@ export function DataTable({
                       <th
                         key={index}
                         scope="col"
+                        aria-label={column}
                         aria-sort={
                           sort?.column === index
                             ? sort.descending
@@ -276,7 +315,7 @@ export function DataTable({
                       >
                         <button
                           type="button"
-                          title="Ordenar nesta página"
+                          title={column + " · Ordenar nesta página"}
                           onClick={() =>
                             setSort({
                               column: index,
@@ -287,7 +326,7 @@ export function DataTable({
                             })
                           }
                         >
-                          {column}
+                          <span>{column}</span>
                           <svg
                             className="wl-react-sort-icon"
                             aria-hidden="true"
@@ -331,7 +370,7 @@ export function DataTable({
                     aria-hidden="true"
                     data-virtual={pendingRows > 50}
                   >
-                    {columns.map((column, j) => (
+                    {fields.map(({ name: column, i: j }) => (
                       <td key={j}>
                         <div className="wl-react-cell-content">
                           <Skeleton
@@ -353,7 +392,7 @@ export function DataTable({
                   <tr aria-hidden="true">
                     <td
                       aria-label="Espaço de linhas virtualizadas"
-                      colSpan={columns.length + 1}
+                      colSpan={fields.length + 1}
                       style={{ height: start * rowHeight, padding: 0 }}
                     />
                   </tr>
@@ -392,9 +431,9 @@ export function DataTable({
                         setContext({ row, x: event.clientX, y: event.clientY });
                       }}
                     >
-                      {row.cells.map((cell, i) => (
+                      {fields.map(({ i }) => (
                         <td key={i}>
-                          <div className="wl-react-cell-content">{cell}</div>
+                          <TableCell>{row.cells[i]}</TableCell>
                         </td>
                       ))}
                       <td className="wl-react-actions-column">
@@ -409,7 +448,7 @@ export function DataTable({
                   <tr aria-hidden="true">
                     <td
                       aria-label="Espaço de linhas virtualizadas"
-                      colSpan={columns.length + 1}
+                      colSpan={fields.length + 1}
                       style={{
                         height: (visible.length - end) * rowHeight,
                         padding: 0,

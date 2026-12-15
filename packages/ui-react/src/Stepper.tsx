@@ -25,7 +25,20 @@ export function Stepper({
             aria-current={index === current ? "step" : undefined}
           >
             <span className="ui-stepper-marker" aria-hidden="true">
-              {index < current ? "✓" : index + 1}
+              {index < current ? (
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M3 8l3 3 7-7" />
+                </svg>
+              ) : (
+                index + 1
+              )}
             </span>
             <span>{step}</span>
           </li>

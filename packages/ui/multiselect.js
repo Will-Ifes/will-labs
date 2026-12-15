@@ -1,4 +1,4 @@
-import { element, Button, Tag } from "./index.js";
+import { element, Button, IconButton, Tag } from "./index.js";
 import { ValidationMessage } from "./validation.js";
 let serial = 0;
 /** loadOptions({query,cursor,limit,signal}) => Promise<{items:[{id,label}],nextCursor:null|string}> */
@@ -40,6 +40,8 @@ export class WLAsyncMultiselect extends HTMLElement {
       type: "search",
       class: "ui-input",
       placeholder: "Buscar por nome",
+      "aria-label": `Filtrar ${this.getAttribute("label") || "participantes"}`,
+      "aria-controls": id+"-panel",
       autocomplete: "off",
     });
     this.list = element("div", {
@@ -72,8 +74,6 @@ export class WLAsyncMultiselect extends HTMLElement {
     this.details = element("details", { class: "wl-async-disclosure" }, [
       this.summary,
       element("div", { class: "wl-async-panel", id: id + "-panel" }, [
-        element("label", { for: this.search.id }, "Filtrar participantes"),
-        this.search,
         this.list,
         element("div", { class: "wl-async-footer" }, [
           this.status,
@@ -82,12 +82,22 @@ export class WLAsyncMultiselect extends HTMLElement {
         ]),
       ]),
     ]);
+    this.search.hidden = this.getAttribute("searchable") === "false";
+    this.clear = IconButton({
+      label: `Limpar ${this.getAttribute("label") || "participantes"}`,
+      onClick: () => {
+        this.value = [];
+        this.emit();
+        (this.search.hidden ? this.summary : this.search).focus();
+      }
+    });
     this.replaceChildren(
       element(
         "span",
         { class: "wl-async-label" },
         this.getAttribute("label") || "Participantes",
       ),
+      element("div",{class:"ui-selection-control"},[this.search,this.clear]),
       this.chips,
       this.details,
       this.validation.element,
@@ -97,7 +107,12 @@ export class WLAsyncMultiselect extends HTMLElement {
       if (this.details.open && !this.list.children.length && !this.#busy)
         this.reload();
     });
-    this.search.addEventListener("input", () => this.reload());
+    this.search.addEventListener("click", () => {this.details.open=true});
+    this.search.addEventListener("input", (e) => {
+      if (e.isComposing) return;
+      this.details.open=true;
+      this.reload();
+    });
     this.list.addEventListener(
       "scroll",
       () => {
@@ -217,6 +232,7 @@ export class WLAsyncMultiselect extends HTMLElement {
     );
   }
   renderChips() {
+    this.clear.hidden=!(this.hasAttribute("clearable") && this.getAttribute("clearable") !== "false" && this.#selected.size);
     this.chips.replaceChildren();
     if (!this.#selected.size) {
       this.chips.append(

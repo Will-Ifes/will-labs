@@ -28,6 +28,7 @@ const EMPTY_MULTI_OPTIONS: MultiOption[] = [];
 export type SelectOption = {
   value: string;
   label: string;
+  selectedLabel?: string;
   avatar?: string;
   disabled?: boolean;
   reason?: string;
@@ -36,6 +37,29 @@ export type SelectLoader = (args: {
   query: string;
   signal: AbortSignal;
 }) => Promise<SelectOption[]>;
+type SelectionFeatures = {
+  searchable?: boolean;
+  clearable?: boolean;
+};
+
+function ClearSelection({
+  label,
+  onClear,
+}: {
+  label: string;
+  onClear: () => void;
+}) {
+  return (
+    <IconButton
+      size="small"
+      className="wl-clear-selection"
+      aria-label={`Limpar ${label}`}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onClear}
+    />
+  );
+}
+
 export function Select({
   label,
   options = EMPTY_SELECT_OPTIONS,
@@ -48,7 +72,8 @@ export function Select({
   disabled = false,
   help,
   error,
-  searchMode = "panel",
+  searchMode,
+  searchable = searchMode === "inline" || Boolean(loadOptions),
   name,
   required = false,
   clearable = false,
@@ -67,8 +92,7 @@ export function Select({
   searchMode?: "panel" | "inline";
   name?: string;
   required?: boolean;
-  clearable?: boolean;
-}) {
+} & SelectionFeatures) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [loaded, setLoaded] = useState<SelectOption[]>([]);
@@ -78,13 +102,14 @@ export function Select({
   const [activeIndex, setActiveIndex] = useState(-1);
   const pendingLoad = useRef<PendingLoad | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const search = useRef<HTMLInputElement>(null);
+
   const inlineInput = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
   const id = useId();
-  const inline = searchMode === "inline";
+  const inline = searchable;
+  const canClear = clearable && !!value && !disabled;
   const source = loadOptions
-    ? busy && inline
+    ? busy
       ? EMPTY_SELECT_OPTIONS
       : loaded
     : inline
@@ -92,10 +117,7 @@ export function Select({
           item.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
         )
       : options;
-  const items: SelectOption[] =
-    inline && clearable && value && !query
-      ? [{ value: "", label: "Limpar seleção" }, ...source]
-      : source;
+  const items = source;
   const hintAnchor = useRef<HTMLDivElement | null>(null);
   const [hint, setHint] = useState<SelectOption | null>(null);
   function explain(item: SelectOption, node: HTMLDivElement) {
@@ -158,19 +180,18 @@ export function Select({
   };
   const focusInitialOption = useEffectEvent(() => {
     if (inline) return;
-    if (loadOptions) search.current?.focus();
-    else
-      optionRefs.current[
-        Math.max(
-          0,
-          items.findIndex((item) => item.value === value),
-        )
-      ]?.focus();
+
+    optionRefs.current[
+      Math.max(
+        0,
+        items.findIndex((item) => item.value === value),
+      )
+    ]?.focus();
   });
   // Focus only on open, right after commit; a rAF delay stole focus back.
   useEffect(() => {
-    if (open) focusInitialOption();
-  }, [open]);
+    if (open && !busy) focusInitialOption();
+  }, [open, busy]);
   const show = (term = "") => {
     if (!disabled) {
       setQuery(term);
@@ -221,119 +242,141 @@ export function Select({
       {name && (
         <input type="hidden" name={name} value={value} disabled={disabled} />
       )}
-      {inline ? (
-        <input
-          ref={inlineInput}
-          id={id}
-          type="text"
-          className={`ui-input ui-input--${size}`}
-          role="combobox"
-          autoComplete="off"
-          disabled={disabled}
-          required={required && !value}
-          aria-required={required || undefined}
-          aria-autocomplete="list"
-          aria-expanded={open}
-          aria-controls={open ? `${id}-list` : undefined}
-          aria-activedescendant={
-            open && items[activeIndex]
-              ? `${id}-option-${activeIndex}`
-              : undefined
-          }
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error || help ? `${id}-message` : undefined}
-          placeholder={placeholder}
-          value={open ? query : (selected?.label ?? "")}
-          onFocus={(event) => event.currentTarget.select()}
-          onClick={() => {
-            if (!open) show();
-          }}
-          onChange={(event) => show(event.target.value)}
-          onBlur={(event) => {
-            if (
-              !document
-                .getElementById(`${id}-popup`)
-                ?.contains(event.relatedTarget)
-            )
-              close(false);
-          }}
-          onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing) return;
-            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-              event.preventDefault();
+      <div
+        className="wl-selection-control"
+        data-clearable={canClear || undefined}
+      >
+        {inline ? (
+          <input
+            ref={inlineInput}
+            id={id}
+            type="text"
+            className={`ui-input ui-input--${size}`}
+            role="combobox"
+            autoComplete="off"
+            disabled={disabled}
+            required={required && !value}
+            aria-required={required || undefined}
+            aria-autocomplete="list"
+            aria-expanded={open}
+            aria-controls={open ? `${id}-list` : undefined}
+            aria-activedescendant={
+              open && items[activeIndex]
+                ? `${id}-option-${activeIndex}`
+                : undefined
+            }
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error || help ? `${id}-message` : undefined}
+            placeholder={open ? (selected?.label ?? placeholder) : placeholder}
+            value={open ? query : (selected?.label ?? "")}
+            onFocus={(event) => event.currentTarget.select()}
+            onClick={() => {
               if (!open) show();
-              else if (items.length) {
-                const step = event.key === "ArrowDown" ? 1 : -1;
-                const next =
-                  activeIndex < 0
-                    ? step === 1
-                      ? 0
-                      : items.length - 1
-                    : (activeIndex + step + items.length) % items.length;
-                setActiveIndex(next);
+            }}
+            onCompositionEnd={(event) => show(event.currentTarget.value)}
+            onChange={(event) => {
+              if ((event.nativeEvent as InputEvent).isComposing) {
+                cancelPendingLoad(pendingLoad);
+                setOpen(true);
+                setQuery(event.currentTarget.value);
+              } else show(event.currentTarget.value);
+            }}
+            onBlur={(event) => {
+              if (
+                !document
+                  .getElementById(`${id}-popup`)
+                  ?.contains(event.relatedTarget)
+              )
+                close(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                if (!open) show();
+                else if (items.length) {
+                  const step = event.key === "ArrowDown" ? 1 : -1;
+                  const next =
+                    activeIndex < 0
+                      ? step === 1
+                        ? 0
+                        : items.length - 1
+                      : (activeIndex + step + items.length) % items.length;
+                  setActiveIndex(next);
+                }
+              } else if (event.key === "Enter" && open) {
+                event.preventDefault();
+                const item = items[activeIndex];
+                if (item) choose(item);
+                else if (loadError) requestOptions(query);
+              } else if (event.key === "Tab" && open) {
+                close(false);
               }
-            } else if (event.key === "Enter" && open) {
-              event.preventDefault();
-              const item = items[activeIndex];
-              if (item) choose(item);
-              else if (loadError) requestOptions(query);
-            } else if (event.key === "Tab" && open) {
-              close(false);
-            }
-          }}
-        />
-      ) : (
-        <Button
-          ref={trigger}
-          variant="outline"
-          size={size}
-          className="wl-react-select-trigger"
-          disabled={disabled}
-          aria-labelledby={`${id}-label ${id}-current`}
-          aria-expanded={open}
-          aria-haspopup="listbox"
-          aria-controls={open ? `${id}-list` : undefined}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error || help ? `${id}-message` : undefined}
-          onClick={() => (open ? close(true) : show())}
-          onKeyDown={(event) => {
-            if (["ArrowDown", "ArrowUp", " "].includes(event.key)) {
-              event.preventDefault();
-              show();
-            }
-          }}
-        >
-          <span
-            id={`${id}-current`}
-            data-placeholder={selected ? undefined : ""}
+            }}
+          />
+        ) : (
+          <Button
+            ref={trigger}
+            variant="outline"
+            size={size}
+            className="wl-react-select-trigger"
+            disabled={disabled}
+            aria-labelledby={`${id}-label ${id}-current`}
+            aria-expanded={open}
+            aria-haspopup="listbox"
+            aria-controls={open ? `${id}-list` : undefined}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error || help ? `${id}-message` : undefined}
+            onClick={() => (open ? close(true) : show())}
+            onKeyDown={(event) => {
+              if (["ArrowDown", "ArrowUp", " "].includes(event.key)) {
+                event.preventDefault();
+                show();
+              }
+            }}
           >
-            {selected ? (
-              <>
-                {selected.avatar && (
-                  <span className="wl-react-avatar" aria-hidden="true">
-                    {selected.avatar}
-                  </span>
-                )}
-                {selected.label}
-              </>
-            ) : (
-              placeholder
-            )}
-          </span>
-          <svg
-            className="wl-react-select-chevron"
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </Button>
-      )}
+            <span
+              id={`${id}-current`}
+              data-placeholder={selected ? undefined : ""}
+            >
+              {selected ? (
+                <>
+                  {selected.avatar && (
+                    <span className="wl-react-avatar" aria-hidden="true">
+                      {selected.avatar}
+                    </span>
+                  )}
+                  {selected.selectedLabel ?? selected.label}
+                </>
+              ) : (
+                placeholder
+              )}
+            </span>
+            <svg
+              className="wl-react-select-chevron"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </Button>
+        )}
+        {canClear && (
+          <ClearSelection
+            label={label}
+            onClear={() => {
+              setChosen(null);
+              onChange("");
+              close(true);
+            }}
+          />
+        )}
+      </div>
       <ValidationMessage id={`${id}-message`} error={error} help={help} />
       <FloatingLayer
         open={open}
@@ -346,21 +389,6 @@ export function Select({
         minWidth
         className="wl-react-select-panel"
       >
-        {loadOptions && !inline && (
-          <input
-            ref={search}
-            className="ui-input"
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              requestOptions(event.target.value);
-            }}
-            onKeyDown={move}
-            aria-label={`Buscar ${label}`}
-            placeholder="Buscar opção"
-          />
-        )}
         <div
           className="wl-react-option-list"
           id={inline ? `${id}-list` : undefined}
@@ -469,6 +497,8 @@ export function Multiselect({
   loadOptions,
   value,
   onChange,
+  searchable = Boolean(loadOptions),
+  clearable = false,
   pageSize = 8,
   maxVisibleTags,
   maxSelected,
@@ -493,7 +523,7 @@ export function Multiselect({
   disabled?: boolean;
   name?: string;
   form?: string;
-}) {
+} & SelectionFeatures) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<MultiOption[]>(options);
@@ -501,6 +531,7 @@ export function Multiselect({
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [sentinel, setSentinel] = useState<HTMLSpanElement | null>(null);
   const busyRef = useRef(false);
   const requestRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
@@ -524,7 +555,11 @@ export function Multiselect({
   const close = (focus: boolean) => {
     cancelLoads();
     setOpen(false);
-    if (focus) trigger.current?.focus({ preventScroll: true });
+    setQuery("");
+    if (focus)
+      (searchable ? search.current : trigger.current)?.focus({
+        preventScroll: true,
+      });
   };
   const load = async (next: string | null, append: boolean, term = query) => {
     if (!loadOptions || busyRef.current) return;
@@ -550,8 +585,9 @@ export function Multiselect({
         result.items.forEach((item) => known.set(item.id, item));
         return [...known.values()];
       });
-      setCursor(result.nextCursor ?? null);
-      setDone(result.nextCursor == null);
+      const nextCursor = result.nextCursor ?? null;
+      setCursor(nextCursor);
+      setDone(nextCursor === null || nextCursor === next);
     } catch {
       if (!controller.signal.aborted && version === requestRef.current)
         setLoadError(true);
@@ -562,9 +598,23 @@ export function Multiselect({
       }
     }
   };
+  useEffect(() => {
+    if (!open || !sentinel || cursor === null || done || busy || loadError)
+      return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) void load(cursor, true);
+      },
+      { root: sentinel.parentElement, rootMargin: "0px 0px 8px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  });
+
   const restartSearch = (term: string) => {
     if (!loadOptions) return;
     cancelLoads();
+    setBusy(true);
     setItems([]);
     setCursor(null);
     setDone(false);
@@ -574,9 +624,10 @@ export function Multiselect({
       term ? SEARCH_DEBOUNCE_MS : 0,
     );
   };
-  const show = () => {
+  const show = (term = "") => {
+    setQuery(term);
     setOpen(true);
-    restartSearch(query);
+    restartSearch(term);
   };
   useEffect(() => {
     if (open) search.current?.focus();
@@ -630,53 +681,122 @@ export function Multiselect({
           ))}
         </select>
       )}
-      <FieldLabel id={`${id}-label`}>{label}</FieldLabel>
-      <Button
-        ref={trigger}
-        variant="outline"
-        disabled={disabled}
-        className="wl-react-select-trigger wl-react-multi-trigger"
-        aria-labelledby={`${id}-label ${id}-value`}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        aria-controls={open ? `${id}-panel` : undefined}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={`${id}-count${error || help ? ` ${id}-message` : ""}`}
-        onClick={() => (open ? close(true) : show())}
+      <FieldLabel id={`${id}-label`} {...(searchable ? { htmlFor: id } : {})}>
+        {label}
+      </FieldLabel>
+      <div
+        className="wl-selection-control"
+        data-clearable={
+          (clearable && !!uniqueValue.length && !disabled) || undefined
+        }
       >
-        <span
-          id={`${id}-value`}
-          className="wl-react-multi-value"
-          data-placeholder={uniqueValue.length ? undefined : ""}
-          title={uniqueValue.map((item) => item.label).join(", ")}
-        >
-          {firstValue ? (
-            <>
-              <span className="wl-react-multi-primary">{firstValue.label}</span>
-              {uniqueValue.length > 1 && (
-                <span className="wl-react-multi-more">
-                  +{uniqueValue.length - 1}
-                </span>
+        {searchable ? (
+          <input
+            id={id}
+            ref={search}
+            type="text"
+            role="combobox"
+            autoComplete="off"
+            aria-expanded={open}
+            aria-haspopup="dialog"
+            aria-controls={open ? `${id}-panel` : undefined}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={`${id}-count${error || help ? ` ${id}-message` : ""}`}
+            className="ui-input ui-input--medium"
+            disabled={disabled}
+            placeholder={
+              open
+                ? "Buscar opção"
+                : `Selecionar ${label.toLocaleLowerCase("pt-BR")}`
+            }
+            value={
+              open ? query : uniqueValue.map((item) => item.label).join(", ")
+            }
+            onFocus={(event) => event.currentTarget.select()}
+            onClick={() => {
+              if (!open) show();
+            }}
+            onCompositionEnd={(event) => show(event.currentTarget.value)}
+            onChange={(event) => {
+              if ((event.nativeEvent as InputEvent).isComposing) {
+                cancelLoads();
+                setOpen(true);
+                setQuery(event.currentTarget.value);
+              } else show(event.currentTarget.value);
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              if (event.key === "ArrowDown" || event.key === "Enter") {
+                event.preventDefault();
+                if (!open) show();
+                else
+                  document
+                    .getElementById(`${id}-panel`)
+                    ?.querySelector<HTMLElement>("input:enabled,button:enabled")
+                    ?.focus();
+              } else if (event.key === "Tab" && open) close(false);
+            }}
+          />
+        ) : (
+          <Button
+            ref={trigger}
+            variant="outline"
+            disabled={disabled}
+            className="wl-react-select-trigger wl-react-multi-trigger"
+            aria-labelledby={`${id}-label ${id}-value`}
+            aria-expanded={open}
+            aria-haspopup="dialog"
+            aria-controls={open ? `${id}-panel` : undefined}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={`${id}-count${error || help ? ` ${id}-message` : ""}`}
+            onClick={() => (open ? close(true) : show())}
+          >
+            <span
+              id={`${id}-value`}
+              className="wl-react-multi-value"
+              data-placeholder={uniqueValue.length ? undefined : ""}
+              title={uniqueValue.map((item) => item.label).join(", ")}
+            >
+              {firstValue ? (
+                <>
+                  <span className="wl-react-multi-primary">
+                    {firstValue.label}
+                  </span>
+                  {uniqueValue.length > 1 && (
+                    <span className="wl-react-multi-more">
+                      +{uniqueValue.length - 1}
+                    </span>
+                  )}
+                </>
+              ) : (
+                `Selecionar ${label.toLocaleLowerCase("pt-BR")}`
               )}
-            </>
-          ) : (
-            `Selecionar ${label.toLocaleLowerCase("pt-BR")}`
-          )}
-        </span>
-        <svg
-          viewBox="0 0 20 20"
-          width="18"
-          height="18"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m5 7 5 5 5-5" />
-        </svg>
-      </Button>
+            </span>
+            <svg
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 7 5 5 5-5" />
+            </svg>
+          </Button>
+        )}
+        {clearable && !!uniqueValue.length && !disabled && (
+          <ClearSelection
+            label={label}
+            onClear={() => {
+              onChange([]);
+              close(true);
+            }}
+          />
+        )}
+      </div>
       {display === "tags" && uniqueValue.length > 0 && (
         <div className="wl-react-chips" aria-label="Itens selecionados">
           {visibleTags.map((item) => (
@@ -718,44 +838,20 @@ export function Multiselect({
       <ValidationMessage id={`${id}-message`} error={error} help={help} />
       <FloatingLayer
         open={open}
-        anchorRef={trigger}
+        anchorRef={searchable ? search : trigger}
         onClose={close}
         id={`${id}-panel`}
         role="dialog"
         label={label}
-        initialFocus
+        initialFocus={!searchable}
         minWidth
         className="wl-react-multi-panel"
       >
-        <label htmlFor={`${id}-search`}>
-          Buscar {label.toLocaleLowerCase("pt-BR")}
-        </label>
-        <input
-          ref={search}
-          id={`${id}-search`}
-          className="ui-input"
-          type="search"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            restartSearch(event.target.value);
-          }}
-        />
         <div
           className="wl-react-multi-list"
           role="group"
           aria-label="Opções disponíveis"
           aria-busy={busy}
-          onScroll={(event) => {
-            const el = event.currentTarget;
-            if (
-              !done &&
-              !busyRef.current &&
-              !loadError &&
-              el.scrollTop + el.clientHeight >= el.scrollHeight - 24
-            )
-              void load(cursor, true);
-          }}
         >
           {visible.map((item) => (
             <label key={item.id} className="wl-react-multi-option">
@@ -773,6 +869,13 @@ export function Multiselect({
               <span>{item.label}</span>
             </label>
           ))}
+          {loadOptions && !done && (
+            <span
+              ref={setSentinel}
+              className="wl-react-multi-sentinel"
+              aria-hidden="true"
+            />
+          )}
         </div>
         <p role="status" className="wl-react-option-status">
           {busy
@@ -788,18 +891,9 @@ export function Multiselect({
             <Button
               size="small"
               variant="outline"
-              onClick={() => void load(cursor, !!cursor)}
+              onClick={() => void load(cursor, cursor !== null)}
             >
               Tentar novamente
-            </Button>
-          )}
-          {!!loadOptions && !done && !busy && !loadError && (
-            <Button
-              size="small"
-              variant="outline"
-              onClick={() => void load(cursor, true)}
-            >
-              Carregar mais
             </Button>
           )}
           <Button size="small" variant="text" onClick={() => close(true)}>

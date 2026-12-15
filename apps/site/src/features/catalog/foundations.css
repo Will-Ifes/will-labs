@@ -240,42 +240,122 @@
   font-weight: 400;
 }
 .foundation-motion-stage {
-  height: 100px;
-  border: 1px dashed var(--wl-border);
-  border-radius: 8px;
+  min-block-size: 80px;
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-control);
   background: var(--wl-muted);
-  display: flex;
-  align-items: center;
-  padding: 18px;
-  margin: 18px 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: var(--wl-space-2);
+  margin-block: var(--wl-space-3);
 }
 .foundation-motion-object {
-  display: block;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 0;
+  font-size: var(--wl-font-size-sm);
+  font-weight: var(--wl-font-weight-bold);
+}
+[data-effect="micro"] .foundation-motion-object {
+  border-radius: var(--wl-radius-control);
+  padding: var(--wl-space-2) var(--wl-space-4);
+  background: var(--wl-accent);
+  color: var(--wl-on);
+}
+[data-effect="transition"] .foundation-motion-object > span {
+  grid-area: 1 / 1;
+}
+[data-effect="transition"] .foundation-motion-object > span:first-child {
+  opacity: 0;
+}
+[data-effect="transition"]
+  .foundation-motion-object:not([data-playing])
+  > span:last-child {
+  opacity: 0;
+}
+[data-effect="transition"]
+  .foundation-motion-object:not([data-playing])
+  > span:first-child {
+  opacity: 1;
+}
+[data-effect="slide"] .foundation-motion-object {
+  position: relative;
+  grid-template-columns: 1fr 1fr;
+  inline-size: min(100%, 11rem);
+  border-block-end: 1px solid var(--wl-border);
+}
+[data-effect="slide"] .foundation-motion-object > span {
+  padding: var(--wl-space-2);
+}
+[data-effect="slide"] .foundation-motion-object::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 50%;
+  block-size: 3px;
   background: var(--wl-accent);
 }
-.foundation-motion-object.micro {
-  animation: foundation-micro 160ms ease-out;
+[data-effect="slide"] .foundation-motion-object[data-playing]::after {
+  transform: translateX(100%);
 }
-.foundation-motion-object.transition,
-.foundation-motion-object.slide {
-  animation: foundation-slide 240ms ease-out;
+:is([data-effect="entrance"], [data-effect="reveal"])
+  .foundation-motion-object {
+  border: 1px solid var(--wl-border);
+  background: var(--wl-surface);
+  padding: var(--wl-space-2) var(--wl-space-3);
+  border-radius: var(--wl-radius-control);
 }
-.foundation-motion-object.entrance,
-.foundation-motion-object.reveal {
-  animation: foundation-enter 320ms ease-out;
+[data-effect="reveal"] .foundation-motion-object {
+  justify-self: end;
+  border-inline-start: 3px solid var(--wl-accent);
 }
-.foundation-motion-object.feedback {
-  animation: foundation-feedback 240ms ease-out;
+[data-effect="feedback"] .foundation-motion-object {
+  border-radius: 50%;
+  inline-size: 2em;
+  block-size: 2em;
+  color: var(--wl-success);
+  border: 2px solid currentColor;
+  opacity: 0.55;
+}
+[data-effect="feedback"] .foundation-motion-object[data-playing] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-effect="micro"] [data-playing] {
+    animation: foundation-micro 160ms ease-out;
+  }
+  [data-effect="transition"] [data-playing] > span:first-child {
+    animation: foundation-fade 240ms ease-out reverse;
+  }
+  [data-effect="transition"] [data-playing] > span:last-child {
+    animation: foundation-fade 240ms ease-in;
+  }
+  [data-effect="slide"] [data-playing]::after {
+    animation: foundation-slide 240ms ease-out;
+  }
+  [data-effect="entrance"] [data-playing] {
+    animation: foundation-enter 320ms ease-out;
+  }
+  [data-effect="reveal"] [data-playing] {
+    animation: foundation-panel 320ms ease-out;
+  }
+  [data-effect="feedback"] [data-playing] {
+    animation: foundation-feedback 240ms ease-out;
+  }
 }
 @keyframes foundation-micro {
+  50% {
+    transform: scale(0.93);
+  }
+}
+@keyframes foundation-fade {
   from {
-    transform: scale(0.7);
+    opacity: 0;
   }
   to {
-    transform: scale(1);
+    opacity: 1;
   }
 }
 @keyframes foundation-slide {
@@ -283,7 +363,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(80px);
+    transform: translateX(100%);
   }
 }
 @keyframes foundation-enter {
@@ -291,14 +371,16 @@
     opacity: 0;
     transform: translateY(12px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+@keyframes foundation-panel {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
   }
 }
 @keyframes foundation-feedback {
   50% {
-    transform: scale(1.2);
+    transform: scale(1.15);
   }
 }
 .foundation-loading {

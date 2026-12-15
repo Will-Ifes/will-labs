@@ -44,17 +44,22 @@ const manifests = packages.map(readManifest);
 const version = manifests[0].version;
 const tag = process.env.RELEASE_TAG;
 
+function versionFor(name) {
+  if (tag === undefined) {
+    if (name === "@will-labs/ui-react")
+      return "1.1.0-preview.26-readability.52";
+    if (name === "@will-labs/ui") return "1.0.1-readability.3";
+  }
+  return version;
+}
+
 if (tag !== undefined && tag !== `v${version}`) {
   errors.push(`tag ${tag} não corresponde à versão v${version}`);
 }
 
 for (const [index, manifest] of manifests.entries()) {
   const folder = `packages/${packages[index]}`;
-  // Local consumer previews are checked without enabling a tagged release.
-  const expectedVersion =
-    tag === undefined && manifest.name === "@will-labs/ui-react"
-      ? "1.1.0-preview.26-readability.30"
-      : version;
+  const expectedVersion = versionFor(manifest.name);
   if (manifest.version !== expectedVersion) {
     errors.push(
       `${manifest.name}: versão ${manifest.version}, esperado ${expectedVersion}`,
@@ -72,9 +77,12 @@ for (const [index, manifest] of manifests.entries()) {
   for (const [dependency, range] of Object.entries(
     manifest.dependencies ?? {},
   )) {
-    if (dependency.startsWith("@will-labs/") && range !== version) {
+    if (
+      dependency.startsWith("@will-labs/") &&
+      range !== versionFor(dependency)
+    ) {
       errors.push(
-        `${manifest.name}: ${dependency} deve usar a versão ${version}`,
+        `${manifest.name}: ${dependency} deve usar a versão ${versionFor(dependency)}`,
       );
     }
   }

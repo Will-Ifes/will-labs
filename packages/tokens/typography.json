@@ -23,6 +23,6 @@
   "dialog-max-height": "calc(100dvh - var(--wl-space-8))",
   "control-min-height": "2.75rem",
   "control-min-height-small": "2.25rem",
-  "data-row-height": "112px",
-  "data-cell-max-height": "88px"
+  "data-row-height": "56px",
+  "data-cell-max-height": "46px"
 }

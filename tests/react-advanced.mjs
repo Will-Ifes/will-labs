@@ -1,7 +1,9 @@
+import { chooseTheme } from "./theme-picker.mjs";
 import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { themeOptions } from "@will-labs/tokens/themes.js";
 
 const base = process.env.REACT_BASE_URL || "http://127.0.0.1:4174/";
 await mkdir("evidence/catalog-react", { recursive: true });
@@ -31,36 +33,20 @@ try {
         JSON.stringify(box),
       );
     };
-    for (const theme of [
-      "paper",
-      "forest",
-      "petrol-light",
-      "petrol-dark",
-      "indigo-light",
-      "indigo-dark",
-      "amber-light",
-      "amber-dark",
-    ]) {
-      await page.getByRole("button", { name: /Tema / }).click();
-      await page
-        .locator(`.site-theme-grid > button`)
-        .filter({
-          hasText: {
-            paper: "Papel claro",
-            forest: "Floresta escura",
-            "petrol-light": "Petróleo claro",
-            "petrol-dark": "Petróleo escuro",
-            "indigo-light": "Índigo claro",
-            "indigo-dark": "Índigo escuro",
-            "amber-light": "Âmbar claro",
-            "amber-dark": "Âmbar escuro",
-          }[theme],
-        })
-        .click();
+    for (const [theme, [label]] of Object.entries(themeOptions)) {
+      await chooseTheme(page, label);
       await page.waitForTimeout(250);
       await page.getByRole("button", { name: "Abrir modal" }).click();
       const modal = page.getByRole("dialog", { name: "Arquivar fluxo?" });
       await withinViewport(modal);
+      const close = modal.getByRole("button", {
+        name: "Fechar Arquivar fluxo?",
+      });
+      const icon = await close.locator("svg").boundingBox();
+      const target = await close.boundingBox();
+      assert.equal(icon?.width, 16, "close glyph matches the loading icon");
+      assert.equal(icon?.height, 16);
+      assert.ok(target.width >= 36 && target.height >= 36);
       const scroll = await modal.evaluate((dialog) => {
         const body = dialog.querySelector(".wl-react-dialog-body");
         const header = dialog.querySelector(".wl-react-dialog-layout > header");
@@ -125,19 +111,19 @@ try {
         .innerText(),
       /Engenharia/,
     );
-    await page.getByRole("button", { name: /Categoria assíncrona/ }).click();
+    await page.getByRole("combobox", { name: "Categoria assíncrona" }).click();
     await page
-      .getByRole("searchbox", { name: "Buscar Categoria assíncrona" })
+      .getByRole("combobox", { name: "Categoria assíncrona" })
       .fill("erro");
     await page.getByText("Não foi possível carregar as opções.").waitFor();
     await page
-      .getByRole("searchbox", { name: "Buscar Categoria assíncrona" })
+      .getByRole("combobox", { name: "Categoria assíncrona" })
       .fill("Acess");
     await page.getByRole("option", { name: /Acessibilidade/ }).click();
     assert.match(
       await page
-        .getByRole("button", { name: /Categoria assíncrona Acessibilidade/ })
-        .innerText(),
+        .getByRole("combobox", { name: "Categoria assíncrona" })
+        .inputValue(),
       /Acessibilidade/,
     );
     await page.getByRole("button", { name: "Pessoas" }).click();
@@ -150,18 +136,26 @@ try {
         .count(),
       0,
     );
-    await page.getByRole("button", { name: "Participantes" }).click();
+    await page.getByRole("combobox", { name: "Participantes" }).click();
     await page.getByRole("checkbox", { name: /Participante 01/ }).waitFor();
-    await page.getByRole("button", { name: "Carregar mais" }).click();
     await page.getByRole("checkbox", { name: /Participante 12/ }).waitFor();
-    await page
-      .getByRole("searchbox", { name: "Buscar participantes" })
-      .fill("erro");
+    const multiOptions = page.getByRole("group", {
+      name: "Opções disponíveis",
+    });
+    await multiOptions.evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+    });
+    await page.getByRole("checkbox", { name: /Participante 18/ }).waitFor();
+    assert.equal(
+      await page.getByRole("button", { name: "Carregar mais" }).count(),
+      0,
+    );
+    await page.getByRole("combobox", { name: "Participantes" }).fill("erro");
     await page
       .getByText("Não foi possível carregar. Suas seleções foram mantidas.")
       .waitFor();
     await page
-      .getByRole("searchbox", { name: "Buscar participantes" })
+      .getByRole("combobox", { name: "Participantes" })
       .fill("Participante 20");
     await page.getByRole("checkbox", { name: /Participante 20/ }).check();
     await page.getByRole("button", { name: "Concluir" }).click();
@@ -230,7 +224,7 @@ try {
     await context.close();
   }
   console.log(
-    "React avançado: seleção, busca, paginação, erros, data/hora, upload, camadas, foco, oito temas e mobile passaram",
+    "React avançado: seleção, busca, paginação, erros, data/hora, upload, camadas, foco, 16 temas e mobile passaram",
   );
 } finally {
   await browser.close();

@@ -45,11 +45,11 @@ export function EmptyState({
       <span className="ui-empty-state-mark" aria-hidden="true">
         <svg
           viewBox="0 0 24 24"
-          width="36"
-          height="36"
+          width="24"
+          height="24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
           focusable="false"

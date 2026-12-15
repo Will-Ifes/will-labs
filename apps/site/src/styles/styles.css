@@ -271,22 +271,26 @@ input {
 .site-nav-group summary {
   list-style: none;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wl-space-2);
   padding: 8px 14px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--wl-font-size-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--wl-secondary);
 }
 .site-nav-group summary::-webkit-details-marker {
   display: none;
 }
-.site-nav-group summary::after {
-  content: "⌄";
-  float: right;
+.site-nav-group summary > svg {
+  flex: none;
 }
-.site-nav-group[open] summary::after {
-  content: "⌃";
+.site-nav-group[open] summary > svg {
+  transform: rotate(180deg);
 }
 .site-sidebar .site-nav-group a {
   display: block;
@@ -294,7 +298,7 @@ input {
   border-radius: 8px;
   color: var(--wl-secondary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: var(--wl-font-size-xs);
   line-height: 1.35;
 }
 .site-sidebar .site-nav-group a:hover {
@@ -501,7 +505,7 @@ input {
   white-space: nowrap;
   font-size: 13px;
 }
-.site-theme-trigger {
+.site-theme-trigger.ui-button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -514,7 +518,7 @@ input {
   color: var(--wl-text);
   font-weight: 600;
 }
-.site-theme-trigger:hover {
+.site-theme-trigger.ui-button:hover {
   border-color: var(--wl-accent);
   background: var(--wl-muted);
 }
@@ -535,88 +539,80 @@ input {
   top: calc(100% + 8px);
   right: 0;
   z-index: 90;
-  width: min(358px, calc(100vw - 32px));
-  padding: 16px;
+  width: min(20rem, calc(100vw - 32px));
+  padding: var(--wl-space-2);
   border: 1px solid var(--wl-border);
-  border-radius: 18px;
+  border-radius: var(--wl-radius-control);
   background: var(--wl-surface);
-  box-shadow: 0 18px 48px rgb(0 0 0 / 0.18);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
 }
-.site-theme-options-head {
+.site-theme-family {
   display: grid;
-  gap: 3px;
-  margin-bottom: 14px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  text-align: center;
+  font-size: var(--wl-font-size-sm);
+  font-weight: var(--wl-font-weight-bold);
+  color: var(--wl-text);
 }
-.site-theme-options-head strong {
-  font-size: 14px;
+.site-theme-family > .ui-button,
+.site-theme-grid > .ui-button {
+  border: 1px solid transparent;
+  border-radius: var(--wl-radius-control);
+  background: transparent;
+  color: var(--wl-text);
+  cursor: pointer;
 }
-.site-theme-options-head small {
-  color: var(--wl-secondary);
-  font-size: 12px;
+.site-theme-family > .ui-button {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
 }
 .site-theme-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--wl-space-2);
 }
-.site-theme-grid > button {
+.site-theme-grid > .ui-button {
+  position: relative;
   display: grid;
-  justify-items: start;
-  gap: 4px;
-  min-width: 0;
-  padding: 9px;
-  border: 1px solid var(--wl-border);
-  border-radius: 12px;
-  background: var(--wl-surface);
-  color: var(--wl-text);
-  text-align: left;
+  gap: var(--wl-space-2);
+  min-inline-size: 0;
+  padding: var(--wl-space-2);
+  text-align: start;
+  font-size: var(--wl-font-size-xs);
 }
-.site-theme-grid > button:hover {
-  border-color: var(--wl-accent);
+.site-theme-family > .ui-button:hover,
+.site-theme-grid > .ui-button:hover,
+.site-theme-grid > .ui-button[aria-pressed="true"] {
   background: var(--wl-muted);
 }
-.site-theme-grid > button[aria-pressed="true"] {
+.site-theme-grid > .ui-button[aria-pressed="true"] {
   border-color: var(--wl-accent);
-  box-shadow: inset 0 0 0 1px var(--wl-accent);
+  font-weight: var(--wl-font-weight-bold);
 }
-.site-theme-grid > button > strong {
-  font-size: 12px;
-  line-height: 1.25;
+.site-theme-sample {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  gap: var(--wl-space-1);
+  min-block-size: 48px;
+  padding: var(--wl-space-2);
+  border: 1px solid;
+  border-radius: var(--wl-radius-control);
 }
-.site-theme-grid > button > small {
-  color: var(--wl-secondary);
-  font-size: 11px;
-}
-.site-theme-preview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 57px;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--wl-text) 13%, transparent);
-  border-radius: 8px;
-}
-.site-theme-preview .site-theme-swatch {
-  width: 34px;
-  height: 34px;
-  border-color: #fff;
-  box-shadow:
-    0 0 0 1px rgb(38 59 59 / 0.35),
-    0 2px 5px rgb(0 0 0 / 0.14);
+.site-theme-sample > span {
+  block-size: var(--wl-space-3);
+  border-radius: var(--wl-space-1);
 }
 .site-theme-check {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  color: var(--wl-text);
-  background: var(--wl-surface);
-  font-weight: 700;
+  position: absolute;
+  inset-inline-end: var(--wl-space-2);
+  inset-block-end: var(--wl-space-2);
+  color: var(--wl-accent);
   visibility: hidden;
 }
-.site-theme-grid > button[aria-pressed="true"] .site-theme-check {
+.site-theme-grid > .ui-button[aria-pressed="true"] .site-theme-check {
   visibility: visible;
 }
 .site-mobile-toggle,
@@ -700,11 +696,20 @@ input {
   }
   .site-theme-picker {
     flex: 1;
+    min-inline-size: 0;
     position: static;
   }
-  .site-theme-trigger {
-    width: 100%;
-    min-width: 0;
+  .site-theme-trigger.ui-button {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  #site-theme-current {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-theme-chevron {
+    flex: none;
   }
   .site-theme-options {
     right: 16px;
@@ -802,31 +807,6 @@ input {
   :is(.ui-number-control, .wl-react-field-control)
   .ui-input:focus-visible {
   box-shadow: none !important;
-}
-/* A clicked button keeps its pressed tone while focused; only toggles retain it after blur. */
-.site-shell .ui-button:not(:disabled):focus {
-  background: color-mix(in srgb, var(--wl-accent) 78%, black);
-  color: var(--wl-on);
-  border-color: color-mix(in srgb, var(--wl-accent) 78%, black);
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-.site-shell .ui-button--text:not(:disabled):focus,
-.site-shell .ui-icon-button.ui-button:not(:disabled):focus {
-  background: var(--wl-muted);
-  color: var(--wl-hover);
-  border-color: transparent;
-}
-.site-shell .ui-button--danger:not(:disabled):is(:hover, :focus) {
-  background: color-mix(in srgb, var(--wl-danger) 82%, black);
-  color: var(--wl-surface);
-  border-color: transparent;
-}
-.site-shell .ui-table-pagination .ui-button:not(:disabled):focus,
-.site-shell .wl-react-calendar-arrow.ui-button:not(:disabled):focus {
-  background: var(--wl-muted);
-  color: var(--wl-accent);
-  border-color: transparent;
 }
 .site-council-examples {
   display: flex;

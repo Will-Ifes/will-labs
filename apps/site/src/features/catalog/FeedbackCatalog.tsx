@@ -119,19 +119,13 @@ function BannerView() {
     >
       <Surface title="Modo de demonstração">
         {visible ? (
-          <div className="catalog-banner-row">
-            <Banner title="Modo de demonstração">
-              Os fluxos desta página são exemplos e nenhuma alteração é enviada
-              ao servidor.
-            </Banner>
-            <Button
-              variant="text"
-              aria-label="Fechar aviso"
-              onClick={() => setVisible(false)}
-            >
-              ×
-            </Button>
-          </div>
+          <Banner
+            onDismiss={() => setVisible(false)}
+            title="Modo de demonstração"
+          >
+            Os fluxos desta página são exemplos e nenhuma alteração é enviada ao
+            servidor.
+          </Banner>
         ) : (
           <Button variant="outline" onClick={() => setVisible(true)}>
             Mostrar banner novamente
@@ -332,6 +326,9 @@ function Tags() {
           <Tag tone="success">Concluído</Tag>
           <Tag tone="warning">Atenção</Tag>
           <Tag tone="danger">Falhou</Tag>
+          <Tag tone="accent">Selecionado</Tag>
+          <Tag tone="plum">Design</Tag>
+          <Tag tone="ocean">Operação</Tag>
           <Tag avatar="AM">Ana Martins</Tag>
           {removable && (
             <Tag onRemove={() => setRemovable(false)}>Removível</Tag>

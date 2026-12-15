@@ -6,6 +6,9 @@
 .catalog-view .site-page-head {
   margin-bottom: 0;
 }
+.catalog-view .site-page-head p {
+  margin-block-end: 0;
+}
 .catalog-view .ui-surface {
   min-width: 0;
 }
@@ -157,4 +160,45 @@
 }
 .catalog-field-row {
   max-width: none;
+}
+
+.site-page-head.site-schedule-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--wl-space-3);
+  max-inline-size: none;
+}
+.site-schedule-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 21.25rem);
+  gap: var(--wl-space-4);
+  align-items: start;
+}
+.site-schedule-appointments {
+  min-width: 0;
+}
+.site-schedule-list {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.site-schedule-list li {
+  display: grid;
+  justify-items: start;
+  gap: var(--wl-space-2);
+  border-block-start: 1px solid var(--wl-border);
+  padding-block: var(--wl-space-3);
+  overflow-wrap: anywhere;
+}
+.site-schedule-list li > span {
+  color: var(--wl-secondary);
+  font-size: var(--wl-font-size-xs);
+}
+@media (max-width: 1050px) {
+  .site-schedule-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

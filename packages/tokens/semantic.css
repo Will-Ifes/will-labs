@@ -143,6 +143,150 @@
   --wl-thumb: #282016;
   color-scheme: dark;
 }
+[data-palette=plum]:not([data-theme=dark]) {
+  --wl-bg: #FCF5FA;
+  --wl-surface: #FFFFFF;
+  --wl-muted: #F3E6F0;
+  --wl-text: #352138;
+  --wl-secondary: #65526A;
+  --wl-border: #886C83;
+  --wl-accent: #81346C;
+  --wl-hover: #662453;
+  --wl-on: #FFFFFF;
+  --wl-danger: #A32929;
+  --wl-info: #165B73;
+  --wl-warning: #765000;
+  --wl-success: #11702E;
+  --wl-off: #74536C;
+  --wl-thumb: #FFFFFF;
+  color-scheme: light;
+}
+[data-palette=plum][data-theme=dark] {
+  --wl-bg: #241724;
+  --wl-surface: #302034;
+  --wl-muted: #47304A;
+  --wl-text: #FFF2FB;
+  --wl-secondary: #E0C5D9;
+  --wl-border: #B68EA9;
+  --wl-accent: #F0A8DB;
+  --wl-hover: #FFD1EE;
+  --wl-on: #32172A;
+  --wl-danger: #FFB4B3;
+  --wl-info: #9CC2FF;
+  --wl-warning: #F5D085;
+  --wl-success: #B5E08A;
+  --wl-off: #A3879C;
+  --wl-thumb: #32172A;
+  color-scheme: dark;
+}
+[data-palette=coral]:not([data-theme=dark]) {
+  --wl-bg: #FCF4EF;
+  --wl-surface: #FFFFFF;
+  --wl-muted: #FAE8DE;
+  --wl-text: #42281F;
+  --wl-secondary: #694E42;
+  --wl-border: #9A7566;
+  --wl-accent: #A2432C;
+  --wl-hover: #80301F;
+  --wl-on: #FFFFFF;
+  --wl-danger: #A32929;
+  --wl-info: #165B73;
+  --wl-warning: #765000;
+  --wl-success: #11702E;
+  --wl-off: #8A695D;
+  --wl-thumb: #FFFFFF;
+  color-scheme: light;
+}
+[data-palette=coral][data-theme=dark] {
+  --wl-bg: #271912;
+  --wl-surface: #34221A;
+  --wl-muted: #4A3025;
+  --wl-text: #FFF2EB;
+  --wl-secondary: #E9C9B9;
+  --wl-border: #B9907E;
+  --wl-accent: #FFB49C;
+  --wl-hover: #FFD6C7;
+  --wl-on: #3F1D10;
+  --wl-danger: #FFB4B3;
+  --wl-info: #9CC2FF;
+  --wl-warning: #F5D085;
+  --wl-success: #B5E08A;
+  --wl-off: #A18474;
+  --wl-thumb: #3F1D10;
+  color-scheme: dark;
+}
+[data-palette=ocean]:not([data-theme=dark]) {
+  --wl-bg: #F1F7FC;
+  --wl-surface: #FFFFFF;
+  --wl-muted: #E1EEF8;
+  --wl-text: #173045;
+  --wl-secondary: #465F73;
+  --wl-border: #6C879B;
+  --wl-accent: #145B88;
+  --wl-hover: #0B456B;
+  --wl-on: #FFFFFF;
+  --wl-danger: #A32929;
+  --wl-info: #165B73;
+  --wl-warning: #765000;
+  --wl-success: #11702E;
+  --wl-off: #576F81;
+  --wl-thumb: #FFFFFF;
+  color-scheme: light;
+}
+[data-palette=ocean][data-theme=dark] {
+  --wl-bg: #12212E;
+  --wl-surface: #1A2C3C;
+  --wl-muted: #243E52;
+  --wl-text: #ECF6FF;
+  --wl-secondary: #BDD4E7;
+  --wl-border: #819EB5;
+  --wl-accent: #9AD4FF;
+  --wl-hover: #C4E7FF;
+  --wl-on: #10293D;
+  --wl-danger: #FFB4B3;
+  --wl-info: #9CC2FF;
+  --wl-warning: #F5D085;
+  --wl-success: #B5E08A;
+  --wl-off: #849BAE;
+  --wl-thumb: #10293D;
+  color-scheme: dark;
+}
+[data-palette=graphite]:not([data-theme=dark]) {
+  --wl-bg: #F5F6F7;
+  --wl-surface: #FFFFFF;
+  --wl-muted: #E8EAED;
+  --wl-text: #252931;
+  --wl-secondary: #535B68;
+  --wl-border: #767F8A;
+  --wl-accent: #424C60;
+  --wl-hover: #293344;
+  --wl-on: #FFFFFF;
+  --wl-danger: #A32929;
+  --wl-info: #165B73;
+  --wl-warning: #765000;
+  --wl-success: #11702E;
+  --wl-off: #646D7C;
+  --wl-thumb: #FFFFFF;
+  color-scheme: light;
+}
+[data-palette=graphite][data-theme=dark] {
+  --wl-bg: #171A1F;
+  --wl-surface: #22262D;
+  --wl-muted: #303640;
+  --wl-text: #F2F5F8;
+  --wl-secondary: #C9D0DB;
+  --wl-border: #8A96A7;
+  --wl-accent: #B7C9E4;
+  --wl-hover: #DCE9FB;
+  --wl-on: #1B2637;
+  --wl-danger: #FFB4B3;
+  --wl-info: #9CC2FF;
+  --wl-warning: #F5D085;
+  --wl-success: #B5E08A;
+  --wl-off: #8D99AD;
+  --wl-thumb: #1B2637;
+  color-scheme: dark;
+}
 :root {--wl-space-1:4px;--wl-space-2:8px;--wl-space-3:12px;--wl-space-4:16px;--wl-space-6:24px;--wl-space-8:32px;--wl-radius-control:8px;--wl-radius-surface:16px;--wl-surface-padding:24px;--wl-gap:24px;--wl-font:Inter,system-ui,sans-serif;}
 :root,[data-theme],[data-palette]{
 --wl-color-surface-primary:var(--wl-surface);--wl-color-surface-secondary:var(--wl-muted);--wl-color-surface-technical:var(--wl-muted);
@@ -178,6 +322,6 @@
   --wl-dialog-max-height: calc(100dvh - var(--wl-space-8));
   --wl-control-min-height: 2.75rem;
   --wl-control-min-height-small: 2.25rem;
-  --wl-data-row-height: 112px;
-  --wl-data-cell-max-height: 88px;
+  --wl-data-row-height: 56px;
+  --wl-data-cell-max-height: 46px;
 }

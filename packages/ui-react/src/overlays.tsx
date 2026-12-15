@@ -1,9 +1,11 @@
+import { NavigationIcon } from "./NavigationIcon";
 import {
   useEffect,
   useEffectEvent,
   useId,
   useRef,
   useState,
+  type FormEvent,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -12,6 +14,25 @@ import { Button, type ButtonVariant } from "./Button";
 import { IconButton } from "./IconButton";
 import { FloatingLayer } from "./floating";
 import { DialogContentContext } from "./dialog-context";
+import { useOverlayAction } from "./useOverlayAction";
+
+export type DialogAction = {
+  label: string;
+  variant?: ButtonVariant;
+  disabled?: boolean;
+  disabledReason?: string;
+  cancelLabel?: string;
+  loadingLabel?: string;
+  onSuccess?: (result: unknown) => void;
+  closeOnSuccess?: boolean;
+  onError?: (error: unknown) => void;
+} & (
+  | { onAction: () => unknown; onSubmit?: never }
+  | {
+      onSubmit: (event: FormEvent<HTMLFormElement>) => unknown;
+      onAction?: never;
+    }
+);
 
 export type DialogProps = {
   open: boolean;
@@ -22,6 +43,8 @@ export type DialogProps = {
   triggerRef?: RefObject<HTMLElement | null>;
   description?: string;
   dismissible?: boolean;
+  pending?: boolean;
+  action?: DialogAction;
 };
 function DialogBase({
   open,
@@ -33,13 +56,31 @@ function DialogBase({
   drawer,
   description,
   dismissible = true,
+  pending = false,
+  action,
 }: DialogProps & { drawer: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const wasOpen = useRef(false);
-  const requestClose = useEffectEvent(() => {
-    if (dismissible) onClose();
-  });
+  const submit = action?.onSubmit;
+  const invoke = action?.onAction;
+  const operation = useOverlayAction();
+  const busy = pending || operation.pending !== null;
+  const canDismiss = dismissible && !busy;
+  const close = () => {
+    if (canDismiss && !operation.isRunning()) onClose();
+  };
+  const requestClose = useEffectEvent(close);
+  const run = (start: () => unknown) =>
+    operation.run(
+      "action",
+      start,
+      (result) => {
+        if (action?.closeOnSuccess !== false) onClose();
+        action?.onSuccess?.(result);
+      },
+      action?.onError,
+    );
   const previousFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -86,7 +127,7 @@ function DialogBase({
       className={`wl-react-dialog ${drawer ? "wl-react-drawer" : "wl-react-modal"}`}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
-      aria-busy={!dismissible || undefined}
+      aria-busy={busy || !dismissible || undefined}
     >
       <div className="wl-react-dialog-layout">
         <header>
@@ -96,14 +137,55 @@ function DialogBase({
           </div>
           <IconButton
             aria-label={`Fechar ${title}`}
-            onClick={onClose}
-            disabled={!dismissible}
+            onClick={close}
+            disabled={!canDismiss}
           />
         </header>
         <div className="wl-react-dialog-body">
-          <DialogContentContext value={true}>{children}</DialogContentContext>
+          <DialogContentContext value={true}>
+            {submit ? (
+              <form
+                id={`${id}-form`}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (!busy && !action?.disabled) run(() => submit(event));
+                }}
+              >
+                {children}
+              </form>
+            ) : (
+              children
+            )}
+          </DialogContentContext>
         </div>
-        {footer && <footer>{footer}</footer>}
+        {(footer || action) && (
+          <footer>
+            {footer}
+            {action?.cancelLabel && (
+              <Button onClick={close} disabled={!canDismiss}>
+                {action.cancelLabel}
+              </Button>
+            )}
+            {action && (
+              <Button
+                type={submit ? "submit" : "button"}
+                form={submit ? `${id}-form` : undefined}
+                variant={action.variant ?? "primary"}
+                disabled={action.disabled || pending}
+                {...(action.disabledReason
+                  ? { disabledReason: action.disabledReason }
+                  : {})}
+                loading={operation.pending !== null}
+                {...(action.loadingLabel
+                  ? { loadingLabel: action.loadingLabel }
+                  : {})}
+                onClick={invoke ? () => run(invoke) : undefined}
+              >
+                {action.label}
+              </Button>
+            )}
+          </footer>
+        )}
       </div>
     </dialog>
   );
@@ -126,7 +208,9 @@ export type PopoverProps = {
   align?: "start" | "center" | "end";
   triggerVariant?: ButtonVariant;
   action?: string;
-  onAction?: () => void;
+  onAction?: () => unknown;
+  closeOnSuccess?: boolean;
+  onActionError?: (error: unknown) => void;
 };
 export function Popover({
   open: controlledOpen,
@@ -140,13 +224,17 @@ export function Popover({
   triggerVariant = "outline",
   action,
   onAction,
+  closeOnSuccess = true,
+  onActionError,
 }: PopoverProps) {
   const [internalOpen, setOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
+  const { pending, run, isRunning } = useOverlayAction();
   const button = useRef<HTMLButtonElement>(null);
   const anchor = externalAnchor ?? button;
   const id = useId();
   const close = (focus: boolean) => {
+    if (isRunning()) return;
     setOpen(false);
     externalClose?.(focus);
     if (focus) anchor.current?.focus({ preventScroll: true });
@@ -184,16 +272,24 @@ export function Popover({
             aria-label={`Fechar ${title}`}
             icon={<span aria-hidden="true">×</span>}
             onClick={() => close(true)}
+            disabled={pending !== null}
           />
         </header>
         <div>{children}</div>
         {action && (
           <Button
             variant="text"
-            onClick={() => {
-              onAction?.();
-              close(true);
-            }}
+            loading={pending !== null}
+            onClick={() =>
+              run(
+                "action",
+                () => onAction?.(),
+                () => {
+                  if (closeOnSuccess) close(true);
+                },
+                onActionError,
+              )
+            }
           >
             {action}
           </Button>
@@ -208,16 +304,22 @@ export function Dropdown({
   label,
   items,
   onSelect,
+  closeOnSuccess = true,
+  onActionError,
 }: {
   label: string;
   items: MenuItem[];
-  onSelect: (item: MenuItem) => void;
+  onSelect: (item: MenuItem) => unknown;
+  closeOnSuccess?: boolean;
+  onActionError?: (error: unknown) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const { pending, run, isRunning } = useOverlayAction();
   const trigger = useRef<HTMLButtonElement>(null);
   const options = useRef<Array<HTMLButtonElement | null>>([]);
   const id = useId();
   const close = (focus: boolean) => {
+    if (isRunning()) return;
     setOpen(false);
     if (focus) trigger.current?.focus({ preventScroll: true });
   };
@@ -230,6 +332,7 @@ export function Dropdown({
         ?.focus({ preventScroll: true });
   }, [open]);
   const moveFocus = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (isRunning()) return;
     const enabled = options.current.filter(
       (item): item is HTMLButtonElement => !!item && !item.disabled,
     );
@@ -267,7 +370,7 @@ export function Dropdown({
           }
         }}
       >
-        {label} <span aria-hidden="true">⌄</span>
+        {label} <NavigationIcon direction="down" />
       </Button>
       <FloatingLayer
         open={open}
@@ -289,12 +392,23 @@ export function Dropdown({
             type="button"
             role="menuitem"
             disabled={item.disabled}
+            aria-disabled={pending !== null || undefined}
+            aria-busy={pending === item.id || undefined}
             onKeyDown={moveFocus}
-            onClick={() => {
-              onSelect(item);
-              close(true);
-            }}
+            onClick={() =>
+              run(
+                item.id,
+                () => onSelect(item),
+                () => {
+                  if (closeOnSuccess) close(true);
+                },
+                onActionError,
+              )
+            }
           >
+            {pending === item.id && (
+              <span aria-hidden="true" className="wl-react-button-spinner" />
+            )}
             {item.label}
           </button>
         ))}

@@ -303,8 +303,11 @@ function LinksView() {
     >
       <Surface title="Destino no texto">
         <p>
-          Leia o <a href="#lab-design">Lab de decisões do produto</a> antes de
-          criar uma execução.
+          Leia o{" "}
+          <a className="sn-inline-link" href="#lab-design">
+            Lab de decisões do produto
+          </a>{" "}
+          antes de criar uma execução.
         </p>
         <p>
           <a

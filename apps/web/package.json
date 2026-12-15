@@ -5,9 +5,9 @@
   "type": "module",
   "dependencies": {
     "@will-labs/contracts": "0.1.0",
-    "@will-labs/tokens": "1.0.1-readability.2",
-    "@will-labs/ui": "1.0.1-readability.2",
-    "@will-labs/ui-react": "1.0.1",
+    "@will-labs/tokens": "1.0.1-readability.3",
+    "@will-labs/ui": "1.0.1-readability.3",
+    "@will-labs/ui-react": "file:../../packages/ui-react",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "4.6.7"

@@ -168,46 +168,32 @@ function TextFields() {
       description="Texto, busca, senha e área de descrição."
     >
       <Surface title="Input, busca e limpeza">
-        <div className="catalog-field-row">
-          <TextField
-            label="Nome do projeto"
-            value={project}
-            onChange={(e) => setProject(e.target.value)}
-          />
-          <Button
-            variant="text"
-            aria-label="Limpar nome do projeto"
-            onClick={() => setProject("")}
-          >
-            ×
-          </Button>
-        </div>
-        <div className="catalog-field-row">
-          <TextField
-            label="Buscar projetos"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Nome ou tecnologia"
-          />
-          <Button
-            variant="text"
-            aria-label="Limpar busca"
-            onClick={() => setQuery("")}
-          >
-            ×
-          </Button>
-        </div>
-        <div className="catalog-field-row">
-          <TextField
-            label="Senha de exemplo"
-            type={show ? "text" : "password"}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button variant="text" onClick={() => setShow(!show)}>
-            {show ? "Ocultar" : "Mostrar"}
-          </Button>
-        </div>
+        <TextField
+          label="Nome do projeto"
+          value={project}
+          onChange={(e) => setProject(e.target.value)}
+          clearable
+          onClear={() => setProject("")}
+        />
+        <TextField
+          label="Buscar projetos"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Nome ou tecnologia"
+          clearable
+          onClear={() => setQuery("")}
+        />
+        <TextField
+          label="Senha de exemplo"
+          type={show ? "text" : "password"}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          trailingAction={
+            <Button variant="text" onClick={() => setShow(!show)}>
+              {show ? "Ocultar" : "Mostrar"}
+            </Button>
+          }
+        />
         <TextareaField
           label="Descrição"
           value={description}
@@ -403,6 +389,8 @@ function SelectView() {
             onChange={setLarge}
           />
           <Select
+            searchable
+            clearable
             label="Pessoa responsável"
             options={categories}
             loadOptions={loadCategory}
@@ -490,6 +478,7 @@ function Multi() {
     >
       <Surface title="Tags e caixas de seleção">
         <Multiselect
+          clearable
           label="Tecnologias"
           display="tags"
           options={technologies}

@@ -1,9 +1,14 @@
 import { useState, type ReactNode } from "react";
-import { NavigationIcon } from "./NavigationIcon";
-import { Button } from "./Button";
-import { Select } from "./selectors";
+import { ActionMenu, type ActionMenuItem } from "./ActionMenu";
+import { TableCell } from "./TableCell";
+import { Pagination } from "./Pagination";
 
-export type TableRow = { id: string; cells: ReactNode[] };
+export type TableRow = {
+  id: string;
+  cells: ReactNode[];
+  actions?: ActionMenuItem[];
+  actionLabel?: string;
+};
 export function Table({
   caption,
   columns,
@@ -17,6 +22,7 @@ export function Table({
   initialPageSize?: number;
   pageSizes?: number[];
 }) {
+  const hasActions = rows.some((row) => row.actions?.length);
   const [size, setSize] = useState(initialPageSize);
   const [page, setPage] = useState(0);
   const pages = Math.max(1, Math.ceil(rows.length / size));
@@ -41,6 +47,11 @@ export function Table({
                   {column}
                 </th>
               ))}
+              {hasActions && (
+                <th className="wl-table-actions" scope="col">
+                  Ações
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -49,62 +60,44 @@ export function Table({
                 {row.cells.map((cell, index) =>
                   index === 0 ? (
                     <th key={index} scope="row">
-                      {cell}
+                      <TableCell>{cell}</TableCell>
                     </th>
                   ) : (
-                    <td key={index}>{cell}</td>
+                    <td key={index}>
+                      <TableCell>{cell}</TableCell>
+                    </td>
                   ),
+                )}
+                {hasActions && (
+                  <td className="wl-table-actions">
+                    {!!row.actions?.length && (
+                      <ActionMenu
+                        label={row.actionLabel ?? "Ações de " + row.id}
+                        items={row.actions}
+                        triggerLayout="icon"
+                      />
+                    )}
+                  </td>
                 )}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <nav className="ui-table-pagination" aria-label={`Paginação: ${caption}`}>
-        <div className="ui-table-pagination-meta">
-          <span className="ui-table-range">
-            {rows.length
-              ? `${safePage * size + 1}–${Math.min((safePage + 1) * size, rows.length)} de ${rows.length} registros`
-              : "0 registros"}
-          </span>
-          <Select
-            label="Itens por página"
-            options={available.map((n) => ({
-              value: String(n),
-              label: String(n),
-            }))}
-            value={String(size)}
-            size="small"
-            onChange={(value) => {
-              setSize(Number(value));
-              setPage(0);
-            }}
-          />
-        </div>
-        <div className="ui-table-pagination-actions">
-          <Button
-            variant="outline"
-            size="small"
-            aria-label="Página anterior"
-            disabled={safePage === 0}
-            onClick={() => setPage(safePage - 1)}
-          >
-            <NavigationIcon direction="left" />
-          </Button>
-          <span className="ui-table-page">
-            Página {safePage + 1} de {pages}
-          </span>
-          <Button
-            variant="outline"
-            size="small"
-            aria-label="Próxima página"
-            disabled={safePage >= pages - 1}
-            onClick={() => setPage(safePage + 1)}
-          >
-            <NavigationIcon direction="right" />
-          </Button>
-        </div>
-      </nav>
+      <Pagination
+        compactOptions
+        label={`Paginação: ${caption}`}
+        count={rows.length}
+        page={safePage + 1}
+        pages={pages}
+        pageSize={size}
+        sizes={available}
+        onPageChange={(next) => setPage(next - 1)}
+        onPageSizeChange={(next) => {
+          setSize(next);
+          setPage(0);
+        }}
+      />
     </div>
   );
 }

@@ -43,3 +43,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.df-carousel-options {
+  max-inline-size: 11rem;
+  margin-block-end: var(--wl-space-3);
+}

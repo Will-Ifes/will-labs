@@ -31,6 +31,7 @@ export type ButtonProps = Omit<
 > &
   ButtonAppearance & {
     loading?: boolean;
+    loadingLabel?: string;
     disabledReason?: string;
     layout?: "default" | "leading" | "icon";
     tone?: "accent" | "danger";
@@ -41,6 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "primary",
       size = "medium",
       loading = false,
+      loadingLabel,
       disabledReason,
       layout = "default",
       tone,
@@ -53,6 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) {
     const anchor = useRef<HTMLSpanElement>(null);
     const id = useId();
+    const contentId = id + "-loading-content";
     const [open, setOpen] = useState(false);
     const reason =
       disabledReason ??
@@ -69,12 +72,27 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         data-wl-button-tone={tone}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
+        aria-label={loading ? loadingLabel : undefined}
+        aria-labelledby={
+          loading && !loadingLabel && !props["aria-label"]
+            ? contentId
+            : undefined
+        }
         {...props}
       >
-        {loading ? "Aguarde…" : children}
+        {loading ? (
+          <>
+            <span id={contentId} className="wl-react-button-loading-content">
+              {children}
+            </span>
+            <span aria-hidden="true" className="wl-react-button-spinner" />
+          </>
+        ) : (
+          children
+        )}
       </button>
     );
-    if (!disabled && !loading) return button;
+    if (!disabled || loading) return button;
     return (
       <span className="wl-disabled-hint" ref={anchor}>
         {button}
