@@ -293,14 +293,15 @@ function ThemePicker({
           <div className="site-theme-family">
             <Button
               variant="text"
-              type="button"
+              layout="icon"
+              size="small"
               aria-label="Família anterior"
               onClick={() => step(-1)}
             >
               <svg
                 viewBox="0 0 16 16"
-                width="14"
-                height="14"
+                width="18"
+                height="18"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -311,17 +312,20 @@ function ThemePicker({
                 <path d="m10 3-5 5 5 5" />
               </svg>
             </Button>
-            <span role="status">{family.name}</span>
+            <h2>
+              <span role="status">{family.name}</span>
+            </h2>
             <Button
               variant="text"
-              type="button"
+              layout="icon"
+              size="small"
               aria-label="Próxima família"
               onClick={() => step(1)}
             >
               <svg
                 viewBox="0 0 16 16"
-                width="14"
-                height="14"
+                width="18"
+                height="18"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -355,18 +359,72 @@ function ThemePicker({
                     style={{
                       background: option.bg,
                       borderColor: option.border,
+                      color: option.text,
                     }}
                   >
-                    <span style={{ background: option.muted }} />
-                    <span style={{ background: option.accent }} />
+                    <span
+                      className="site-theme-sample-sidebar"
+                      style={{ background: option.muted }}
+                    >
+                      <span style={{ background: option.accent }} />
+                      <span style={{ background: option.secondary }} />
+                      <span style={{ background: option.secondary }} />
+                    </span>
+                    <span
+                      className="site-theme-sample-content"
+                      style={{ background: option.surface }}
+                    >
+                      <span className="site-theme-sample-type">Aa</span>
+                      <span
+                        className="site-theme-sample-line"
+                        style={{ background: option.secondary }}
+                      />
+                      <span
+                        className="site-theme-sample-action"
+                        style={{ background: option.accent }}
+                      />
+                    </span>
                   </span>
-                  <span>{variant === 0 ? "Claro" : "Escuro"}</span>
-                  <span className="site-theme-check" aria-hidden="true">
-                    ✓
+                  <span className="site-theme-variant">
+                    {key === "paper" || key === "forest"
+                      ? themeNames[key]
+                      : variant === 0
+                        ? "Claro"
+                        : "Escuro"}
+                    {key === value && (
+                      <span className="site-theme-check" aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
                   </span>
                 </Button>
               );
             })}
+          </div>
+          <div
+            className="site-theme-palettes"
+            role="group"
+            aria-label="Famílias de cores"
+          >
+            {themeFamilies.map(({ name, variants }, familyIndex) => (
+              <Button
+                key={name}
+                variant="text"
+                layout="icon"
+                size="small"
+                aria-label={name}
+                aria-pressed={index === familyIndex}
+                title={name}
+                onClick={() => setIndex(familyIndex)}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    background: `linear-gradient(135deg, ${themes[variants[0]].accent} 50%, ${themes[variants[1]].accent} 50%)`,
+                  }}
+                />
+              </Button>
+            ))}
           </div>
         </div>
       )}
