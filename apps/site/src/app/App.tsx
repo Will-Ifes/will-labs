@@ -58,6 +58,17 @@ const themeNames: Record<Theme, string> = {
   "amber-light": "Âmbar claro",
   "amber-dark": "Âmbar escuro",
 };
+const themeFamilies = [
+  { name: "Essenciais", variants: ["paper", "forest"] },
+  { name: "Petróleo", variants: ["petrol-light", "petrol-dark"] },
+  { name: "Índigo", variants: ["indigo-light", "indigo-dark"] },
+  { name: "Âmbar", variants: ["amber-light", "amber-dark"] },
+  { name: "Ameixa", variants: ["plum-light", "plum-dark"] },
+  { name: "Coral", variants: ["coral-light", "coral-dark"] },
+  { name: "Oceano", variants: ["ocean-light", "ocean-dark"] },
+  { name: "Grafite", variants: ["graphite-light", "graphite-dark"] },
+] as const satisfies readonly { name: string; variants: readonly Theme[] }[];
+
 const groups: { title: string; links: [string, string][] }[] = [
   {
     title: "Guia",
@@ -199,6 +210,13 @@ function ThemePicker({
   onChange: (theme: Theme) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  const family = themeFamilies[index] ?? themeFamilies[0];
+  const step = (direction: number) =>
+    setIndex(
+      (current) =>
+        (current + direction + themeFamilies.length) % themeFamilies.length,
+    );
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -230,7 +248,15 @@ function ThemePicker({
         aria-expanded={open}
         aria-controls="site-theme-options"
         aria-labelledby="site-theme-label site-theme-current"
-        onClick={() => setOpen((state) => !state)}
+        onClick={() => {
+          if (!open)
+            setIndex(
+              themeFamilies.findIndex(({ variants }) =>
+                variants.some((variant) => variant === value),
+              ),
+            );
+          setOpen(!open);
+        }}
       >
         <span
           className="site-theme-swatch"
@@ -249,7 +275,9 @@ function ThemePicker({
           <path
             d="m4 6 4 4 4-4"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             fill="none"
           />
         </svg>
@@ -261,13 +289,55 @@ function ThemePicker({
           role="group"
           aria-label="Escolha um tema"
         >
+          <div className="site-theme-family">
+            <button
+              type="button"
+              aria-label="Família anterior"
+              onClick={() => step(-1)}
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m10 3-5 5 5 5" />
+              </svg>
+            </button>
+            <span role="status">{family.name}</span>
+            <button
+              type="button"
+              aria-label="Próxima família"
+              onClick={() => step(1)}
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 3 5 5-5 5" />
+              </svg>
+            </button>
+          </div>
           <div className="site-theme-grid">
-            {(Object.keys(themes) as Theme[]).map((key) => {
+            {family.variants.map((key, variant) => {
               const option = themes[key];
               return (
                 <button
                   type="button"
                   key={key}
+                  aria-label={themeNames[key]}
                   aria-pressed={key === value}
                   onClick={() => {
                     onChange(key);
@@ -276,13 +346,17 @@ function ThemePicker({
                   }}
                 >
                   <span
-                    className="site-theme-swatch"
+                    className="site-theme-sample"
                     aria-hidden="true"
                     style={{
-                      background: `linear-gradient(135deg, ${option.accent} 0 49%, ${option.muted} 51% 100%)`,
+                      background: option.bg,
+                      borderColor: option.border,
                     }}
-                  />
-                  <span>{themeNames[key]}</span>
+                  >
+                    <span style={{ background: option.muted }} />
+                    <span style={{ background: option.accent }} />
+                  </span>
+                  <span>{variant === 0 ? "Claro" : "Escuro"}</span>
                   <span className="site-theme-check" aria-hidden="true">
                     ✓
                   </span>
@@ -369,7 +443,22 @@ export function App() {
               open
               key={`${group.title}:${searchQuery}`}
             >
-              <summary>{group.title}</summary>
+              <summary>
+                {group.title}
+                <svg
+                  viewBox="0 0 12 12"
+                  width="11"
+                  height="11"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m2 4 4 4 4-4" />
+                </svg>
+              </summary>
               {group.links.map(([label, id]) => (
                 <a
                   key={id}

@@ -1,3 +1,4 @@
+import { chooseTheme } from "./theme-picker.mjs";
 import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -33,11 +34,7 @@ try {
       );
     };
     for (const [theme, [label]] of Object.entries(themeOptions)) {
-      await page.getByRole("button", { name: /Tema / }).click();
-      await page
-        .locator(".site-theme-grid > button")
-        .filter({ hasText: label })
-        .click();
+      await chooseTheme(page, label);
       await page.waitForTimeout(250);
       await page.getByRole("button", { name: "Abrir modal" }).click();
       const modal = page.getByRole("dialog", { name: "Arquivar fluxo?" });

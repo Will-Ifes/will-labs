@@ -326,6 +326,9 @@ function Tags() {
           <Tag tone="success">Concluído</Tag>
           <Tag tone="warning">Atenção</Tag>
           <Tag tone="danger">Falhou</Tag>
+          <Tag tone="accent">Selecionado</Tag>
+          <Tag tone="plum">Design</Tag>
+          <Tag tone="ocean">Operação</Tag>
           <Tag avatar="AM">Ana Martins</Tag>
           {removable && (
             <Tag onRemove={() => setRemovable(false)}>Removível</Tag>

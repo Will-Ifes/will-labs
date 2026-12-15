@@ -1,3 +1,4 @@
+import { chooseTheme } from "./theme-picker.mjs";
 import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -36,22 +37,19 @@ try {
       "amber-light",
       "amber-dark",
     ]) {
-      await page.getByRole("button", { name: /Tema / }).click();
-      await page
-        .locator(`.site-theme-grid > button`)
-        .filter({
-          hasText: {
-            paper: "Papel claro",
-            forest: "Floresta escura",
-            "petrol-light": "Petróleo claro",
-            "petrol-dark": "Petróleo escuro",
-            "indigo-light": "Índigo claro",
-            "indigo-dark": "Índigo escuro",
-            "amber-light": "Âmbar claro",
-            "amber-dark": "Âmbar escuro",
-          }[theme],
-        })
-        .click();
+      await chooseTheme(
+        page,
+        {
+          paper: "Papel claro",
+          forest: "Floresta escura",
+          "petrol-light": "Petróleo claro",
+          "petrol-dark": "Petróleo escuro",
+          "indigo-light": "Índigo claro",
+          "indigo-dark": "Índigo escuro",
+          "amber-light": "Âmbar claro",
+          "amber-dark": "Âmbar escuro",
+        }[theme],
+      );
       await page.waitForTimeout(250);
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),

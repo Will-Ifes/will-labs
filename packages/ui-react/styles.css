@@ -1868,19 +1868,19 @@
   display: inline-flex;
   gap: var(--wl-space-2);
   padding: var(--wl-space-1) var(--wl-space-3);
-  border-color: transparent;
   background: color-mix(in srgb, var(--wl-secondary) 10%, var(--wl-surface));
   text-decoration: none;
 }
-.ui-tag:is(
-  [data-tone="warning"],
-  [data-tone="danger"],
-  [data-tone="success"],
-  [data-tone="info"]
-) {
+.ui-tag[data-tone]:not([data-tone="neutral"]) {
   background: color-mix(in srgb, var(--wl-notice-tone) 12%, var(--wl-surface));
   color: color-mix(in srgb, var(--wl-notice-tone) 70%, var(--wl-text));
   border-color: var(--wl-notice-tone);
+}
+.ui-tag-avatar {
+  width: var(--wl-space-6);
+  height: var(--wl-space-6);
+  font-size: 0.8em;
+  line-height: 1;
 }
 .wl-react-data-scroll tr:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--wl-accent) 55%, var(--wl-surface));

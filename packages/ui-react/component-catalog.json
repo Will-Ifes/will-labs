@@ -7423,7 +7423,7 @@
           {
             "name": "tone",
             "required": false,
-            "type": "\"danger\" | \"neutral\" | \"info\" | \"success\" | \"warning\"",
+            "type": "TagTone",
             "event": false,
             "default": "neutral"
           },
@@ -19572,7 +19572,7 @@
     },
     {
       "file": "packages/ui-react/src/fields.tsx",
-      "sha256": "ad3cf25e03f6bc61c778e44fa67880274483935bef0a2eab06dd6a38c5f90011"
+      "sha256": "71460e87054c09c6744f6bb8cff1cbc0fd90ace97c0218f7c6c7b1fb6eb902dc"
     },
     {
       "file": "packages/ui-react/src/floating.tsx",
@@ -19676,7 +19676,7 @@
     },
     {
       "file": "packages/ui-react/src/Tag.tsx",
-      "sha256": "7b6400cf6112c64a638edf3edeaa09b59241174428d4d88406cbd83a6d2462be"
+      "sha256": "3dd4b950cc597b4cf15b3f23d77201f70ae355bf38cb6d25c7792212a9b9156b"
     },
     {
       "file": "packages/ui-react/src/TextareaField.tsx",
@@ -19703,10 +19703,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "d8e72547e46adf9a99b159bf82c8af70e9d774a9ded4383908b377792ba46cb7",
+  "sourceDigest": "4e6906570f31c5eac2ce8c0b09d787fe1e324ad909ba08e9f148f20ba2cf6360",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.47",
-  "sourceCommit": "a3332a48827fff96aef05b4da3da4be1a9092856",
+  "version": "1.1.0-preview.26-readability.49",
+  "sourceCommit": "404f0f4f8bdd44f1b8c484741393e38c845ba265",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }

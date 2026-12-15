@@ -210,7 +210,8 @@ export function DateField({
               height="20"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -563,7 +564,22 @@ export function TimeField({
         />
         <IconButton
           ref={trigger}
-          icon="◷"
+          icon={
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 6v4l3 2" />
+            </svg>
+          }
           aria-label={`Abrir seleção de hora de ${label}`}
           aria-expanded={open}
           aria-controls={`${id}-time`}
