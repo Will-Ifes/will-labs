@@ -194,7 +194,7 @@
   min-width: 180px;
   padding: 5px;
 }
-.wl-react-menu button {
+.wl-react-menu [role="menuitem"] {
   display: block;
   width: 100%;
   border: 0;
@@ -205,11 +205,11 @@
   text-align: left;
   cursor: pointer;
 }
-.wl-react-menu button:is(:hover, :focus-visible) {
+.wl-react-menu [role="menuitem"]:is(:hover, :focus-visible) {
   color: var(--wl-hover);
   background: var(--wl-muted);
 }
-.wl-react-menu button:is(:disabled, [aria-disabled="true"]) {
+.wl-react-menu [role="menuitem"]:is(:disabled, [aria-disabled="true"]) {
   color: var(--wl-secondary);
   opacity: 0.55;
   cursor: default;
@@ -1681,7 +1681,7 @@
   min-width: 220px;
   padding: var(--wl-space-2);
 }
-.wl-react-action-panel button {
+.wl-react-action-panel [role="menuitem"] {
   display: block;
   width: 100%;
   text-align: left;
@@ -1702,7 +1702,7 @@
 .wl-react-action-header {
   margin-block-end: var(--wl-space-2);
 }
-.wl-react-action-panel--with-header button {
+.wl-react-action-panel--with-header [role="menuitem"] {
   display: flex;
   align-items: center;
   gap: var(--wl-space-3);
@@ -1725,25 +1725,26 @@
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: var(--wl-space-2);
 }
-.wl-react-action-panel--with-header button {
+.wl-react-action-panel--with-header [role="menuitem"] {
   padding: var(--wl-space-3);
   line-height: var(--wl-line-height-heading);
 }
-.wl-react-action-panel--with-header button:not([data-danger="true"]) {
+.wl-react-action-panel--with-header
+  [role="menuitem"]:not([data-danger="true"]) {
   flex-direction: column;
   align-items: flex-start;
   background: color-mix(in srgb, var(--wl-muted) 42%, transparent);
 }
 .wl-react-action-panel--with-header
-  button:not([data-danger="true"]):is(:hover, :focus-visible) {
+  [role="menuitem"]:not([data-danger="true"]):is(:hover, :focus-visible) {
   background: var(--wl-muted);
 }
 .wl-react-action-panel--with-header
-  button:not([data-danger="true"])
+  [role="menuitem"]:not([data-danger="true"])
   .wl-react-action-icon {
   background: var(--wl-surface);
 }
-.wl-react-action-panel--with-header button[data-danger="true"] {
+.wl-react-action-panel--with-header [role="menuitem"][data-danger="true"] {
   grid-column: 1 / -1;
   padding-block: var(--wl-space-1);
 }

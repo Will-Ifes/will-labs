@@ -1,10 +1,12 @@
 export function Switch({
   label,
   checked,
+  showStatus = true,
   onCheckedChange,
 }: {
   label: string;
   checked: boolean;
+  showStatus?: boolean;
   onCheckedChange: (checked: boolean) => void;
 }) {
   return (
@@ -20,7 +22,9 @@ export function Switch({
       >
         <span aria-hidden="true" />
       </button>
-      <span aria-live="polite">{checked ? "Ativado" : "Desativado"}</span>
+      {showStatus && (
+        <span aria-live="polite">{checked ? "Ativado" : "Desativado"}</span>
+      )}
     </div>
   );
 }

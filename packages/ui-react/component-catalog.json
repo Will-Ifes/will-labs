@@ -7511,6 +7511,13 @@
             "event": false
           },
           {
+            "name": "showStatus",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
             "name": "onCheckedChange",
             "required": true,
             "type": "(checked: boolean) => void",
@@ -19656,7 +19663,7 @@
     },
     {
       "file": "packages/ui-react/src/Switch.tsx",
-      "sha256": "bab1729109ae9a4d4d95486821134cf2e24e24a56ebbf5a8cd032835e07ccd94"
+      "sha256": "01b35cbcb6b1f44122bc1acbf9e9eb3615e4ddd3634e5dad458f28ff83575c96"
     },
     {
       "file": "packages/ui-react/src/Table.tsx",
@@ -19703,10 +19710,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "4e6906570f31c5eac2ce8c0b09d787fe1e324ad909ba08e9f148f20ba2cf6360",
+  "sourceDigest": "ae0e9e470ca584c1ab3d8629f69f2cbb8a11c4b72dd4df73d736ca5c2c0032b3",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.49",
-  "sourceCommit": "404f0f4f8bdd44f1b8c484741393e38c845ba265",
+  "version": "1.1.0-preview.26-readability.50",
+  "sourceCommit": "95ef6c39536f694476ba7f49231717159a4529a1",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }
