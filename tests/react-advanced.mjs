@@ -136,16 +136,20 @@ try {
         .count(),
       0,
     );
+    await page.setViewportSize({ width, height: 650 });
     await page.getByRole("combobox", { name: "Participantes" }).click();
-    await page.getByRole("checkbox", { name: /Participante 01/ }).waitFor();
-    await page.getByRole("checkbox", { name: /Participante 12/ }).waitFor();
-    const multiOptions = page.getByRole("group", {
-      name: "Opções disponíveis",
-    });
-    await multiOptions.evaluate((element) => {
-      element.scrollTop = element.scrollHeight;
-    });
-    await page.getByRole("checkbox", { name: /Participante 18/ }).waitFor();
+    const multiOptions = page
+      .getByRole("dialog", { name: "Participantes", exact: true })
+      .getByRole("group", { name: "Opções disponíveis" });
+    await multiOptions
+      .getByRole("checkbox", { name: /Participante 06/ })
+      .waitFor();
+    for (const participant of ["Participante 12", "Participante 18"]) {
+      await multiOptions.evaluate((element) => {
+        element.scrollTop = element.scrollHeight;
+      });
+      await multiOptions.getByRole("checkbox", { name: participant }).waitFor();
+    }
     assert.equal(
       await page.getByRole("button", { name: "Carregar mais" }).count(),
       0,
@@ -163,6 +167,7 @@ try {
       await page.locator("#react-multiselect p[role=status]").innerText(),
       /1 pessoa selecionada/,
     );
+    await page.setViewportSize({ width, height: 820 });
     await page
       .getByRole("button", { name: "Abrir calendário de Data prevista" })
       .click();
