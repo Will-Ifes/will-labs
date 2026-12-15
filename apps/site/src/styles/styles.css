@@ -696,11 +696,20 @@ input {
   }
   .site-theme-picker {
     flex: 1;
+    min-inline-size: 0;
     position: static;
   }
   .site-theme-trigger.ui-button {
-    width: 100%;
-    min-width: 0;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  #site-theme-current {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site-theme-chevron {
+    flex: none;
   }
   .site-theme-options {
     right: 16px;
