@@ -22,7 +22,7 @@ export type ActionMenuItem = {
 export function ActionMenu({
   label,
   items,
-  trigger = "⋮",
+  trigger,
   triggerVariant = "text",
   triggerLayout = "default",
   header,
@@ -77,7 +77,22 @@ export function ActionMenu({
             if (!isRunning()) setOpen(!open);
           }}
         >
-          {trigger}
+          {trigger === undefined ? (
+            <svg
+              width="1em"
+              height="1em"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="8" cy="3" r="1.3" />
+              <circle cx="8" cy="8" r="1.3" />
+              <circle cx="8" cy="13" r="1.3" />
+            </svg>
+          ) : (
+            trigger
+          )}
         </Button>
       )}
       <FloatingLayer

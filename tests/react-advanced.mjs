@@ -42,6 +42,14 @@ try {
       await page.getByRole("button", { name: "Abrir modal" }).click();
       const modal = page.getByRole("dialog", { name: "Arquivar fluxo?" });
       await withinViewport(modal);
+      const close = modal.getByRole("button", {
+        name: "Fechar Arquivar fluxo?",
+      });
+      const icon = await close.locator("svg").boundingBox();
+      const target = await close.boundingBox();
+      assert.equal(icon?.width, 16, "close glyph matches the loading icon");
+      assert.equal(icon?.height, 16);
+      assert.ok(target.width >= 36 && target.height >= 36);
       const scroll = await modal.evaluate((dialog) => {
         const body = dialog.querySelector(".wl-react-dialog-body");
         const header = dialog.querySelector(".wl-react-dialog-layout > header");

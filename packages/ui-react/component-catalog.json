@@ -3692,8 +3692,7 @@
             "name": "icon",
             "required": false,
             "type": "ReactNode",
-            "event": false,
-            "default": "×"
+            "event": false
           },
           {
             "name": "ref",
@@ -7838,8 +7837,7 @@
             "name": "trigger",
             "required": false,
             "type": "ReactNode",
-            "event": false,
-            "default": "⋮"
+            "event": false
           },
           {
             "name": "triggerVariant",
@@ -19506,7 +19504,7 @@
   "sources": [
     {
       "file": "packages/ui-react/src/ActionMenu.tsx",
-      "sha256": "35df252703976211d829b60d6c9dacdd6924bd9022beb00c4e3f3f7e891491ad"
+      "sha256": "5e055cc74da6156d391e93ba5673f2b4d98c898f39eac3993c8365ada46c9158"
     },
     {
       "file": "packages/ui-react/src/Banner.tsx",
@@ -19582,7 +19580,7 @@
     },
     {
       "file": "packages/ui-react/src/FloatingPanel.tsx",
-      "sha256": "145eb080979bdde3715b6dcbe5bbc0f4876cdd057b6e1a330ff77fba5f56e237"
+      "sha256": "4348e1bbe1ca184b0d452710735a59e0ae6b3421bfcfecbece8d30b8595e0eed"
     },
     {
       "file": "packages/ui-react/src/FloatingWidget.tsx",
@@ -19594,7 +19592,7 @@
     },
     {
       "file": "packages/ui-react/src/IconButton.tsx",
-      "sha256": "77d0a74f26512061a0d986ff52803452e8f05d37177e439ba3119dc640ce8845"
+      "sha256": "e1f868f6e5763a6809e3064202888aa9e54ae6703b945e84c9e96e2038a29907"
     },
     {
       "file": "packages/ui-react/src/index.ts",
@@ -19705,10 +19703,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "e0e9cf0ec893b519b33f9c79fdd4ae3dfa2a74f94d4ec8cb0be2432060d6f047",
+  "sourceDigest": "d8e72547e46adf9a99b159bf82c8af70e9d774a9ded4383908b377792ba46cb7",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.46",
-  "sourceCommit": "dc7e67a0af1283348c5ad2701b5fedfbd7cf0dbe",
-  "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
+  "version": "1.1.0-preview.26-readability.47",
+  "sourceCommit": "a3332a48827fff96aef05b4da3da4be1a9092856",
+  "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }

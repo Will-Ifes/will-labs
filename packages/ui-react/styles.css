@@ -763,8 +763,14 @@
   width: var(--wl-space-6);
   padding: 0;
 }
-.wl-react-chip .ui-icon-button .ui-icon-button-glyph {
-  font-size: var(--wl-font-size-md);
+.ui-icon-button.ui-button > .ui-icon-button-glyph {
+  font-size: var(--wl-font-size-sm);
+  transform: none;
+}
+.ui-icon-button-glyph > svg {
+  display: block;
+  max-inline-size: 1em;
+  max-block-size: 1em;
 }
 
 .wl-react-calendar {
@@ -1641,7 +1647,6 @@
 
 .wl-react-action-trigger.ui-button:not([data-wl-button-layout="icon"]) {
   min-width: 40px;
-  font-size: var(--wl-font-size-2xl);
   text-decoration: none;
 }
 .ui-button--quiet {
@@ -2195,6 +2200,10 @@ a:not([class]):is(:hover, :focus-visible) {
   min-block-size: var(--wl-icon-control-size);
   padding: 0;
   flex: none;
+}
+.ui-button[data-wl-button-layout="icon"] > svg {
+  max-inline-size: 1em;
+  max-block-size: 1em;
 }
 .ui-button--small[data-wl-button-layout="icon"] {
   --wl-icon-control-size: var(--wl-control-min-height-small);

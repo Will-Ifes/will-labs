@@ -178,6 +178,20 @@ try {
             .click();
           const panel = page.getByRole("dialog", { name: "Ajuda rápida" });
           await panel.waitFor();
+          const close = panel.getByRole("button", { name: "Fechar painel" });
+          const glyph = await close.locator("svg").boundingBox();
+          const control = await close.boundingBox();
+          if (
+            glyph?.width !== 16 ||
+            glyph?.height !== 16 ||
+            !control ||
+            control.width < 36 ||
+            control.height < 36
+          ) {
+            throw Error(
+              "O ícone do painel deve medir 16 px com alvo clicável de pelo menos 36 px",
+            );
+          }
           await shoot("painel-aberto");
           const body = await panel.locator(".wl-floating-body p").boundingBox();
           const before = await panel.boundingBox();
