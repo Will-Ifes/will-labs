@@ -11,16 +11,24 @@ import { Select } from "./selectors";
 
 export function SelectControl({
   children,
+  controlSize = "medium",
+  searchable = false,
+  clearable = false,
   value,
   defaultValue,
   onChange,
   ...props
-}: SelectHTMLAttributes<HTMLSelectElement>) {
+}: SelectHTMLAttributes<HTMLSelectElement> & {
+  controlSize?: "small" | "medium" | "large";
+  searchable?: boolean;
+  clearable?: boolean;
+}) {
   const [internal, setInternal] = useState(String(defaultValue ?? ""));
   const native = useRef<HTMLSelectElement>(null);
   const options: {
     value: string;
     label: string;
+    selectedLabel?: string;
     disabled?: boolean;
     reason?: string;
   }[] = [];
@@ -32,6 +40,7 @@ export function SelectControl({
           children?: ReactNode;
           disabled?: boolean;
           title?: string;
+          "data-selected-label"?: string;
         }>(node)
       )
         return;
@@ -40,6 +49,9 @@ export function SelectControl({
           value: String(node.props.value ?? ""),
           label: String(node.props.children ?? ""),
           disabled: Boolean(node.props.disabled),
+          ...(node.props["data-selected-label"]
+            ? { selectedLabel: node.props["data-selected-label"] }
+            : {}),
           ...(node.props.title ? { reason: node.props.title } : {}),
         });
       else collect(node.props.children);
@@ -61,12 +73,17 @@ export function SelectControl({
         aria-hidden="true"
         onInvalid={(event) => {
           event.preventDefault();
-          event.currentTarget.parentElement?.querySelector("button")?.focus();
+          event.currentTarget.parentElement
+            ?.querySelector<HTMLElement>("input[role=combobox],button")
+            ?.focus();
         }}
       >
         {children}
       </select>
       <Select
+        size={controlSize}
+        searchable={searchable}
+        clearable={clearable}
         label={props["aria-label"] ?? props.name ?? "Selecionar opção"}
         options={options}
         value={current}

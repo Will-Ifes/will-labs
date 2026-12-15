@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import {
   Avatar,
-  Button,
   Carousel,
   Code,
   Comparison,
@@ -219,17 +218,15 @@ function TableView() {
         <span>{row.cells[0]}</span>
       </label>,
       ...row.cells.slice(1),
-      <Button
-        key="open"
-        variant="text"
-        size="small"
-        onClick={() =>
-          setMessage(`Execução ${row.id}: ${String(row.cells[1])}.`)
-        }
-        aria-label={`Ver execução ${row.id}`}
-      >
-        Ver
-      </Button>,
+    ],
+    actionLabel: `Ações da execução ${row.id}`,
+    actions: [
+      {
+        id: "details",
+        label: "Ver execução",
+        onSelect: () =>
+          setMessage(`Execução ${row.id}: ${String(row.cells[1])}.`),
+      },
     ],
   }));
   return (
@@ -262,14 +259,7 @@ function TableView() {
         {visible.length ? (
           <Table
             caption="Execuções recentes"
-            columns={[
-              "Execução",
-              "Fluxo",
-              "Iniciada em",
-              "Status",
-              "Duração",
-              "Ação",
-            ]}
+            columns={["Execução", "Fluxo", "Iniciada em", "Status", "Duração"]}
             rows={visible}
             initialPageSize={3}
             pageSizes={[2, 3, 5]}
@@ -343,6 +333,7 @@ function ImageView() {
     >
       <Surface title="Imagem de apoio">
         <ImageFigure
+          interactive
           src={image}
           alt="Ilustração de montanhas e sol em verde"
           caption="Imagem de demonstração em proporção 16:9."
@@ -356,15 +347,46 @@ function ImageView() {
   );
 }
 function CarouselView() {
+  const [count, setCount] = useState(3);
   return (
     <Page
       view="comp-slider"
-      description="Arraste com o ponteiro, use controles ou setas do teclado. A barra de rolagem visual fica oculta."
+      description="Navegue por arraste, pelos botões ou pelas setas do teclado."
     >
       <Surface>
+        <div className="df-carousel-options">
+          <Select
+            label="Cards visíveis"
+            value={String(count)}
+            onChange={(value) => setCount(Number(value))}
+            options={[1, 2, 3, 4, 5, 6].map((number) => ({
+              label: String(number),
+              value: String(number),
+            }))}
+          />
+        </div>
         <Carousel
           title="Próximos Labs"
+          visibleCount={count}
           items={[
+            {
+              id: "forms",
+              title: "Construir formulários",
+              text: "Organize campos e mensagens de validação.",
+              action: <a href="#comp-input-texto">Ver inputs</a>,
+            },
+            {
+              id: "layers",
+              title: "Escolher uma camada",
+              text: "Compare diálogo, painel e popover.",
+              action: <a href="#comp-popover">Ver popover</a>,
+            },
+            {
+              id: "agenda",
+              title: "Planejar a semana",
+              text: "Veja horários que coincidem e eventos sem hora.",
+              action: <a href="#comp-schedule">Ver agenda</a>,
+            },
             {
               id: "design",
               title: "Uma interface que explica",

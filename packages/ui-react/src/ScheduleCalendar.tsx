@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -8,6 +7,7 @@ import {
 } from "react";
 import { Skeleton } from "./feedback";
 import { SelectControl } from "./SelectControl";
+import { NavigationIcon } from "./NavigationIcon";
 import { Button } from "./Button";
 import { SegmentedControl } from "./SegmentedControl";
 import { Tooltip } from "./overlays";
@@ -160,7 +160,6 @@ export function ScheduleCalendar({
   emptyLabel = "Nenhum evento",
 }: ScheduleCalendarProps) {
   const root = useRef<HTMLDivElement>(null),
-    scroll = useRef<HTMLDivElement>(null),
     tipAnchor = useRef<HTMLElement | null>(null);
   const [hoverState, setHoverState] = useState<{
       event: CalendarEvent;
@@ -181,9 +180,26 @@ export function ScheduleCalendar({
       : days.includes(date)
         ? date
         : range.start;
-  useEffect(() => {
-    if (view !== "month" && scroll.current) scroll.current.scrollTop = 8 * 48;
-  }, [view]);
+  const [allHours, setAllHours] = useState(false);
+  const timed = days.flatMap((day) => calendarTimedLayout(events, day));
+  const startHour = allHours
+    ? 0
+    : Math.min(
+        8,
+        focusHour,
+        ...timed.map(({ start }) => Math.floor(start / 60)),
+      );
+  const endHour = allHours
+    ? 24
+    : Math.max(
+        19,
+        focusHour + 1,
+        ...timed.map(({ end }) => Math.ceil(end / 60)),
+      );
+  const hours = Array.from(
+    { length: endHour - startHour },
+    (_, index) => startHour + index,
+  );
   const year = Number(date.slice(0, 4));
   const month = Number(date.slice(5, 7));
   const period = view === "month" ? date.slice(0, 7) + "-01" : date;
@@ -281,19 +297,6 @@ export function ScheduleCalendar({
         ?.focus(),
     );
   };
-  const chevron = (right: boolean) => (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      aria-hidden="true"
-    >
-      <path d={right ? "m9 5 7 7-7 7" : "m15 5-7 7 7 7"} />
-    </svg>
-  );
   return (
     <section className="wl-react-schedule" aria-label={label}>
       <header className="wl-react-schedule-toolbar">
@@ -303,7 +306,7 @@ export function ScheduleCalendar({
             aria-label="Período anterior"
             onClick={() => navigate(-1)}
           >
-            {chevron(false)}
+            <NavigationIcon direction="left" />
           </Button>
           {view !== "month" && (
             <SelectControl
@@ -360,7 +363,7 @@ export function ScheduleCalendar({
             aria-label="Próximo período"
             onClick={() => navigate(1)}
           >
-            {chevron(true)}
+            <NavigationIcon direction="right" />
           </Button>
           <span className="ui-visually-hidden" aria-live="polite">
             {view === "week"
@@ -394,6 +397,21 @@ export function ScheduleCalendar({
           />
         </div>
       </header>
+      {view !== "month" && (
+        <div className="wl-react-schedule-hours">
+          <Button
+            size="small"
+            variant="text"
+            aria-pressed={allHours}
+            onClick={() => {
+              if (allHours) setFocusHour(8);
+              setAllHours(!allHours);
+            }}
+          >
+            {allHours ? "Mostrar horário principal" : "Mostrar 24 horas"}
+          </Button>
+        </div>
+      )}
       <div
         ref={root}
         className={`wl-react-schedule-grid wl-react-schedule-grid--${view}`}
@@ -470,7 +488,6 @@ export function ScheduleCalendar({
         ) : (
           <div
             className="wl-react-hour-scroll"
-            ref={scroll}
             role="grid"
             aria-label={label}
             aria-busy={loading}
@@ -510,7 +527,7 @@ export function ScheduleCalendar({
               </div>
               <div role="row" className="wl-react-hour-columns">
                 <div role="rowheader" className="wl-react-hour-axis">
-                  {Array.from({ length: 24 }, (_, h) => (
+                  {hours.map((h) => (
                     <span key={h}>{String(h).padStart(2, "0")}:00</span>
                   ))}
                 </div>
@@ -521,7 +538,7 @@ export function ScheduleCalendar({
                     data-selected={selectedDate === day || undefined}
                     key={day}
                   >
-                    {Array.from({ length: 24 }, (_, hour) => (
+                    {hours.map((hour) => (
                       <button
                         key={hour}
                         type="button"
@@ -546,7 +563,7 @@ export function ScheduleCalendar({
                       calendarTimedLayout(events, day).map((slot) =>
                         eventButton(slot.event, {
                           position: "absolute",
-                          top: (slot.start / 60) * 48,
+                          top: (slot.start / 60 - startHour) * 48,
                           height: Math.max(
                             23,
                             ((slot.end - slot.start) / 60) * 48 - 2,
@@ -563,6 +580,42 @@ export function ScheduleCalendar({
                 ))}
               </div>
             </div>
+          </div>
+        )}
+        {view === "week" && (
+          <div className="wl-react-week-agenda">
+            {days.map((day) => {
+              const daily = events
+                .filter((event) => event.date === day)
+                .sort(
+                  (a, b) =>
+                    (calendarMinutes(a.time) ?? -1) -
+                    (calendarMinutes(b.time) ?? -1),
+                );
+              return (
+                <section
+                  key={day}
+                  data-empty={(!loading && daily.length === 0) || undefined}
+                  aria-label={fullDate.format(parse(day))}
+                >
+                  <Button
+                    size="small"
+                    variant="text"
+                    aria-current={day === today ? "date" : undefined}
+                    onClick={() => onDaySelect(day)}
+                  >
+                    {shortDate.format(parse(day))}
+                  </Button>
+                  {loading ? (
+                    <Skeleton lines={1} />
+                  ) : daily.length ? (
+                    daily.map((event) => eventButton(event))
+                  ) : (
+                    <p>{emptyLabel}</p>
+                  )}
+                </section>
+              );
+            })}
           </div>
         )}
       </div>

@@ -1,8 +1,11 @@
+import { FloatingPanel } from "./FloatingPanel";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "./IconButton";
+import { NotificationBadge } from "./NotificationBadge";
 import { FloatingLayer } from "./floating";
 
 export type FloatingWidgetProps = {
+  draggable?: boolean;
   label: string;
   title: string;
   children: ReactNode;
@@ -14,6 +17,7 @@ export type FloatingWidgetProps = {
   onOpenChange?: (open: boolean) => void;
 };
 export function FloatingWidget({
+  draggable = false,
   label,
   title,
   children,
@@ -56,34 +60,39 @@ export function FloatingWidget({
         aria-controls={open ? id : undefined}
         onClick={() => (open ? close(true) : setOpen(true))}
       >
-        <span aria-hidden="true">{icon}</span>
-        {notificationCount !== undefined && notificationCount > 0 && (
-          <span className="wl-widget-badge" aria-hidden="true">
-            {notificationCount > 99 ? "99+" : notificationCount}
-          </span>
-        )}
+        <NotificationBadge count={notificationCount ?? 0}>
+          <span aria-hidden="true">{icon}</span>
+        </NotificationBadge>
       </button>
-      <FloatingLayer
-        open={open}
-        anchorRef={trigger}
-        onClose={close}
-        id={id}
-        role="dialog"
-        label={title}
-        placement={position.startsWith("top") ? "bottom" : "top"}
-        align={position.endsWith("right") ? "end" : "start"}
-        className="wl-floating-widget"
-        initialFocus
-      >
-        <header>
-          <strong>{title}</strong>
-          <IconButton
-            aria-label={`Fechar ${title}`}
-            onClick={() => close(true)}
-          />
-        </header>
-        <div className="wl-floating-widget-body">{children}</div>
-      </FloatingLayer>
+      {draggable ? (
+        open && (
+          <FloatingPanel id={id} title={title} onClose={() => close(true)}>
+            {children}
+          </FloatingPanel>
+        )
+      ) : (
+        <FloatingLayer
+          open={open}
+          anchorRef={trigger}
+          onClose={close}
+          id={id}
+          role="dialog"
+          label={title}
+          placement={position.startsWith("top") ? "bottom" : "top"}
+          align={position.endsWith("right") ? "end" : "start"}
+          className="wl-floating-widget"
+          initialFocus
+        >
+          <header>
+            <strong>{title}</strong>
+            <IconButton
+              aria-label={`Fechar ${title}`}
+              onClick={() => close(true)}
+            />
+          </header>
+          <div className="wl-floating-widget-body">{children}</div>
+        </FloatingLayer>
+      )}
     </>
   );
 }

@@ -119,19 +119,13 @@ function BannerView() {
     >
       <Surface title="Modo de demonstração">
         {visible ? (
-          <div className="catalog-banner-row">
-            <Banner title="Modo de demonstração">
-              Os fluxos desta página são exemplos e nenhuma alteração é enviada
-              ao servidor.
-            </Banner>
-            <Button
-              variant="text"
-              aria-label="Fechar aviso"
-              onClick={() => setVisible(false)}
-            >
-              ×
-            </Button>
-          </div>
+          <Banner
+            onDismiss={() => setVisible(false)}
+            title="Modo de demonstração"
+          >
+            Os fluxos desta página são exemplos e nenhuma alteração é enviada ao
+            servidor.
+          </Banner>
         ) : (
           <Button variant="outline" onClick={() => setVisible(true)}>
             Mostrar banner novamente

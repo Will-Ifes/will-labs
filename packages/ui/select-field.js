@@ -1,4 +1,4 @@
-import { element, Button } from "./index.js";
+import { element, Button, IconButton } from "./index.js";
 import { connectFloating } from "./floating.js";
 import { ValidationMessage } from "./validation.js";
 let serial = 0;
@@ -7,6 +7,8 @@ export function Select({
   options = [],
   loadOptions,
   value = "",
+  searchable = Boolean(loadOptions),
+  clearable = false,
   placeholder = "Selecione",
   size = "medium",
   disabled = false,
@@ -35,7 +37,18 @@ export function Select({
     { class: "ui-select-chevron", "aria-hidden": true },
     "⌄",
   );
-  const trigger = Button({
+  const search = searchable ? element("input", {
+    role: "combobox",
+    autocomplete: "off",
+    class: `ui-input ui-input--${size}`,
+    disabled,
+    placeholder,
+    "aria-expanded": "false",
+    "aria-autocomplete": "list",
+    "aria-labelledby": `${id}-label`,
+    "aria-controls": `${id}-options`,
+  }) : null;
+  const trigger = search ?? Button({
     label: [current, chevron],
     variant: "outline",
     size,
@@ -52,28 +65,36 @@ export function Select({
     role: "listbox",
     "aria-label": label,
   });
-  const search = loadOptions
-    ? element("input", {
-        type: "search",
-        class: "ui-input ui-select-search",
-        placeholder: "Buscar opção",
-        "aria-label": `Buscar ${label}`,
-      })
-    : null;
+  const clear = clearable ? IconButton({
+    label: `Limpar ${label}`,
+    onClick: () => {
+      choose("", true);
+      trigger.focus();
+    }
+  }) : null;
+  let selectedLabel = "";
+  const cancel = () => {
+    request++;
+    abort?.abort();
+    panel.removeAttribute("aria-busy");
+  };
   const list = element("div", { class: "ui-select-list" });
   const status = element("p", { class: "ui-select-status", role: "status" });
-  panel.append(...[search, list, status].filter(Boolean));
+  panel.append(list,status);
   const floating = connectFloating({
     anchor: trigger,
     panel,
     minWidth: true,
-    onClose: () => abort?.abort(),
+    onClose: () => {
+      cancel();
+      if(search) search.value=selectedLabel;
+    },
   });
   const validation = ValidationMessage({ control: trigger, help });
   const field = element(
     "div",
     { class: `ui-field ui-select-field ui-select-field--${size}` },
-    [labelNode, trigger, hidden, validation.element],
+    [labelNode, element("div",{class:"ui-selection-control"},[trigger,clear]), hidden, validation.element],
   );
   function sync() {
     const item =
@@ -91,6 +112,9 @@ export function Select({
         item?.label || placeholder,
       ].filter(Boolean),
     );
+    selectedLabel = item?.label ?? "";
+    if(search) search.value=selectedLabel;
+    if(clear) clear.hidden = !selected || disabled;
     hidden.value = selected;
     list
       .querySelectorAll("[role=option]")
@@ -147,7 +171,11 @@ export function Select({
     floating.position();
   }
   async function load(query = "") {
-    if (!loadOptions) return;
+    if (!loadOptions) {
+      items=options.filter(option=>option.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+      renderOptions();
+      return;
+    }
     abort?.abort();
     abort = new AbortController();
     const version = ++request;
@@ -171,24 +199,28 @@ export function Select({
   function open() {
     if (disabled) return;
     floating.show();
-    if (loadOptions) {
+    if (search) {
       search.value = "";
+      search.placeholder=selectedLabel || placeholder;
       search.focus();
-      load();
-    } else
-      (
-        list.querySelector('[aria-selected="true"]') ||
-        list.querySelector('[role="option"]')
-      )?.focus();
-  }
-  trigger.addEventListener("click", () =>
-    floating.open ? floating.close({ returnFocus: true }) : open(),
-  );
-  trigger.addEventListener("keydown", (e) => {
-    if (["ArrowDown", "ArrowUp", " "].includes(e.key)) {
-      e.preventDefault();
-      open();
     }
+    if(loadOptions || search) void load();
+    else (list.querySelector('[aria-selected="true"]') || list.querySelector('[role="option"]'))?.focus();
+  }
+  trigger.addEventListener("click", () => {
+    if (!floating.open) open();
+    else if (!search) floating.close({ returnFocus: true });
+  });
+  trigger.addEventListener("keydown", (e) => {
+    if(e.isComposing) return;
+    if (["ArrowDown","ArrowUp"].includes(e.key) || (!search && e.key===" ")) {
+      e.preventDefault();
+      if(!floating.open) open();
+      else {
+        const nodes=list.querySelectorAll('[role="option"]');
+        nodes[e.key === "ArrowDown" ? 0 : nodes.length-1]?.focus();
+      }
+    } else if(e.key==="Tab") floating.close();
   });
   panel.addEventListener("keydown", (e) => {
     const nodes = [...list.querySelectorAll('[role="option"]')];
@@ -209,7 +241,12 @@ export function Select({
             : (index - 1 + nodes.length) % nodes.length;
     nodes[next]?.focus();
   });
-  search?.addEventListener("input", () => load(search.value.trim()));
+  search?.addEventListener("focus",()=>search.select());
+  search?.addEventListener("input", (e) => {
+    if (e.isComposing) return;
+    if (!floating.open) floating.show();
+    void load(search.value.trim());
+  });
   field.control = trigger;
   field.controller = floating;
   field.validation = validation;

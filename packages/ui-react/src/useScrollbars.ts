@@ -16,7 +16,12 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
     layer.setAttribute("data-visible", "");
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      if (!dragging) layer.removeAttribute("data-visible");
+      if (
+        !dragging &&
+        !layer.matches(":hover") &&
+        (page || document.activeElement !== view)
+      )
+        layer.removeAttribute("data-visible");
     }, idleMs);
   }
 
@@ -70,7 +75,15 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
         viewport,
         header?.getBoundingClientRect().height ?? 0,
       );
-      const track = viewport - inset;
+      const footer = vertical
+        ? page
+          ? document.querySelector("[data-wl-scroll-footer]")
+          : view.querySelector("tfoot")
+        : null;
+      const track = Math.max(
+        0,
+        viewport - inset - (footer?.getBoundingClientRect().height ?? 0),
+      );
       if (vertical) thumb.style.top = inset + "px";
       const length = Math.min(
         track,
@@ -102,9 +115,19 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
     ? document.querySelector("[data-wl-scroll-header]")
     : view.querySelector("thead");
   if (header) resize.observe(header);
+  const footer = page
+    ? document.querySelector("[data-wl-scroll-footer]")
+    : view.querySelector("tfoot");
+  if (footer) resize.observe(footer);
   const content = page ? document.body : view.firstElementChild;
   if (content) resize.observe(content);
   source.addEventListener("scroll", scroll, { passive: true });
+  layer.addEventListener("pointerenter", reveal);
+  layer.addEventListener("pointerleave", reveal);
+  if (!page) {
+    view.addEventListener("focus", reveal);
+    view.addEventListener("blur", reveal);
+  }
   window.addEventListener("resize", measure);
   measure();
   return () => {
@@ -112,6 +135,8 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
     resize.disconnect();
     source.removeEventListener("scroll", scroll);
     window.removeEventListener("resize", measure);
+    view.removeEventListener("focus", reveal);
+    view.removeEventListener("blur", reveal);
     view.removeAttribute("data-wl-overlay");
     layer.remove();
   };
@@ -119,13 +144,18 @@ function overlay(view: HTMLElement, host: HTMLElement, idleMs: number) {
 
 /** Apply transient scrollbars to the document or a mounted table viewport. */
 export function useScrollbars(
-  idleMs = 850,
+  idleMs = 500,
   scope?: RefObject<HTMLElement | null>,
   enabled = true,
 ) {
   useEffect(() => {
     const root = document.documentElement;
-    if (!enabled || typeof ResizeObserver === "undefined") return;
+    if (
+      !enabled ||
+      typeof ResizeObserver === "undefined" ||
+      window.matchMedia("(forced-colors: active)").matches
+    )
+      return;
     if (scope) {
       const view = scope.current;
       if (view?.parentElement) return overlay(view, view.parentElement, idleMs);

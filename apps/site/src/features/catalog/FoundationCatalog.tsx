@@ -358,7 +358,12 @@ function Dimensions() {
           </article>
         ))}
       </div>
-      <div className="foundation-card foundation-table-scroll">
+      <div
+        className="foundation-card foundation-table-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Tabela de dimensões"
+      >
         <table>
           <caption>Medidas por contexto</caption>
           <thead>
@@ -431,7 +436,7 @@ function Movement() {
     [
       "02 / TRANSIÇÃO",
       "240 ms",
-      "Accordion, troca de conteúdo e pequenas mudanças de estado. Animar opacidade e transformações leves.",
+      "Troca o conteúdo com uma transição de opacidade.",
       "transition",
     ],
     [
@@ -443,13 +448,13 @@ function Movement() {
     [
       "04 / INDICADOR",
       "240 ms · transição",
-      "Movimento curto para indicar mudança de posição de um controle.",
+      "Desloca o sublinhado até a opção selecionada.",
       "slide",
     ],
     [
       "05 / PAINEL",
       "320 ms · entrada",
-      "Deslocamento pequeno e opacidade para situar um painel recém-aberto.",
+      "O painel entra pela lateral, a partir da borda que o ancora.",
       "reveal",
     ],
     [
@@ -471,15 +476,33 @@ function Movement() {
         {items.map(([eyebrow, title, description, effect]) => (
           <article className="foundation-card" key={effect}>
             <span className="eyebrow">{eyebrow}</span>
-            <div className="foundation-motion-stage" aria-hidden="true">
+            <div
+              className="foundation-motion-stage"
+              data-effect={effect}
+              aria-hidden="true"
+            >
               <span
-                key={`${effect}-${run}`}
-                className={
-                  active === effect
-                    ? `foundation-motion-object ${effect}`
-                    : "foundation-motion-object"
-                }
-              />
+                key={effect === active ? run : undefined}
+                className="foundation-motion-object"
+                data-playing={effect === active || undefined}
+              >
+                {effect === "micro" && "Ação"}
+                {effect === "transition" && (
+                  <>
+                    <span>Resumo</span>
+                    <span>Detalhes</span>
+                  </>
+                )}
+                {effect === "slide" && (
+                  <>
+                    <span>Dia</span>
+                    <span>Semana</span>
+                  </>
+                )}
+                {effect === "entrance" && "Conteúdo"}
+                {effect === "reveal" && "Painel"}
+                {effect === "feedback" && "✓"}
+              </span>
             </div>
             <Button
               variant="outline"
@@ -509,7 +532,7 @@ function Movement() {
           [
             "07 / SPINNER",
             "Carregamento pontual",
-            "Para ações curtas. Sempre acompanhado de texto como “Salvando…” no controle real.",
+            "Para ações curtas. O botão pode mostrar só o ícone e anunciar “Salvando…” às tecnologias assistivas.",
             "spinner",
           ],
           [
@@ -622,6 +645,9 @@ function GridDemo({
       </div>
       <div
         className="foundation-resizable"
+        tabIndex={0}
+        role="region"
+        aria-label="Prévia redimensionável"
         style={{ width: `min(100%, ${width}px)`, height }}
       >
         <div className={`foundation-grid ${uneven ? "uneven" : ""}`}>

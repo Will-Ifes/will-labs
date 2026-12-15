@@ -1,6 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  FloatingExample,
+  ScheduleExample,
+} from "../features/catalog/InteractiveExamples";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import themes from "@will-labs/tokens/themes.json";
-import { Button, IconButton, Modal, TextField } from "@will-labs/ui-react";
+import {
+  Button,
+  IconButton,
+  Modal,
+  TextField,
+  useScrollbars,
+} from "@will-labs/ui-react";
 import { ComponentCatalog } from "../features/catalog/ComponentCatalog";
 import { LabDesign } from "../pages/LabDesign";
 import { LabAiStudio } from "../features/ai-studio/LabAiStudio";
@@ -32,6 +42,14 @@ type Theme = keyof typeof themes;
 const SEARCH_DEBOUNCE_MS = 250;
 const themeNames: Record<Theme, string> = {
   paper: "Papel claro",
+  "plum-light": "Ameixa clara",
+  "plum-dark": "Ameixa escura",
+  "coral-light": "Coral claro",
+  "coral-dark": "Coral escuro",
+  "ocean-light": "Oceano claro",
+  "ocean-dark": "Oceano escuro",
+  "graphite-light": "Grafite claro",
+  "graphite-dark": "Grafite escuro",
   forest: "Floresta escura",
   "petrol-light": "Petróleo claro",
   "petrol-dark": "Petróleo escuro",
@@ -100,6 +118,7 @@ const groups: { title: string; links: [string, string][] }[] = [
       ["Hora", "comp-time"],
       ["Data e hora", "comp-datetime"],
       ["Calendário", "comp-calendar"],
+      ["Agenda de eventos", "comp-schedule"],
       ["Select", "comp-select"],
       ["Checkbox e rádio", "comp-select-options"],
       ["Multiselect", "comp-multiselect-tags"],
@@ -124,6 +143,7 @@ const groups: { title: string; links: [string, string][] }[] = [
     title: "Camadas",
     links: [
       ["Popover", "comp-popover"],
+      ["Painel flutuante", "comp-floating-panel"],
       ["Dropdown", "comp-dropdown"],
       ["Menu de contexto", "comp-context-menu"],
       ["Tooltip", "comp-tooltip"],
@@ -180,13 +200,17 @@ function ThemePicker({
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
     const close = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
     const key = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      if (root.current?.contains(document.activeElement))
+        trigger.current?.focus();
     };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", key);
@@ -201,6 +225,7 @@ function ThemePicker({
       <span id="site-theme-label">Tema</span>
       <button
         className="site-theme-trigger"
+        ref={trigger}
         type="button"
         aria-expanded={open}
         aria-controls="site-theme-options"
@@ -214,9 +239,20 @@ function ThemePicker({
           }}
         />
         <span id="site-theme-current">{themeNames[value]}</span>
-        <span className="site-theme-chevron" aria-hidden="true">
-          ⌄
-        </span>
+        <svg
+          className="site-theme-chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+        >
+          <path
+            d="m4 6 4 4 4-4"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          />
+        </svg>
       </button>
       {open && (
         <div
@@ -225,10 +261,6 @@ function ThemePicker({
           role="group"
           aria-label="Escolha um tema"
         >
-          <div className="site-theme-options-head">
-            <strong>Escolha a aparência</strong>
-            <small>Amostras mostram as duas cores de cada tema</small>
-          </div>
           <div className="site-theme-grid">
             {(Object.keys(themes) as Theme[]).map((key) => {
               const option = themes[key];
@@ -240,28 +272,20 @@ function ThemePicker({
                   onClick={() => {
                     onChange(key);
                     setOpen(false);
+                    trigger.current?.focus();
                   }}
                 >
                   <span
-                    className="site-theme-preview"
-                    style={{ background: option.muted }}
-                  >
-                    <span
-                      className="site-theme-swatch"
-                      style={{
-                        background: `linear-gradient(135deg, ${option.accent} 0 49%, ${option.surface} 51% 100%)`,
-                      }}
-                    />
-                    <span className="site-theme-check" aria-hidden="true">
-                      ✓
-                    </span>
+                    className="site-theme-swatch"
+                    aria-hidden="true"
+                    style={{
+                      background: `linear-gradient(135deg, ${option.accent} 0 49%, ${option.muted} 51% 100%)`,
+                    }}
+                  />
+                  <span>{themeNames[key]}</span>
+                  <span className="site-theme-check" aria-hidden="true">
+                    ✓
                   </span>
-                  <strong>{themeNames[key]}</strong>
-                  <small>
-                    {key === "forest" || key.endsWith("dark")
-                      ? "Escuro"
-                      : "Claro"}
-                  </small>
                 </button>
               );
             })}
@@ -271,7 +295,9 @@ function ThemePicker({
     </div>
   );
 }
+const Playground = lazy(() => import("../features/catalog/Playground"));
 export function App() {
+  useScrollbars();
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem("wl-react-theme-choice");
     return saved && saved in themes ? (saved as Theme) : "amber-dark";
@@ -419,7 +445,11 @@ export function App() {
         </header>
         <main>
           <div className="site-view" data-view={route}>
-            {foundationIds.includes(route) ? (
+            {route === "comp-schedule" ? (
+              <ScheduleExample />
+            ) : route === "comp-floating-panel" ? (
+              <FloatingExample />
+            ) : foundationIds.includes(route) ? (
               <FoundationCatalog view={route} />
             ) : structureNavigationIds.includes(route) ? (
               <StructureNavigationCatalog view={route} />
@@ -449,6 +479,13 @@ export function App() {
               />
             )}
             <FirstPhaseGuide view={route} />
+            {route.startsWith("comp-") && (
+              <Suspense
+                fallback={<p role="status">Carregando propriedades…</p>}
+              >
+                <Playground key={route} view={route} />
+              </Suspense>
+            )}
           </div>
         </main>
         <footer className="site-footer">

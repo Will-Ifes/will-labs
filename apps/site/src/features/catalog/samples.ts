@@ -1,0 +1,140 @@
+const choices = [
+  { id: "a", label: "Dados", content: "Confira os dados." },
+  { id: "b", label: "Revisão", content: "Revise as alterações." },
+];
+const table = {
+  columns: ["Nome", "Área"],
+  rows: [{ id: "a", cells: ["Ana", "Design"], search: ["Ana", "Design"] }],
+};
+const poster =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160"><rect width="320" height="160" fill="teal"/><circle cx="160" cy="80" r="55" fill="white"/></svg>',
+  );
+export const fixed: Record<string, Record<string, unknown>> = {
+  Tabs: { items: choices },
+  Wizard: { steps: choices },
+  Stepper: { steps: ["Dados", "Revisão"] },
+  Table: {
+    columns: table.columns,
+    rows: table.rows.map(({ id, cells }) => ({ id, cells })),
+  },
+  DataTable: table,
+  TableColumnPicker: { columns: table.columns, hidden: [] },
+  Dropdown: { items: choices.map(({ id, label }) => ({ id, label })) },
+  ContextMenu: { items: choices.map(({ id, label }) => ({ id, label })) },
+  ActionMenu: { items: [{ id: "open", label: "Abrir", onSelect: () => {} }] },
+  RotatingText: { items: ["Gestão", "Projetos"] },
+  ImageFigure: { src: poster },
+  CinematicMedia: { poster },
+  Carousel: {
+    items: choices.map((x) => ({ id: x.id, title: x.label, text: x.content })),
+  },
+  Diagram: {
+    nodes: [
+      { id: "a", title: "Início", x: 20, y: 20, description: "Primeiro passo" },
+    ],
+    edges: [],
+  },
+  SegmentedControl: {
+    options: choices.map((x) => ({ label: x.label, value: x.id })),
+  },
+  CartesianChart: {
+    data: [{ id: "day", label: "Hoje", values: { total: 10 } }],
+    series: [{ key: "total", label: "Total" }],
+  },
+  ScheduleCalendar: {
+    date: "2026-06-15",
+    today: "2026-06-15",
+    events: [{ id: "a", date: "2026-06-15", title: "Recepção" }],
+  },
+  FloatingPanel: { id: "guide-panel" },
+  ButtonLink: { href: "#lab-design" },
+};
+export const controls = {
+  ButtonLink: { children: "Abrir guia" },
+  RotatingText: {},
+  IconButton: { "aria-label": "Adicionar", icon: "+" },
+  Surface: { title: "Dados", children: "Informações do projeto" },
+  Divider: {},
+  Switch: { label: "Ativo", checked: true },
+  Tabs: {},
+  Code: { code: "const total = 10" },
+  Table: { caption: "Participantes" },
+  DataTable: { label: "Participantes" },
+  TableColumnPicker: { label: "Participantes" },
+  ActionMenu: { label: "Opções" },
+  Stepper: { current: 0 },
+  Wizard: { title: "Cadastro" },
+  LabPage: {
+    title: "Estudo",
+    learn: "Objetivo",
+    tryContent: "Demonstração",
+    code: "Exemplo",
+    architecture: "Estrutura",
+    test: "Cenários",
+    production: "Entrega",
+    related: "Recursos",
+  },
+  TextareaField: { label: "Notas", help: "Descreva sua escolha" },
+  NumberField: { label: "Quantidade", value: 3 },
+  EmptyState: {
+    title: "Lista vazia",
+    description: "Cadastre o primeiro item.",
+  },
+  FloatingLayer: { open: false, children: "Detalhes" },
+  FloatingWidget: {
+    title: "Ajuda",
+    label: "Abrir ajuda",
+    children: "Guia rápido",
+  },
+  Modal: {
+    open: false,
+    title: "Confirmação",
+    children: "Confirme a alteração.",
+  },
+  Drawer: { open: false, title: "Detalhes", children: "Dados do registro" },
+  Popover: {
+    title: "Versão",
+    trigger: "Ver versão",
+    children: "Versão de teste",
+  },
+  Dropdown: { label: "Ações" },
+  Tooltip: { label: "Ajuda", text: "Mais informações" },
+  SelectControl: { "aria-label": "Categoria" },
+  FieldLabel: { children: "Categoria" },
+  ValidationMessage: { error: "Preencha o nome." },
+  DateField: { label: "Data", value: "2026-06-15" },
+  TimeField: { label: "Hora", value: "10:30" },
+  FileUpload: {
+    label: "Escolher imagem",
+    loading: false,
+    loadingLabel: "Enviando imagem…",
+  },
+  Toast: { open: false, title: "Salvo", message: "Alterações confirmadas." },
+  Skeleton: {},
+  LoadingState: { label: "Buscando" },
+  ContextMenu: {
+    label: "Abrir opções",
+    children: "Abra o menu de contexto aqui.",
+  },
+  ImageFigure: { alt: "Círculo branco em fundo verde", interactive: true },
+  Carousel: { title: "Etapas" },
+  Diagram: { title: "Fluxo" },
+  Comparison: { vulnerable: "Entrada livre", secure: "Entrada validada" },
+  Pagination: { page: 1, pages: 2, count: 30, pageSize: 20 },
+  Checkbox: { label: "Concordo", disabled: false },
+  FormGrid: { children: "Conteúdo" },
+  SegmentedControl: { label: "Etapa", value: "a" },
+  CartesianChart: { label: "Total", kind: "bar" },
+  ScheduleCalendar: { label: "Agenda", view: "week" },
+  ExperienceLayout: {
+    brand: "Produto",
+    eyebrow: "Área privada",
+    title: "Acesso",
+    description: "Entre para continuar",
+    children: "Formulário",
+  },
+  CinematicMedia: { label: "Ilustração" },
+  FloatingPanel: { title: "Ajuda", children: "Arraste pelo título." },
+};

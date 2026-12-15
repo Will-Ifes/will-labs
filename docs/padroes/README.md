@@ -53,3 +53,10 @@ Os exemplos usam código real do repositório. "Antes" é o que existe hoje; "De
 ## Estado atual e migração
 
 O código atual ainda não segue todo o padrão. Os desvios conhecidos estão listados em [01-arquitetura.md § Dívida conhecida](01-arquitetura.md#dívida-conhecida). A regra de migração é **escoteiro, não mutirão**: ao tocar um arquivo para outra tarefa, ajuste o trecho tocado, e faça a reorganização maior (mover arquivos, dividir `index.tsx`) em commits próprios, sem misturar com mudança de comportamento.
+
+## Regras para alterações compartilhadas
+
+- Organize por domínio. Use interfaces/ para contratos estruturais, types/ para uniões e aliases, constants/ para configurações globais, tokens/ para decisões visuais, shared/ para funções puras reutilizadas e tests/ ou a suíte adjacente para testes. Preserve os pacotes de contratos e tokens existentes. Só extraia o que tem consumidores reais.
+- Componha primitivas, campos e componentes maiores usando as props públicas da base. Corrija a origem comum, documente o contrato e valide os consumidores. Mantenha regras da oficina fora do design system.
+- Agrupe testes por comportamento em describe. Para um contexto específico, use context ou describe aninhado. Cada it começa por should e descreve o resultado. Preserve o ciclo de vida de subtestes nativos e de fixtures do Playwright.
+- Comente apenas decisões indispensáveis, em até três linhas. Revise duplicações, acessibilidade, falhas e comparação visual desktop e mobile antes de aprovar uma mudança de interface.

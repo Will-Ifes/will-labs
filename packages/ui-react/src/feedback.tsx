@@ -1,3 +1,4 @@
+import { FeedbackIcon } from "./FeedbackIcon";
 import { useEffect, useEffectEvent } from "react";
 import { IconButton } from "./IconButton";
 export function Toast({
@@ -28,6 +29,7 @@ export function Toast({
       data-kind={kind}
       role={kind === "danger" ? "alert" : "status"}
     >
+      <FeedbackIcon kind={kind} />
       <div>
         <strong>{title}</strong>
         <p>{message}</p>

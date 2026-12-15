@@ -71,7 +71,7 @@ wl-panel {
   color: var(--wl-accent);
   border-color: var(--wl-border);
 }
-.ui-button--outline:hover {
+.ui-button--outline:is(:hover,:active,:focus-visible) {
   background: var(--wl-muted);
   color: var(--wl-hover);
 }
@@ -218,6 +218,7 @@ wl-panel {
   background: var(--wl-muted);
 }
 .ui-button--tab[aria-selected="true"] {
+  background: transparent;
   color: var(--wl-text);
   border-bottom-color: var(--wl-accent);
 }
@@ -1012,6 +1013,18 @@ wl-time-field > label {
 .ui-select-field {
   max-width: 420px;
 }
+.ui-selection-control {
+  display: flex;
+  align-items: center;
+  gap: var(--wl-space-1);
+}
+.ui-selection-control > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.ui-selection-control [hidden] {
+  display: none;
+}
 .ui-select-trigger.ui-button {
   width: 100%;
   justify-content: space-between;
@@ -1132,7 +1145,7 @@ wl-time-field > label {
   .ui-code,
   .ui-table-scroll
 ) {
-  scrollbar-color: var(--wl-secondary) var(--wl-muted);
+  scrollbar-color: var(--wl-secondary) transparent;
   scrollbar-width: thin;
 }
 :where(
@@ -1365,7 +1378,7 @@ wl-time-field > label {
 }
 /* Apply to every native scroll container, including legacy views and future consumers. */
 :where(*) {
-  scrollbar-color: var(--wl-secondary) var(--wl-muted);
+  scrollbar-color: var(--wl-secondary) transparent;
   scrollbar-width: thin;
 }
 :where(*)::-webkit-scrollbar {
@@ -1900,25 +1913,20 @@ wl-time-field > label {
 }
 /* Native bars share the same neutral treatment on Firefox and Chromium/WebKit. */
 :where(*) {
-  scrollbar-color: color-mix(
-      in srgb,
-      var(--wl-secondary) 48%,
-      var(--wl-surface)
-    )
-    var(--wl-muted);
-  scrollbar-width: auto;
+  scrollbar-color: color-mix(in srgb, var(--wl-secondary) 66%, transparent) transparent;
+  scrollbar-width: thin;
 }
 :where(*)::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: var(--wl-scroll-thickness, var(--wl-space-1));
+  height: var(--wl-scroll-thickness, var(--wl-space-1));
 }
 :where(*)::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--wl-secondary) 48%, var(--wl-surface));
-  border: 2px solid var(--wl-muted);
-  border-radius: 999px;
+  background: color-mix(in srgb, var(--wl-secondary) 66%, transparent);
+  border: none;
+  border-radius: var(--wl-scroll-corner, var(--wl-radius-control));
 }
 :where(*)::-webkit-scrollbar-track {
-  background: var(--wl-muted);
+  background: transparent;
 }
 .ui-time-wheels {
   grid-template-columns: repeat(2, 64px);
@@ -2066,8 +2074,10 @@ wl-time-field > label {
 .ui-stepper-marker {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  box-sizing: border-box;
+  width: calc(var(--wl-space-6) + var(--wl-space-1));
+  height: calc(var(--wl-space-6) + var(--wl-space-1));
+  line-height: 1;
   flex: none;
   border: 1px solid var(--wl-border);
   border-radius: 50%;

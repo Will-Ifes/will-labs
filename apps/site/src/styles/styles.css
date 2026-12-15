@@ -271,10 +271,15 @@ input {
 .site-nav-group summary {
   list-style: none;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wl-space-2);
   padding: 8px 14px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--wl-font-size-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   color: var(--wl-secondary);
 }
@@ -282,11 +287,15 @@ input {
   display: none;
 }
 .site-nav-group summary::after {
-  content: "⌄";
-  float: right;
+  content: "";
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
 }
 .site-nav-group[open] summary::after {
-  content: "⌃";
+  transform: rotate(225deg);
 }
 .site-sidebar .site-nav-group a {
   display: block;
@@ -294,7 +303,7 @@ input {
   border-radius: 8px;
   color: var(--wl-secondary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: var(--wl-font-size-xs);
   line-height: 1.35;
 }
 .site-sidebar .site-nav-group a:hover {
@@ -535,85 +544,52 @@ input {
   top: calc(100% + 8px);
   right: 0;
   z-index: 90;
-  width: min(358px, calc(100vw - 32px));
-  padding: 16px;
+  width: min(22rem, calc(100vw - 32px));
+  max-block-size: calc(100dvh - 10rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--wl-space-1);
   border: 1px solid var(--wl-border);
-  border-radius: 18px;
+  border-radius: var(--wl-radius-control);
   background: var(--wl-surface);
-  box-shadow: 0 18px 48px rgb(0 0 0 / 0.18);
-}
-.site-theme-options-head {
-  display: grid;
-  gap: 3px;
-  margin-bottom: 14px;
-}
-.site-theme-options-head strong {
-  font-size: 14px;
-}
-.site-theme-options-head small {
-  color: var(--wl-secondary);
-  font-size: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
 }
 .site-theme-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--wl-space-1);
 }
 .site-theme-grid > button {
   display: grid;
-  justify-items: start;
-  gap: 4px;
-  min-width: 0;
-  padding: 9px;
-  border: 1px solid var(--wl-border);
-  border-radius: 12px;
-  background: var(--wl-surface);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--wl-space-2);
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding-inline: var(--wl-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--wl-radius-control);
+  background: transparent;
   color: var(--wl-text);
-  text-align: left;
+  font-size: var(--wl-font-size-xs);
+  text-align: start;
+  white-space: normal;
 }
-.site-theme-grid > button:hover {
-  border-color: var(--wl-accent);
+.site-theme-grid > button:hover,
+.site-theme-grid > button[aria-pressed="true"] {
   background: var(--wl-muted);
 }
 .site-theme-grid > button[aria-pressed="true"] {
   border-color: var(--wl-accent);
-  box-shadow: inset 0 0 0 1px var(--wl-accent);
+  font-weight: 600;
 }
-.site-theme-grid > button > strong {
-  font-size: 12px;
-  line-height: 1.25;
-}
-.site-theme-grid > button > small {
-  color: var(--wl-secondary);
-  font-size: 11px;
-}
-.site-theme-preview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 57px;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--wl-text) 13%, transparent);
-  border-radius: 8px;
-}
-.site-theme-preview .site-theme-swatch {
-  width: 34px;
-  height: 34px;
-  border-color: #fff;
-  box-shadow:
-    0 0 0 1px rgb(38 59 59 / 0.35),
-    0 2px 5px rgb(0 0 0 / 0.14);
+.site-theme-grid .site-theme-swatch {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
 }
 .site-theme-check {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  color: var(--wl-text);
-  background: var(--wl-surface);
-  font-weight: 700;
+  color: var(--wl-accent);
   visibility: hidden;
 }
 .site-theme-grid > button[aria-pressed="true"] .site-theme-check {
@@ -802,31 +778,6 @@ input {
   :is(.ui-number-control, .wl-react-field-control)
   .ui-input:focus-visible {
   box-shadow: none !important;
-}
-/* A clicked button keeps its pressed tone while focused; only toggles retain it after blur. */
-.site-shell .ui-button:not(:disabled):focus {
-  background: color-mix(in srgb, var(--wl-accent) 78%, black);
-  color: var(--wl-on);
-  border-color: color-mix(in srgb, var(--wl-accent) 78%, black);
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-.site-shell .ui-button--text:not(:disabled):focus,
-.site-shell .ui-icon-button.ui-button:not(:disabled):focus {
-  background: var(--wl-muted);
-  color: var(--wl-hover);
-  border-color: transparent;
-}
-.site-shell .ui-button--danger:not(:disabled):is(:hover, :focus) {
-  background: color-mix(in srgb, var(--wl-danger) 82%, black);
-  color: var(--wl-surface);
-  border-color: transparent;
-}
-.site-shell .ui-table-pagination .ui-button:not(:disabled):focus,
-.site-shell .wl-react-calendar-arrow.ui-button:not(:disabled):focus {
-  background: var(--wl-muted);
-  color: var(--wl-accent);
-  border-color: transparent;
 }
 .site-council-examples {
   display: flex;

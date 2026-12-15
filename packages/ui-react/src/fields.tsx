@@ -659,6 +659,8 @@ export type FileUploadProps = {
   id?: string;
   name?: string;
   disabled?: boolean;
+  loading?: boolean;
+  loadingLabel?: string;
   inputRef?: RefObject<HTMLInputElement | null>;
   onChange: (file: File | null) => void;
 };
@@ -670,8 +672,11 @@ export function FileUpload({
   id: suppliedId,
   name,
   disabled = false,
+  loading = false,
+  loadingLabel,
   inputRef,
 }: FileUploadProps) {
+  const unavailable = disabled || loading;
   const internalInput = useRef<HTMLInputElement>(null);
   const input = inputRef ?? internalInput;
   const [file, setFile] = useState<File | null>(null);
@@ -694,7 +699,7 @@ export function FileUpload({
     onChange(null);
   };
   const receive = (next: File | null) => {
-    if (disabled || input.current?.matches(":disabled")) return;
+    if (unavailable || input.current?.matches(":disabled")) return;
     setDragging(false);
     if (!next) return reject("");
     if (
@@ -728,7 +733,7 @@ export function FileUpload({
         data-dragging={dragging}
         onDragOver={(event) => {
           event.preventDefault();
-          setDragging(true);
+          if (!unavailable) setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={drop}
@@ -741,6 +746,8 @@ export function FileUpload({
         <Button
           variant="outline"
           disabled={disabled}
+          loading={loading}
+          {...(loadingLabel ? { loadingLabel } : {})}
           onClick={() => input.current?.click()}
         >
           Escolher arquivo
@@ -749,7 +756,7 @@ export function FileUpload({
           ref={input}
           id={id}
           name={name}
-          disabled={disabled}
+          disabled={unavailable}
           type="file"
           accept={accept.join(",")}
           aria-labelledby={`${id}-label`}
@@ -785,7 +792,7 @@ export function FileUpload({
           <Button
             size="small"
             variant="text"
-            disabled={disabled}
+            disabled={unavailable}
             onClick={() => {
               receive(null);
             }}

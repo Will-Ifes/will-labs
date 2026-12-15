@@ -11,6 +11,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       <Button
         ref={ref}
         variant="text"
+        layout="icon"
         className={`ui-icon-button ${className}`.trim()}
         {...props}
       >

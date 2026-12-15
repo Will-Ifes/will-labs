@@ -1759,6 +1759,12 @@
             "default": false
           },
           {
+            "name": "loadingLabel",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
             "name": "disabledReason",
             "required": false,
             "type": "string",
@@ -3656,6 +3662,12 @@
             "name": "loading",
             "required": false,
             "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "loadingLabel",
+            "required": false,
+            "type": "string",
             "event": false
           },
           {
@@ -7300,6 +7312,25 @@
             "event": false
           },
           {
+            "name": "trailingAction",
+            "required": false,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "clearable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "onClear",
+            "required": false,
+            "type": "() => void",
+            "event": true
+          },
+          {
             "name": "ref",
             "required": false,
             "type": "Ref<HTMLInputElement>",
@@ -7343,7 +7374,9 @@
         "limitations": [
           "Hidden labels remain accessible; the icon is decorative, not an action. Native date/number semantics are retained."
         ],
-        "tests": ["test/SharedForms.test.tsx"],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -7410,6 +7443,45 @@
         ]
       },
       "source": "packages/ui-react/src/Tag.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
+    },
+    {
+      "id": "NotificationBadge",
+      "name": "NotificationBadge",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "count",
+            "required": true,
+            "type": "number",
+            "event": false
+          },
+          {
+            "name": "max",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 99
+          },
+          {
+            "name": "children",
+            "required": true,
+            "type": "ReactNode",
+            "event": false
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/NotificationBadge.tsx",
       "evidence": {
         "types": "derived from TypeScript public entry",
         "accessibility": "requires behavioral evidence",
@@ -7608,6 +7680,26 @@
             "event": false
           },
           {
+            "name": "columnSettings",
+            "required": false,
+            "type": "TableColumnSettings",
+            "event": false
+          },
+          {
+            "name": "showColumnPicker",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
+            "name": "showPageCount",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
             "name": "scrollbar",
             "required": false,
             "type": "\"native\" | \"thin\" | \"rounded\" | \"auto-hide\"",
@@ -7656,6 +7748,63 @@
         ]
       },
       "source": "packages/ui-react/src/DataTable.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
+    },
+    {
+      "id": "TableColumnPicker",
+      "name": "TableColumnPicker",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "hidden",
+            "required": true,
+            "type": "readonly string[]",
+            "event": false
+          },
+          {
+            "name": "onChange",
+            "required": true,
+            "type": "(hidden: string[]) => void",
+            "event": true
+          },
+          {
+            "name": "required",
+            "required": false,
+            "type": "readonly string[]",
+            "event": false
+          },
+          {
+            "name": "label",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "columns",
+            "required": true,
+            "type": "readonly string[]",
+            "event": false
+          },
+          {
+            "name": "variant",
+            "required": false,
+            "type": "ButtonVariant",
+            "event": false,
+            "default": "text"
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/TableColumnPicker.tsx",
       "evidence": {
         "types": "derived from TypeScript public entry",
         "accessibility": "requires behavioral evidence",
@@ -7744,6 +7893,12 @@
       "description": "",
       "contract": {
         "props": [
+          {
+            "name": "onDismiss",
+            "required": false,
+            "type": "() => void",
+            "event": true
+          },
           {
             "name": "title",
             "required": true,
@@ -9731,7 +9886,13 @@
       "design": {
         "category": "forms",
         "purpose": "Multiline form field retaining external and internal accessible descriptions.",
-        "states": ["default", "disabled", "read-only", "required", "invalid"],
+        "states": [
+          "default",
+          "disabled",
+          "read-only",
+          "required",
+          "invalid"
+        ],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -9740,8 +9901,12 @@
         ],
         "accessibility": "Associated label/description and native semantics; scoped automated evidence, no full WCAG certification.",
         "responsive": "Existing responsive library layout; modal becomes a bottom sheet on narrow screens.",
-        "limitations": ["Native maxlength and form attributes; no rich text."],
-        "tests": ["test/SharedForms.test.tsx"],
+        "limitations": [
+          "Native maxlength and form attributes; no rich text."
+        ],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -11825,6 +11990,13 @@
       "contract": {
         "props": [
           {
+            "name": "draggable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
             "name": "label",
             "required": true,
             "type": "string",
@@ -11948,6 +12120,18 @@
             "required": false,
             "type": "boolean",
             "event": false
+          },
+          {
+            "name": "pending",
+            "required": false,
+            "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "action",
+            "required": false,
+            "type": "DialogAction",
+            "event": false
           }
         ]
       },
@@ -11962,7 +12146,12 @@
       "design": {
         "category": "overlays",
         "purpose": "Responsive dialog with optional description and dismissal lock for pending actions.",
-        "states": ["open", "closed", "dismissible", "locked"],
+        "states": [
+          "open",
+          "closed",
+          "dismissible",
+          "locked"
+        ],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -11974,7 +12163,9 @@
         "limitations": [
           "The consumer owns form submission and confirmation policies. dismissible=false must be released after errors."
         ],
-        "tests": ["test/SharedForms.test.tsx"],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -12033,6 +12224,18 @@
             "name": "dismissible",
             "required": false,
             "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "pending",
+            "required": false,
+            "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "action",
+            "required": false,
+            "type": "DialogAction",
             "event": false
           }
         ]
@@ -12121,7 +12324,20 @@
           {
             "name": "onAction",
             "required": false,
-            "type": "() => void",
+            "type": "() => unknown",
+            "event": true
+          },
+          {
+            "name": "closeOnSuccess",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
+            "name": "onActionError",
+            "required": false,
+            "type": "(error: unknown) => void",
             "event": true
           }
         ]
@@ -12159,7 +12375,20 @@
           {
             "name": "onSelect",
             "required": true,
-            "type": "(item: MenuItem) => void",
+            "type": "(item: MenuItem) => unknown",
+            "event": true
+          },
+          {
+            "name": "closeOnSuccess",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": true
+          },
+          {
+            "name": "onActionError",
+            "required": false,
+            "type": "(error: unknown) => void",
             "event": true
           }
         ]
@@ -12311,8 +12540,7 @@
             "name": "searchMode",
             "required": false,
             "type": "\"inline\" | \"panel\"",
-            "event": false,
-            "default": "panel"
+            "event": false
           },
           {
             "name": "name",
@@ -12326,6 +12554,12 @@
             "type": "boolean",
             "event": false,
             "default": false
+          },
+          {
+            "name": "searchable",
+            "required": false,
+            "type": "boolean",
+            "event": false
           },
           {
             "name": "clearable",
@@ -12440,6 +12674,19 @@
             "required": false,
             "type": "string",
             "event": false
+          },
+          {
+            "name": "searchable",
+            "required": false,
+            "type": "boolean",
+            "event": false
+          },
+          {
+            "name": "clearable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           }
         ]
       },
@@ -14176,6 +14423,27 @@
             "required": false,
             "type": "TransitionEventHandler<HTMLSelectElement>",
             "event": true
+          },
+          {
+            "name": "controlSize",
+            "required": false,
+            "type": "\"small\" | \"medium\" | \"large\"",
+            "event": false,
+            "default": "medium"
+          },
+          {
+            "name": "searchable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "clearable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           }
         ]
       },
@@ -14483,6 +14751,19 @@
             "default": false
           },
           {
+            "name": "loading",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "loadingLabel",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
             "name": "inputRef",
             "required": false,
             "type": "RefObject<HTMLInputElement>",
@@ -14507,7 +14788,12 @@
       "design": {
         "category": "forms",
         "purpose": "Local file selection with extension/MIME/size validation and native form reference.",
-        "states": ["empty", "selected", "invalid", "disabled"],
+        "states": [
+          "empty",
+          "selected",
+          "invalid",
+          "disabled"
+        ],
         "tokens": [
           "--wl-space-2",
           "--wl-space-3",
@@ -14519,7 +14805,9 @@
         "limitations": [
           "Client checks do not replace server validation. onChange supplies a local File; no network upload. One file only."
         ],
-        "tests": ["test/SharedForms.test.tsx"],
+        "tests": [
+          "test/SharedForms.test.tsx"
+        ],
         "documentation": "README.md#shared-form-contracts",
         "compatibility": "Additive optional props in 1.1.0-preview.6; existing callers preserved."
       }
@@ -14757,6 +15045,13 @@
             "required": false,
             "type": "string",
             "event": false
+          },
+          {
+            "name": "interactive",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
           }
         ]
       },
@@ -14789,6 +15084,13 @@
             "required": true,
             "type": "CarouselItem[]",
             "event": false
+          },
+          {
+            "name": "visibleCount",
+            "required": false,
+            "type": "number",
+            "event": false,
+            "default": 3
           }
         ]
       },
@@ -14880,6 +15182,26 @@
       "description": "",
       "contract": {
         "props": [
+          {
+            "name": "label",
+            "required": false,
+            "type": "string",
+            "event": false,
+            "default": "Paginação"
+          },
+          {
+            "name": "sizes",
+            "required": false,
+            "type": "readonly number[]",
+            "event": false
+          },
+          {
+            "name": "compactOptions",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
           {
             "name": "page",
             "required": true,
@@ -16823,7 +17145,9 @@
       "design": {
         "category": "forms",
         "purpose": "Binary selection with native form semantics and a consistently spaced label.",
-        "variants": ["native binary checkbox"],
+        "variants": [
+          "native binary checkbox"
+        ],
         "states": [
           "unchecked",
           "checked",
@@ -16844,7 +17168,9 @@
         ],
         "accessibility": "Native checkbox, associated label, merged descriptions and invalid state; no claim of complete WCAG certification.",
         "responsive": "Wrapping text, 20px input and minimum 44px label interaction height.",
-        "limitations": ["No indeterminate/tri-state API in this version."],
+        "limitations": [
+          "No indeterminate/tri-state API in this version."
+        ],
         "tests": [
           "test/Checkbox.test.tsx: form value/label/descriptions and disabled change prevention"
         ],
@@ -18570,8 +18896,13 @@
       "design": {
         "category": "forms",
         "purpose": "Responsive fieldset for two-column desktop forms and one-column narrow layouts.",
-        "states": ["default", "disabled fieldset"],
-        "tokens": ["--wl-space-4"],
+        "states": [
+          "default",
+          "disabled fieldset"
+        ],
+        "tokens": [
+          "--wl-space-4"
+        ],
         "responsive": "Single column at 650px and below; child fields have no outer block margin.",
         "accessibility": "Native fieldset disabled semantics; accepts a legend as children where grouping needs a name.",
         "limitations": [
@@ -18637,11 +18968,23 @@
       "design": {
         "category": "forms",
         "purpose": "Single active choice among adjacent buttons.",
-        "states": ["active", "inactive", "disabled", "keyboard focus"],
-        "tokens": ["--wl-accent", "--wl-on", "--wl-border", "--wl-space-1"],
+        "states": [
+          "active",
+          "inactive",
+          "disabled",
+          "keyboard focus"
+        ],
+        "tokens": [
+          "--wl-accent",
+          "--wl-on",
+          "--wl-border",
+          "--wl-space-1"
+        ],
         "accessibility": "Named group; pressed buttons; arrows/Home/End skip disabled choices and move focus.",
         "responsive": "44px targets on coarse pointers.",
-        "tests": ["test/RemainingMigration.test.tsx"],
+        "tests": [
+          "test/RemainingMigration.test.tsx"
+        ],
         "documentation": "README.md#segmentedcontrol",
         "compatibility": "New export in preview.7."
       }
@@ -18865,7 +19208,11 @@
       "design": {
         "category": "scheduling",
         "purpose": "Controlled civil-date calendar with day, week and month views; products own filtering, permissions, data fetching and record details.",
-        "variants": ["day", "week", "month"],
+        "variants": [
+          "day",
+          "week",
+          "month"
+        ],
         "states": [
           "loading skeleton",
           "empty period",
@@ -18902,7 +19249,9 @@
           "packages/ui-react/test/ScheduleCalendar.test.tsx",
           "Consumer Wert Flow calendar-profiles-tow.spec.ts (desktop/mobile); visual/axe checks recorded by consumer."
         ],
-        "documentation": ["packages/ui-react/README.md"],
+        "documentation": [
+          "packages/ui-react/README.md"
+        ],
         "compatibility": [
           "Requires React 19 and official Will Labs tokens/styles."
         ],
@@ -19007,8 +19356,17 @@
       "design": {
         "category": "composition",
         "purpose": "Branded entry and recovery composition; consumers own authentication, permissions, text and navigation.",
-        "variants": ["arrival", "missing", "restricted", "contained"],
-        "states": ["playing", "paused", "reduced motion"],
+        "variants": [
+          "arrival",
+          "missing",
+          "restricted",
+          "contained"
+        ],
+        "states": [
+          "playing",
+          "paused",
+          "reduced motion"
+        ],
         "accessibility": [
           "Decorative illustration is hidden from assistive technology.",
           "Continuous motion has a pause/resume control; reduced motion disables animation."
@@ -19016,7 +19374,9 @@
         "responsive": [
           "Stacked story/content on narrow screens, two columns on desktop."
         ],
-        "tests": ["packages/ui-react/test/ExperienceLayout.test.tsx"],
+        "tests": [
+          "packages/ui-react/test/ExperienceLayout.test.tsx"
+        ],
         "documentation": "README.md#experiencelayout",
         "compatibility": "New optional composition; no authentication behavior is implemented by the library."
       }
@@ -19097,20 +19457,64 @@
       },
       "metadataStatus": "contract-only; review design metadata",
       "design": {}
+    },
+    {
+      "id": "FloatingPanel",
+      "name": "FloatingPanel",
+      "framework": "react",
+      "status": "exported",
+      "description": "",
+      "contract": {
+        "props": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "children",
+            "required": true,
+            "type": "ReactNode",
+            "event": false
+          },
+          {
+            "name": "onClose",
+            "required": true,
+            "type": "() => void",
+            "event": true
+          }
+        ]
+      },
+      "source": "packages/ui-react/src/FloatingPanel.tsx",
+      "evidence": {
+        "types": "derived from TypeScript public entry",
+        "accessibility": "requires behavioral evidence",
+        "responsive": "requires behavioral evidence",
+        "visual": "requires reviewed comparison"
+      },
+      "metadataStatus": "contract-only; review design metadata",
+      "design": {}
     }
   ],
   "sources": [
     {
       "file": "packages/ui-react/src/ActionMenu.tsx",
-      "sha256": "c5faf0981a216016875f7c4ca5553a2e9b8c1d704dde3bafa9ab5a885b64b84a"
+      "sha256": "35df252703976211d829b60d6c9dacdd6924bd9022beb00c4e3f3f7e891491ad"
     },
     {
       "file": "packages/ui-react/src/Banner.tsx",
-      "sha256": "ec63e8d1da5db3a574d3d8da0f6978bcfb6d10febe38bef442793006aa4dbb52"
+      "sha256": "9b3b98350c5d95dbd677df3a2410b9976c8d00cd8432f599174737e3352c3613"
     },
     {
       "file": "packages/ui-react/src/Button.tsx",
-      "sha256": "d79ed2623bdc8f6a56d85b3ca00e615b85e73527df9716dce0d1ee703c4fdcb3"
+      "sha256": "fa609873810fee06b78b76d0751090b2512336e665a6d2eb13d8736ba73e1672"
     },
     {
       "file": "packages/ui-react/src/CartesianChart.tsx",
@@ -19134,7 +19538,7 @@
     },
     {
       "file": "packages/ui-react/src/content.tsx",
-      "sha256": "6727cd7e8007c6aaff89a7c60de6dd51fd4c87b3b8e5a2ac6db703804088efc3"
+      "sha256": "2ce37cab0dda8c5be12fb8995b3b7826f8fd2b16c75df2f8b9f5a94617701b48"
     },
     {
       "file": "packages/ui-react/src/ContextMenu.tsx",
@@ -19142,7 +19546,7 @@
     },
     {
       "file": "packages/ui-react/src/DataTable.tsx",
-      "sha256": "229a72db01c515d9ead44e06f5461a997535ad9c58a294caf16c0f80f0d675cc"
+      "sha256": "6c360a6d1ec53b0adf6cc59db31f9d1655b1dd9a92fb99a6eed6e1bf79630024"
     },
     {
       "file": "packages/ui-react/src/dialog-context.ts",
@@ -19154,7 +19558,7 @@
     },
     {
       "file": "packages/ui-react/src/EmptyState.tsx",
-      "sha256": "b2fe97fe7c117fa98e880ab860da4549267331a6e68feecf1875c1e6a071951c"
+      "sha256": "025a7e385464cbf9c5b111b3fa3c3fcaf259221f51e8296e82dbf846fd3dca0b"
     },
     {
       "file": "packages/ui-react/src/ExperienceLayout.tsx",
@@ -19162,19 +19566,27 @@
     },
     {
       "file": "packages/ui-react/src/feedback.tsx",
-      "sha256": "0fbf956c8576df875a387434ed0c0f6329332c5026c66ca6e1d82c4e2e36a980"
+      "sha256": "46400d8c18879ae8c2eaabdd7b06ed617503181f7ff6aa573855a922e5208d8d"
+    },
+    {
+      "file": "packages/ui-react/src/FeedbackIcon.tsx",
+      "sha256": "8b7167dcdeae13e6796945c5e3e528b14b4e50c51b237735750e1d2b519b5023"
     },
     {
       "file": "packages/ui-react/src/fields.tsx",
-      "sha256": "b8640472adbc94536a7dcc04bbb6e9dd8ebfcc607d88af13b4e09bb39038ec1e"
+      "sha256": "ad3cf25e03f6bc61c778e44fa67880274483935bef0a2eab06dd6a38c5f90011"
     },
     {
       "file": "packages/ui-react/src/floating.tsx",
       "sha256": "419be62e87813205c008869a33599a434151d9d4d5138aa64cd0b224b1b5f513"
     },
     {
+      "file": "packages/ui-react/src/FloatingPanel.tsx",
+      "sha256": "145eb080979bdde3715b6dcbe5bbc0f4876cdd057b6e1a330ff77fba5f56e237"
+    },
+    {
       "file": "packages/ui-react/src/FloatingWidget.tsx",
-      "sha256": "d0cd23c9984d510d13307e3ad89f2fdd9a15f2d0bb9374cf610e2025b0ad0249"
+      "sha256": "85d369872cb3c5126ad9e7b61a7c06eafa9d8dd3cbd0892f7e259f3302b05811"
     },
     {
       "file": "packages/ui-react/src/FormGrid.tsx",
@@ -19182,11 +19594,11 @@
     },
     {
       "file": "packages/ui-react/src/IconButton.tsx",
-      "sha256": "c068dab73fdf3de652aacef7ec67782e0eccae3da40cc2c034c443181ec4103b"
+      "sha256": "77d0a74f26512061a0d986ff52803452e8f05d37177e439ba3119dc640ce8845"
     },
     {
       "file": "packages/ui-react/src/index.ts",
-      "sha256": "e0fbe5fc0a604213a58c03e46bea0f96ad359670f66637ba78aa3ce103d9cac1"
+      "sha256": "f569d36e0858d25684cb6ac563523b5907f3187355826c618aba1e561e654bcb"
     },
     {
       "file": "packages/ui-react/src/LabPage.tsx",
@@ -19194,7 +19606,11 @@
     },
     {
       "file": "packages/ui-react/src/NavigationIcon.tsx",
-      "sha256": "4a22ce7c8fded86cef8e547851a250a905ffb8ae273ae63250f0299ea696ba56"
+      "sha256": "a968d56f8ed47ac2c3aff79e7eaaf18b0a6c25bd2e16daeb550841d6a230d886"
+    },
+    {
+      "file": "packages/ui-react/src/NotificationBadge.tsx",
+      "sha256": "b3d0c0cc697e111a14ddbf0d180531621cca1435edcbea4e601ea9dad847dce7"
     },
     {
       "file": "packages/ui-react/src/NumberField.tsx",
@@ -19202,11 +19618,11 @@
     },
     {
       "file": "packages/ui-react/src/overlays.tsx",
-      "sha256": "74060273d382699a0de165a86ae6884d17601e9cfffd643138804c1ec3ccb651"
+      "sha256": "54ccfda3fae8995b907840d2077fdf84fe4a0ebb667e3dffd6beae2497a16a23"
     },
     {
       "file": "packages/ui-react/src/Pagination.tsx",
-      "sha256": "383d2c768ce9100b93d39f3cdfdb1923bccf6da51be29592ab323b45185ed2b3"
+      "sha256": "6463b4e9a98c141973b4bec8cc37fdf52a08378472eb52eb14dbf5d0f237f16a"
     },
     {
       "file": "packages/ui-react/src/Progress.tsx",
@@ -19218,7 +19634,7 @@
     },
     {
       "file": "packages/ui-react/src/ScheduleCalendar.tsx",
-      "sha256": "00e8e7f2a9dfc4808009108b2fd608e2edbb047cbbc9d9222b3a9039ba9915ea"
+      "sha256": "d9c937457688da2b84f6dda416c8c35329cdff81cc9921d307133f661b8087f3"
     },
     {
       "file": "packages/ui-react/src/SegmentedControl.tsx",
@@ -19226,15 +19642,15 @@
     },
     {
       "file": "packages/ui-react/src/SelectControl.tsx",
-      "sha256": "5fbe4967e013a07fab6e3f5d0db8914e13b55132b1b57a3ae8709951aed2cbbe"
+      "sha256": "d82d8feae9d920162b059dc7412dee410f307566722b888690afedb42d548557"
     },
     {
       "file": "packages/ui-react/src/selectors.tsx",
-      "sha256": "b5b0adcb7bbe960ce03890c4cccf94c9e62745ae77e82054f2d29f223d98263a"
+      "sha256": "ac8d58fda6dbfbcd9d3d028527ab86fb3bd5f2a5075b7ccf7a7c92d637fe99d0"
     },
     {
       "file": "packages/ui-react/src/Stepper.tsx",
-      "sha256": "9308cf2a385f661d8c007687e62f3a051d908f2d5a33853ca75b048aad308b97"
+      "sha256": "8281213850fea873825609dd71d4f3ce6dfa28ae49de9aa5f66234cee5ec002d"
     },
     {
       "file": "packages/ui-react/src/Surface.tsx",
@@ -19246,7 +19662,15 @@
     },
     {
       "file": "packages/ui-react/src/Table.tsx",
-      "sha256": "5c00c0a002f795a7170a66de37eccb7b5f8278295322adfe1845ad2ada3ac745"
+      "sha256": "994db8866316f5230a182621136e05822a0c111129daba384532c9aa0ee4243c"
+    },
+    {
+      "file": "packages/ui-react/src/TableCell.tsx",
+      "sha256": "f5bd8985e11ec529b11bcd6c6a0942e1d66bf0093359e7102e04a70d35d22e6b"
+    },
+    {
+      "file": "packages/ui-react/src/TableColumnPicker.tsx",
+      "sha256": "8752cab369ec2f76d15bbf05d9fcf89a7590dceb25a1e0b534f5ab8d518766ff"
     },
     {
       "file": "packages/ui-react/src/Tabs.tsx",
@@ -19262,11 +19686,15 @@
     },
     {
       "file": "packages/ui-react/src/TextField.tsx",
-      "sha256": "3283aa385822cbec2687e9934cc1a0cb778e69becbd04e7710628a96ab4a3424"
+      "sha256": "5864e5c9bc2e7400c649adbdd016762e8dc04a44efd0f964861d04c1e99698bb"
+    },
+    {
+      "file": "packages/ui-react/src/useOverlayAction.ts",
+      "sha256": "9ad0ae508ddb46fc5f366fd492f4d53e92c167a16f26a18bba1859dfc533f08b"
     },
     {
       "file": "packages/ui-react/src/useScrollbars.ts",
-      "sha256": "d5ae010e5519ccafdf5a491fd30c1710e4a9c986ea6752514017df4fd0de24a6"
+      "sha256": "ee34f52deb2f6a7647c2bbb085c3b78eabfee43156977b5c0682fefe87d8fa4c"
     },
     {
       "file": "packages/ui-react/src/validation.tsx",
@@ -19277,10 +19705,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "efca7764f0cbfbbbba2d1824efe8ae8f6dc8b8c63db89c5417c4cd1e4996aa7a",
+  "sourceDigest": "e0e9cf0ec893b519b33f9c79fdd4ae3dfa2a74f94d4ec8cb0be2432060d6f047",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.30",
-  "sourceCommit": "b292b7ec7c114ad61b305ae8237c94e3758abcd4",
+  "version": "1.1.0-preview.26-readability.46",
+  "sourceCommit": "dc7e67a0af1283348c5ad2701b5fedfbd7cf0dbe",
   "metadataDigest": "4cf1bcb7cfaea5957af9f7924d5f94f0a37bf2699e27840ff43dd3b779706a76"
 }
