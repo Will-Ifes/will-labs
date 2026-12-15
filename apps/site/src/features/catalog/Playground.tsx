@@ -16,6 +16,7 @@ import {
   Avatar,
   Progress,
   Tag,
+  Table,
   TableColumnPicker,
   Surface,
   SegmentedControl,
@@ -333,13 +334,13 @@ function Sample({
       return (
         <>
           {name === "FloatingLayer" && (
-            <button
-              type="button"
+            <Button
+              variant="outline"
               ref={anchorRef}
               onClick={() => update("open", true)}
             >
               Abrir camada
-            </button>
+            </Button>
           )}
           {name === "FloatingPanel" && !panel ? (
             <Button onClick={() => show(true)}>Abrir painel</Button>
@@ -506,74 +507,66 @@ export default function Playground({ view }: { view: string }) {
               </Button>
             )}
             {visibleProps.length > 0 && (
-              <table
-                className="site-property-table"
-                aria-label="Propriedades do componente"
-              >
-                <thead>
-                  <tr>
-                    <th scope="col">Propriedade</th>
-                    <th scope="col">Obrigatória</th>
-                    <th scope="col">Tipo e detalhes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visibleProps.map((prop) => {
+              <div className="site-property-table">
+                <Table
+                  caption="Propriedades do componente"
+                  columns={["Propriedade", "Obrigatória", "Tipo e detalhes"]}
+                  initialPageSize={props.length}
+                  pageSizes={[props.length]}
+                  rows={visibleProps.map((prop) => {
                     const description = describeProp(prop);
-                    return (
-                      <tr key={prop.name}>
-                        <th scope="row">
-                          <div className="site-property-name">
-                            <code>{prop.name}</code>
-                            <Button
-                              type="button"
-                              variant="text"
-                              size="small"
-                              layout="icon"
-                              aria-label={"Copiar " + prop.name}
-                              title={"Copiar " + prop.name}
-                              onClick={() => void copyName(prop.name)}
-                            >
-                              <svg
-                                viewBox="0 0 20 20"
-                                width="16"
-                                height="16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                                focusable="false"
-                              >
-                                {copyStatus?.copied &&
-                                copyStatus.name === prop.name ? (
-                                  <path d="m4.5 10 3.5 3.5 7.5-7.5" />
-                                ) : (
-                                  <>
-                                    <rect
-                                      x="7"
-                                      y="7"
-                                      width="9.5"
-                                      height="9.5"
-                                      rx="2"
-                                    />
-                                    <path d="M13 4.5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v6.5A1.5 1.5 0 0 0 5 12h.5" />
-                                  </>
-                                )}
-                              </svg>
-                            </Button>
-                          </div>
-                        </th>
-                        <td>
-                          <span
-                            className="site-property-required"
-                            data-required={prop.required}
+                    return {
+                      id: prop.name,
+                      cells: [
+                        <div key="name" className="site-property-name">
+                          <code>{prop.name}</code>
+                          <Button
+                            type="button"
+                            variant="text"
+                            size="small"
+                            layout="icon"
+                            aria-label={"Copiar " + prop.name}
+                            title={"Copiar " + prop.name}
+                            onClick={() => void copyName(prop.name)}
                           >
-                            {prop.required ? "Sim" : "Não"}
-                          </span>
-                        </td>
-                        <td>
+                            <svg
+                              viewBox="0 0 20 20"
+                              width="16"
+                              height="16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              {copyStatus?.copied &&
+                              copyStatus.name === prop.name ? (
+                                <path d="m4.5 10 3.5 3.5 7.5-7.5" />
+                              ) : (
+                                <>
+                                  <rect
+                                    x="7"
+                                    y="7"
+                                    width="9.5"
+                                    height="9.5"
+                                    rx="2"
+                                  />
+                                  <path d="M13 4.5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v6.5A1.5 1.5 0 0 0 5 12h.5" />
+                                </>
+                              )}
+                            </svg>
+                          </Button>
+                        </div>,
+                        <span
+                          key="required"
+                          className="site-property-required"
+                          data-required={prop.required}
+                        >
+                          {prop.required ? "Sim" : "Não"}
+                        </span>,
+                        <div key="details">
                           <code>{prop.type}</code>
                           {description && <p>{description}</p>}
                           {prop.default !== undefined && (
@@ -581,12 +574,12 @@ export default function Playground({ view }: { view: string }) {
                               Valor padrão <code>{String(prop.default)}</code>
                             </small>
                           )}
-                        </td>
-                      </tr>
-                    );
+                        </div>,
+                      ],
+                    };
                   })}
-                </tbody>
-              </table>
+                />
+              </div>
             )}
             <p className="site-property-copy-status" role="status">
               {copyStatus?.copied

@@ -56,33 +56,39 @@
   justify-self: start;
 }
 .site-property-table {
-  width: 100%;
-  table-layout: fixed;
-  border: 1px solid var(--wl-border);
-  border-spacing: 0;
-  border-radius: var(--wl-radius-control);
+  min-inline-size: 0;
+}
+.site-property-table .ui-table {
+  min-inline-size: 0;
   font-size: var(--wl-font-size-sm);
 }
-.site-property-table :is(th, td) {
+.site-property-table .ui-table-pagination {
+  display: none;
+}
+.site-property-table .ui-table :is(th, td) {
   padding: var(--wl-space-2) var(--wl-space-3);
   text-align: start;
   vertical-align: top;
+  white-space: normal;
 }
-.site-property-table thead th {
-  background: var(--wl-muted);
+.site-property-table .ui-table thead th {
+  color: var(--wl-text);
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
   vertical-align: middle;
 }
-.site-property-table th:first-child {
+.site-property-table .wl-react-cell-content,
+.site-property-table
+  .wl-react-cell-content
+  :where(div, strong, small, span, a) {
+  white-space: normal;
+}
+.site-property-table thead th:first-child {
   width: 30%;
 }
-.site-property-table th:nth-child(2) {
+.site-property-table thead th:nth-child(2) {
   width: 8rem;
-}
-.site-property-table tbody :is(th, td) {
-  border-block-start: 1px solid var(--wl-border);
-}
-.site-property-table :is(th, td) + :is(th, td) {
-  border-inline-start: 1px solid var(--wl-border);
 }
 .site-property-name {
   display: flex;
@@ -134,17 +140,17 @@
 }
 
 @container reference (max-width: 31rem) {
-  .site-property-table :is(th, td) {
+  .site-property-table .ui-table :is(th, td) {
     padding-inline: var(--wl-space-1);
   }
-  .site-property-table thead th {
+  .site-property-table .ui-table thead th {
     font-size: var(--wl-font-size-xs);
     overflow-wrap: normal;
   }
-  .site-property-table th:first-child {
+  .site-property-table thead th:first-child {
     width: 36%;
   }
-  .site-property-table th:nth-child(2) {
+  .site-property-table thead th:nth-child(2) {
     width: 5.1rem;
   }
   .site-property-name {

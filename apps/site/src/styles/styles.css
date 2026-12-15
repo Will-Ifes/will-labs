@@ -505,7 +505,7 @@ input {
   white-space: nowrap;
   font-size: 13px;
 }
-.site-theme-trigger {
+.site-theme-trigger.ui-button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -518,7 +518,7 @@ input {
   color: var(--wl-text);
   font-weight: 600;
 }
-.site-theme-trigger:hover {
+.site-theme-trigger.ui-button:hover {
   border-color: var(--wl-accent);
   background: var(--wl-muted);
 }
@@ -555,15 +555,15 @@ input {
   font-weight: var(--wl-font-weight-bold);
   color: var(--wl-text);
 }
-.site-theme-family > button,
-.site-theme-grid > button {
+.site-theme-family > .ui-button,
+.site-theme-grid > .ui-button {
   border: 1px solid transparent;
   border-radius: var(--wl-radius-control);
   background: transparent;
   color: var(--wl-text);
   cursor: pointer;
 }
-.site-theme-family > button {
+.site-theme-family > .ui-button {
   display: grid;
   place-items: center;
   min-block-size: 44px;
@@ -573,7 +573,7 @@ input {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--wl-space-2);
 }
-.site-theme-grid > button {
+.site-theme-grid > .ui-button {
   position: relative;
   display: grid;
   gap: var(--wl-space-2);
@@ -582,12 +582,12 @@ input {
   text-align: start;
   font-size: var(--wl-font-size-xs);
 }
-.site-theme-family > button:hover,
-.site-theme-grid > button:hover,
-.site-theme-grid > button[aria-pressed="true"] {
+.site-theme-family > .ui-button:hover,
+.site-theme-grid > .ui-button:hover,
+.site-theme-grid > .ui-button[aria-pressed="true"] {
   background: var(--wl-muted);
 }
-.site-theme-grid > button[aria-pressed="true"] {
+.site-theme-grid > .ui-button[aria-pressed="true"] {
   border-color: var(--wl-accent);
   font-weight: var(--wl-font-weight-bold);
 }
@@ -612,7 +612,7 @@ input {
   color: var(--wl-accent);
   visibility: hidden;
 }
-.site-theme-grid > button[aria-pressed="true"] .site-theme-check {
+.site-theme-grid > .ui-button[aria-pressed="true"] .site-theme-check {
   visibility: visible;
 }
 .site-mobile-toggle,
@@ -698,7 +698,7 @@ input {
     flex: 1;
     position: static;
   }
-  .site-theme-trigger {
+  .site-theme-trigger.ui-button {
     width: 100%;
     min-width: 0;
   }

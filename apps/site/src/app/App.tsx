@@ -241,7 +241,8 @@ function ThemePicker({
   return (
     <div className="site-theme-picker" ref={root}>
       <span id="site-theme-label">Tema</span>
-      <button
+      <Button
+        variant="text"
         className="site-theme-trigger"
         ref={trigger}
         type="button"
@@ -281,7 +282,7 @@ function ThemePicker({
             fill="none"
           />
         </svg>
-      </button>
+      </Button>
       {open && (
         <div
           className="site-theme-options"
@@ -290,7 +291,8 @@ function ThemePicker({
           aria-label="Escolha um tema"
         >
           <div className="site-theme-family">
-            <button
+            <Button
+              variant="text"
               type="button"
               aria-label="Família anterior"
               onClick={() => step(-1)}
@@ -308,9 +310,10 @@ function ThemePicker({
               >
                 <path d="m10 3-5 5 5 5" />
               </svg>
-            </button>
+            </Button>
             <span role="status">{family.name}</span>
-            <button
+            <Button
+              variant="text"
               type="button"
               aria-label="Próxima família"
               onClick={() => step(1)}
@@ -328,13 +331,14 @@ function ThemePicker({
               >
                 <path d="m6 3 5 5-5 5" />
               </svg>
-            </button>
+            </Button>
           </div>
           <div className="site-theme-grid">
             {family.variants.map((key, variant) => {
               const option = themes[key];
               return (
-                <button
+                <Button
+                  variant="text"
                   type="button"
                   key={key}
                   aria-label={themeNames[key]}
@@ -360,7 +364,7 @@ function ThemePicker({
                   <span className="site-theme-check" aria-hidden="true">
                     ✓
                   </span>
-                </button>
+                </Button>
               );
             })}
           </div>
