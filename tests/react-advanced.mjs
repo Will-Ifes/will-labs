@@ -137,15 +137,18 @@ try {
       0,
     );
     await page.getByRole("combobox", { name: "Participantes" }).click();
-    await page.getByRole("checkbox", { name: /Participante 01/ }).waitFor();
-    await page.getByRole("checkbox", { name: /Participante 12/ }).waitFor();
-    const multiOptions = page.getByRole("group", {
-      name: "Opções disponíveis",
-    });
-    await multiOptions.evaluate((element) => {
-      element.scrollTop = element.scrollHeight;
-    });
-    await page.getByRole("checkbox", { name: /Participante 18/ }).waitFor();
+    const multiOptions = page
+      .getByRole("dialog", { name: "Participantes", exact: true })
+      .getByRole("group", { name: "Opções disponíveis" });
+    await multiOptions
+      .getByRole("checkbox", { name: /Participante 06/ })
+      .waitFor();
+    for (const participant of ["Participante 12", "Participante 18"]) {
+      await multiOptions.evaluate((element) => {
+        element.scrollTop = element.scrollHeight;
+      });
+      await multiOptions.getByRole("checkbox", { name: participant }).waitFor();
+    }
     assert.equal(
       await page.getByRole("button", { name: "Carregar mais" }).count(),
       0,
