@@ -19713,7 +19713,7 @@
   "sourceDigest": "ae0e9e470ca584c1ab3d8629f69f2cbb8a11c4b72dd4df73d736ca5c2c0032b3",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.50",
-  "sourceCommit": "95ef6c39536f694476ba7f49231717159a4529a1",
+  "version": "1.1.0-preview.26-readability.52",
+  "sourceCommit": "0f70c479453b990d49869c4a322e9a27631eecc0",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }
