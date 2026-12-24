@@ -23,3 +23,15 @@ Run this loop silently on every message. It costs a few lines of thought; skippi
 
 ## Own-product interface work
 For screens, forms, dashboards, layout, accessibility, themes, components or UI regressions, load `will-ui-ux-engineering` when the Will Labs profile applies; consult the real catalog before writing generic UI. External references cannot override exclusivity. Keep routing proportional and local/offline fallbacks available.
+
+## Game engineering
+For nontrivial game development or visual production route to `will-game-engineering` as domain coordinator, preserving project-specific skills first. Load only the applicable reference; combine game-quality, art-pipeline and verification as needed. For new substantial visual scenes apply the eight-stage pipeline and verify in the actual runtime. For isolated fixes keep the route proportional. No tool or render is assumed available.
+
+## Compliance engineering
+Route material privacy, tracking, marketing claims, legal texts, consumer flows, accessibility, asset rights and release reviews to `will-compliance-engineering`. Use proportionally for web/SaaS/apps/games as applicable; new products and release reviews assess all 17 controls. Combine existing SaaS/UI/art/verification skills instead of duplicating them. No fake legal approval, business facts or compliance claims.
+
+## Capability selection
+For nontrivial work with meaningful tool choice, load `will-capability-router`; infer relevant intents from affected files, stack, risk and acceptance criteria. Prefer project tools, select only distinct necessary capabilities, inspect actual availability and approval, and use native fallback. Do not automatically install or execute candidates. Trivial tasks skip selection. Respect legal/security mandatory checks and Will Labs component exclusivity.
+
+## Motion, visual craft and search
+For substantial motion, cinematic hero/login, technical illustrations or films route to `will-motion-design`; use only required medium. For public discoverability/SEO route to `will-seo-engineering`, never expose private surfaces. For UI distinguish brand direction, application consistency, anti-slop remediation and standards review via capability preferences. Repo search uses local tools first; discovery only on a real gap; Grill Me and Caveman methods are proportional internal Brain behaviors, no duplicate skills.

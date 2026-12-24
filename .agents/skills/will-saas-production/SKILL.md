@@ -30,3 +30,7 @@ These are defaults, not optional extras: apply them in every change that touches
 - Test the failure paths from step 1: other tenant's id (expect 403/404), missing auth (401), invalid input (400/422), duplicate/concurrent request, upstream timeout.
 - Report which defaults were applied, which do not apply and why, and what remains a production risk (backups not restore-tested, no rate limit on a paid API, LGPD basis undefined, etc.). Do not claim "secure", "production-ready" or "LGPD compliant" without evidence; list what was verified.
 - Challenge the request when needed: if the user asks for something that adds risk or unnecessary complexity (microservices for an MVP, float for money, client-side-only permission), say so with a simpler or safer alternative before implementing.
+
+For material personal-data, consumer, tracking, legal-document or release changes, coordinate with `will-compliance-engineering` for contextual controls and actual evidence; retain existing security and payment requirements.
+
+Use the capability router proportionally for API contract tests, DB integration, CI/IaC, observability and security. Adapt Matt Pocock TDD, Ponytail simplicity and Cloudflare/Trail of Bits review methods; independently validate findings. No production load/scan/deploy by automatic routing.

@@ -46,3 +46,8 @@ Godot 4, Unity (URP/HDRP), Unreal 5 e Three.js/WebGPU. Comparar só com uma fati
 2. Gratuita/local > remota gratuita > paga (paga só com autorização de gasto).
 3. Versão fixada, licença conhecida, telemetria desligada quando possível.
 4. Uma integração nova por vez, testada isoladamente.
+
+## Structured capability catalog (0.7.0)
+See `skills/will-capability-router/references/catalog.json` and `workflows.json` for source URLs, purpose, stack and adoption state. `route.py` proposes relevant capabilities only. Catalog inclusion is not installation or approval. Reference workflows include Hallmark, Ponytail, Impeccable, Matt Pocock, Cloudflare Security Audit, Game Studios; optional candidates include engine editor bridges, AI media, browser profiling and CI/security tools.
+
+See `skills/will-capability-router/references/expanded-routing.md` for design, search, SEO, sound and animation references and twelve internal role aliases. `will-motion-design` and `will-seo-engineering` provide portable methods.

@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "workflows": {
+    "feature": [
+      "engineering-method",
+      "simplification",
+      "library-docs"
+    ],
+    "bug": [
+      "engineering-method",
+      "simplification"
+    ],
+    "architecture": [
+      "engineering-method",
+      "simplification"
+    ],
+    "ui": [
+      "design-direction",
+      "design-critique",
+      "browser-flow",
+      "accessibility"
+    ],
+    "component": [
+      "design-critique",
+      "component-workshop",
+      "accessibility",
+      "browser-flow"
+    ],
+    "react-performance": [
+      "react-performance",
+      "browser-profile",
+      "web-metrics"
+    ],
+    "angular": [
+      "angular-guidance",
+      "library-docs"
+    ],
+    "api": [
+      "api-contract",
+      "api-negative",
+      "integration-db"
+    ],
+    "database": [
+      "db-diagnostics",
+      "orm",
+      "integration-db"
+    ],
+    "security": [
+      "threat-model",
+      "security-review",
+      "sast",
+      "secrets-scan",
+      "dependency-scan"
+    ],
+    "ci": [
+      "ci-lint"
+    ],
+    "infra": [
+      "iac-plan",
+      "iac-scan",
+      "dependency-scan"
+    ],
+    "load": [
+      "load-test",
+      "observability"
+    ],
+    "incident": [
+      "observability",
+      "db-diagnostics"
+    ],
+    "game-design": [
+      "game-design"
+    ],
+    "game-visual": [
+      "modeling",
+      "asset-validation",
+      "engine-editor",
+      "3d-production-method"
+    ],
+    "game-debug": [
+      "engine-editor"
+    ],
+    "game-music": [
+      "music",
+      "media-processing"
+    ],
+    "game-face": [
+      "face-animation",
+      "asset-validation"
+    ],
+    "concept-art": [
+      "concept-art"
+    ],
+    "image-to-3d": [
+      "image-to-3d",
+      "modeling",
+      "asset-validation",
+      "3d-production-method"
+    ],
+    "dotnet": [
+      "dotnet-guidance"
+    ],
+    "nestjs": [
+      "nestjs-guidance"
+    ],
+    "monorepo": [
+      "monorepo"
+    ],
+    "design-source": [
+      "design-source"
+    ],
+    "agent-platform": [
+      "agent-platform-docs"
+    ],
+    "app-design": [
+      "design-direction",
+      "design-critique",
+      "browser-flow",
+      "accessibility"
+    ],
+    "anti-slop": [
+      "design-critique",
+      "browser-flow"
+    ],
+    "design-standards": [
+      "design-critique",
+      "accessibility"
+    ],
+    "motion-ui": [
+      "ui-motion",
+      "browser-flow",
+      "accessibility"
+    ],
+    "cinematic-hero": [
+      "hero-renderer",
+      "modeling",
+      "3d-production-method",
+      "asset-validation",
+      "film-direction",
+      "browser-flow",
+      "accessibility"
+    ],
+    "scene-choreography": [
+      "scene-timeline"
+    ],
+    "technical-illustration": [
+      "technical-illustration"
+    ],
+    "static-art": [
+      "static-art-direction"
+    ],
+    "film": [
+      "film-direction",
+      "video-render",
+      "media-processing"
+    ],
+    "sound-effects": [
+      "sound-effects",
+      "media-processing"
+    ],
+    "vector-motion": [
+      "vector-motion"
+    ],
+    "3d-prototype": [
+      "3d-prototype"
+    ],
+    "seo": [
+      "seo-technical"
+    ],
+    "ai-seo": [
+      "seo-technical",
+      "seo-generative"
+    ],
+    "code-search": [
+      "code-search"
+    ],
+    "structural-search": [
+      "code-search"
+    ],
+    "skill-discovery": [
+      "skill-discovery"
+    ],
+    "brief-refinement": [
+      "engineering-method"
+    ],
+    "context-economy": [
+      "context-economy"
+    ]
+  },
+  "preferences": {
+    "ui": {
+      "design-direction": [
+        "hallmark",
+        "interface-design"
+      ],
+      "design-critique": [
+        "impeccable",
+        "web-design-guidelines",
+        "unslop"
+      ]
+    },
+    "app-design": {
+      "design-direction": [
+        "interface-design",
+        "hallmark"
+      ],
+      "design-critique": [
+        "impeccable",
+        "web-design-guidelines",
+        "unslop"
+      ]
+    },
+    "anti-slop": {
+      "design-critique": [
+        "unslop",
+        "impeccable",
+        "web-design-guidelines"
+      ]
+    },
+    "design-standards": {
+      "design-critique": [
+        "web-design-guidelines",
+        "impeccable",
+        "unslop"
+      ]
+    },
+    "motion-ui": {
+      "ui-motion": [
+        "web-animations",
+        "motion",
+        "gsap"
+      ]
+    },
+    "seo": {
+      "seo-technical": [
+        "google-search-central",
+        "seo-audit"
+      ]
+    },
+    "ai-seo": {
+      "seo-technical": [
+        "google-search-central",
+        "seo-audit"
+      ],
+      "seo-generative": [
+        "google-ai-search",
+        "ai-seo"
+      ]
+    },
+    "code-search": {
+      "code-search": [
+        "local-code-search",
+        "ast-grep",
+        "warpgrep"
+      ]
+    },
+    "structural-search": {
+      "code-search": [
+        "ast-grep",
+        "local-code-search",
+        "warpgrep"
+      ]
+    },
+    "film": {
+      "video-render": [
+        "blender-render",
+        "remotion"
+      ]
+    },
+    "brief-refinement": {
+      "engineering-method": [
+        "matt-pocock",
+        "superpowers"
+      ]
+    }
+  }
+}
