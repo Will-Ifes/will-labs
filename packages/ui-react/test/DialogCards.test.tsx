@@ -66,4 +66,40 @@ describe("DialogCards", () => {
     expect(screen.getByRole("table", { name: "Itens da ordem" })).toBeTruthy();
     expect(screen.queryAllByRole("article")).toHaveLength(0);
   });
+  it("should center the record details when the consumer asks for it", () => {
+    render(
+      <Modal open title="Serviços" onClose={() => {}}>
+        <DataTable
+          label="Itens da ordem"
+          columns={["Serviço", "Situação"]}
+          detailsPlacement="center"
+          rows={rows}
+        />
+      </Modal>,
+    );
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Ver detalhes" })[0]!,
+    );
+    expect(
+      screen
+        .getByRole("dialog", { name: "Detalhes · Itens da ordem" })
+        .getAttribute("data-mobile-placement"),
+    ).toBe("center");
+  });
+  it("should stay attached to the bottom edge unless the consumer centers it", () => {
+    const { rerender } = render(
+      <Modal open title="Serviços" onClose={() => {}}>
+        Conteúdo
+      </Modal>,
+    );
+    const placement = () =>
+      screen.getByRole("dialog").getAttribute("data-mobile-placement");
+    expect(placement()).toBe("sheet");
+    rerender(
+      <Modal open title="Serviços" onClose={() => {}} mobilePlacement="center">
+        Conteúdo
+      </Modal>,
+    );
+    expect(placement()).toBe("center");
+  });
 });

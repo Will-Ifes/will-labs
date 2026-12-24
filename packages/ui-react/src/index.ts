@@ -38,7 +38,12 @@ export { Progress } from "./Progress";
 export { FloatingLayer } from "./floating";
 export { FloatingWidget } from "./FloatingWidget";
 export type { FloatingWidgetProps } from "./FloatingWidget";
-export type { DialogAction, DialogProps, PopoverProps } from "./overlays";
+export type {
+  DialogAction,
+  DialogMobilePlacement,
+  DialogProps,
+  PopoverProps,
+} from "./overlays";
 export type { FileUploadProps } from "./fields";
 export { Modal, Drawer, Popover, Dropdown, Tooltip } from "./overlays";
 export { Select, Multiselect, SEARCH_DEBOUNCE_MS } from "./selectors";

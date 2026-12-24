@@ -1958,6 +1958,14 @@ td:is(.wl-table-actions, .wl-react-actions-column) {
     margin: 0;
     border-radius: var(--wl-radius-control) var(--wl-radius-control) 0 0;
   }
+  .wl-react-dialog.wl-react-dialog[data-mobile-placement="center"] {
+    inset: 0;
+    width: calc(100% - 2 * var(--wl-space-4));
+    height: fit-content;
+    max-height: calc(100dvh - 2 * var(--wl-space-4));
+    margin: auto;
+    border-radius: var(--wl-radius-surface);
+  }
   .wl-react-dialog-layout > footer {
     padding-bottom: max(var(--wl-space-4), env(safe-area-inset-bottom));
   }
@@ -3590,6 +3598,26 @@ a:not([class]):is(:hover, :focus-visible) {
 .wl-react-data-card :is(dt, dd) {
   min-width: 0;
 }
+/* The details button covers the card; a filter would shrink that area while pressed. */
+.wl-react-data-card {
+  position: relative;
+}
+.wl-react-data-card .wl-react-card-open.ui-button {
+  position: static;
+}
+.wl-react-data-card .wl-react-card-open.ui-button:active {
+  filter: none;
+}
+.wl-react-card-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.wl-react-data-card
+  :is(a, button, input, select, textarea, summary):not(.wl-react-card-open) {
+  position: relative;
+  z-index: 1;
+}
 .wl-react-data-scroll tr[data-virtual="true"] {
   height: var(--wl-data-row-height);
 }
@@ -3610,6 +3638,10 @@ a:not([class]):is(:hover, :focus-visible) {
   outline-offset: var(--wl-focus-offset) !important;
 }
 
+.ui-textarea {
+  max-width: 100%;
+  resize: vertical;
+}
 .wl-react-modal[open] {
   display: flex;
   flex-direction: column;

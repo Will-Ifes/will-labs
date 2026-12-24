@@ -34,6 +34,8 @@ export type DialogAction = {
     }
 );
 
+export type DialogMobilePlacement = "sheet" | "center";
+
 export type DialogProps = {
   open: boolean;
   onClose: () => void;
@@ -45,6 +47,8 @@ export type DialogProps = {
   dismissible?: boolean;
   pending?: boolean;
   action?: DialogAction;
+  /** Narrow screens: attached to the bottom edge (default) or centered. */
+  mobilePlacement?: DialogMobilePlacement;
 };
 function DialogBase({
   open,
@@ -58,6 +62,7 @@ function DialogBase({
   dismissible = true,
   pending = false,
   action,
+  mobilePlacement = "sheet",
 }: DialogProps & { drawer: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -125,6 +130,7 @@ function DialogBase({
     <dialog
       ref={ref}
       className={`wl-react-dialog ${drawer ? "wl-react-drawer" : "wl-react-modal"}`}
+      data-mobile-placement={mobilePlacement}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       aria-busy={busy || !dismissible || undefined}

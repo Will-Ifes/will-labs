@@ -12,7 +12,7 @@ import { ActionMenu, type ActionMenuItem } from "./ActionMenu";
 import { SEARCH_DEBOUNCE_MS } from "./selectors";
 import { Button } from "./Button";
 import { TableCell } from "./TableCell";
-import { Drawer } from "./overlays";
+import { Drawer, type DialogMobilePlacement } from "./overlays";
 import {
   isRequiredColumn,
   TableColumnPicker,
@@ -42,6 +42,7 @@ export function DataTable({
   staticColumns = [],
   debounceMs = SEARCH_DEBOUNCE_MS,
   searchSeparator,
+  detailsPlacement,
 }: {
   label: string;
   columns: string[];
@@ -56,6 +57,7 @@ export function DataTable({
   staticColumns?: readonly string[];
   debounceMs?: number;
   searchSeparator?: string;
+  detailsPlacement?: DialogMobilePlacement;
 }) {
   const fields = columns
     .map((name, i) => ({ name, i }))
@@ -264,7 +266,7 @@ export function DataTable({
                 </dl>
                 <button
                   type="button"
-                  className="ui-button ui-button--outline"
+                  className="ui-button ui-button--outline wl-react-card-open"
                   onClick={() => open(row)}
                 >
                   Ver detalhes
@@ -474,6 +476,7 @@ export function DataTable({
         onClose={() => setSelected(null)}
         title={`Detalhes · ${label}`}
         triggerRef={trigger}
+        {...(detailsPlacement ? { mobilePlacement: detailsPlacement } : {})}
         footer={
           selected?.footer || selected?.actions?.length ? (
             <div className="wl-react-detail-actions">
