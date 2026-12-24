@@ -80,5 +80,43 @@ for (const name of selected) {
         });
       });
     });
+
+    describe("DataTable columns", () => {
+      for (const [width, overflow] of [
+        [1500, 0],
+        [900, 0],
+        [600, 260],
+      ]) {
+        it(`should share ${width}px and keep the action column fixed`, async () => {
+          await page.goto(BASE_URL);
+          const layout = await page.evaluate((size) => {
+            const columns = [7.5, 7.5, 10, 9.25, 7.5, 7.25];
+            const area = document.createElement("div");
+            area.className = "wl-react-data-scroll";
+            area.style.cssText = `box-sizing: content-box; width: ${size}px`;
+            area.innerHTML = `<table style="min-inline-size: calc(784px + var(--wl-table-action-width))">
+              <colgroup>${columns.map((rem) => `<col style="width: ${(rem / 49) * 100}%">`).join("")}<col class="wl-react-action-width"></colgroup>
+              <tbody><tr>${"<td>x</td>".repeat(6)}<td class="wl-react-actions-column">x</td></tr></tbody>
+            </table>`;
+            document.body.append(area);
+            const cells = [...area.querySelectorAll("td")].map(
+              (cell) => cell.getBoundingClientRect().width,
+            );
+            return {
+              overflow: area.scrollWidth - area.clientWidth,
+              action: Math.round(cells[6]),
+              ratio: cells[2] / cells[0],
+            };
+          }, width);
+
+          assert.equal(layout.action, 76);
+          assert.ok(Math.abs(layout.ratio - 10 / 7.5) < 0.02, layout.ratio);
+          assert.ok(
+            Math.abs(layout.overflow - overflow) <= 1,
+            String(layout.overflow),
+          );
+        });
+      }
+    });
   });
 }

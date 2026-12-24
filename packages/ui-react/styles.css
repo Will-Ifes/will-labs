@@ -2060,7 +2060,6 @@ td:is(.wl-table-actions, .wl-react-actions-column) {
 .ui-table-frame .ui-table {
   table-layout: fixed;
   inline-size: 100%;
-  --wl-table-column-min: 9rem;
   --wl-table-action-width: calc(
     var(--wl-control-min-height) + 2 * var(--wl-space-4)
   );
