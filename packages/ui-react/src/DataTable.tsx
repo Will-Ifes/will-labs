@@ -28,6 +28,25 @@ export type DataRow = {
   details?: ReactNode;
   footer?: ReactNode;
 };
+const COLUMN_REM = { min: 7.5, max: 11.5, sortAndPadding: 2.9 };
+const letterWidth = (letter: string) =>
+  /[iíjlrtf\s/.,·-]/.test(letter)
+    ? 0.3
+    : /[A-ZÀ-Þmw]/.test(letter)
+      ? 0.8
+      : 0.56;
+// The title sets the width, so sorting or paging never moves the columns.
+const columnWidth = (title: string) => {
+  const text = [...title].reduce(
+    (total, letter) => total + letterWidth(letter),
+    0,
+  );
+  return Math.min(
+    COLUMN_REM.max,
+    Math.max(COLUMN_REM.min, COLUMN_REM.sortAndPadding + text),
+  );
+};
+
 export function DataTable({
   label,
   columns,
@@ -66,6 +85,10 @@ export function DataTable({
         isRequiredColumn(name, i, columnSettings?.required) ||
         !columnSettings?.hidden.includes(name),
     );
+  const totalWidth = fields.reduce(
+    (total, { name }) => total + columnWidth(name),
+    0,
+  );
   const scrollArea = useRef<HTMLDivElement>(null);
   const inDialog = useContext(DialogContentContext);
   const [rowHeight] = useState(() =>
@@ -285,13 +308,18 @@ export function DataTable({
             <table
               aria-label={label}
               style={{
-                minInlineSize: `calc(${fields.length} * var(--wl-table-column-min) + var(--wl-table-action-width))`,
+                minInlineSize: `calc(${totalWidth.toFixed(2)}rem + var(--wl-table-action-width))`,
               }}
               aria-rowcount={loading ? -1 : visible.length + 1}
             >
               <colgroup>
-                {fields.map(({ i }) => (
-                  <col key={i} />
+                {fields.map(({ name, i }) => (
+                  <col
+                    key={i}
+                    style={{
+                      width: `${(columnWidth(name) / totalWidth) * 100}%`,
+                    }}
+                  />
                 ))}
                 <col className="wl-react-action-width" />
               </colgroup>

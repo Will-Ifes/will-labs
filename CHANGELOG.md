@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.57
+
+- `DataTable` define a largura das colunas pelo título, com mínimo de 7,5rem e máximo de 11,5rem, e reparte o espaço livre na mesma proporção. Antes, todas tinham no mínimo 9rem. A variável interna `--wl-table-column-min` deixou de existir.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.56
 
 - `Multiselect` com `loadOptions` volta a buscar a próxima página quando a lista termina de se posicionar. Antes, às vezes parava nas primeiras opções.

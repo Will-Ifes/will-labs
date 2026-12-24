@@ -4,12 +4,14 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Multiselect } from "../src";
 
-let intersect: (entries: { isIntersecting: boolean }[]) => void;
+let intersect: ((entries: { isIntersecting: boolean }[]) => void) | undefined;
 beforeEach(() => {
+  intersect = undefined;
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -20,7 +22,7 @@ beforeEach(() => {
   vi.stubGlobal(
     "IntersectionObserver",
     class {
-      constructor(callback: typeof intersect) {
+      constructor(callback: NonNullable<typeof intersect>) {
         intersect = callback;
       }
       observe() {}
@@ -56,8 +58,9 @@ describe("Multiselect loading", () => {
       );
       fireEvent.click(screen.getByRole("combobox", { name: "Pessoas" }));
       await screen.findByRole("checkbox", { name: "Ana" });
+      await waitFor(() => expect(intersect).toBeDefined());
       await act(async () =>
-        intersect(batch.map((isIntersecting) => ({ isIntersecting }))),
+        intersect!(batch.map((isIntersecting) => ({ isIntersecting }))),
       );
       expect(loadOptions).toHaveBeenCalledTimes(calls);
       expect(screen.queryAllByRole("checkbox", { name: "Bruno" })).toHaveLength(
