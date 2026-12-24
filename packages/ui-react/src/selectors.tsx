@@ -602,8 +602,8 @@ export function Multiselect({
     if (!open || !sentinel || cursor === null || done || busy || loadError)
       return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) void load(cursor, true);
+      (entries) => {
+        if (entries.at(-1)?.isIntersecting) void load(cursor, true);
       },
       { root: sentinel.parentElement, rootMargin: "0px 0px 8px" },
     );

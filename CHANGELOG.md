@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.56
+
+- `Multiselect` com `loadOptions` volta a buscar a próxima página quando a lista termina de se posicionar. Antes, às vezes parava nas primeiras opções.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.55
 
 - Modal e Drawer aceitam `mobilePlacement="center"` para abrir no centro em telas estreitas. O padrão continua preso à borda inferior. No `DataTable`, a opção é `detailsPlacement`.
