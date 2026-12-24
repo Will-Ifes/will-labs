@@ -19669,7 +19669,7 @@
     },
     {
       "file": "packages/ui-react/src/selectors.tsx",
-      "sha256": "ac8d58fda6dbfbcd9d3d028527ab86fb3bd5f2a5075b7ccf7a7c92d637fe99d0"
+      "sha256": "7b9f50d3c9f35c6b75ccff1c183bbe7a5bf088ce504812da75afe73845c1b8b5"
     },
     {
       "file": "packages/ui-react/src/Stepper.tsx",
@@ -19728,10 +19728,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "e556c3784f505403f1977a0ef1bbeb29f35d3e68855694973e6e6b7fbf50b88a",
+  "sourceDigest": "d4f6377437e747a1510169132c19a2b420ada7605c3ac4c4c6d3dacaca8a873b",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.55",
-  "sourceCommit": "3ad512fded646604959458333016bf00a5bbb16a",
+  "version": "1.1.0-preview.26-readability.56",
+  "sourceCommit": "6ebb7ca69789b7a72d913443437d569c18842ca8",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }
