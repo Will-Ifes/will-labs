@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.58
+
+- `SelectControl` obrigatório mostra "Selecione uma opção da lista." ao enviar sem escolha. Antes, o envio parava sem nenhum aviso.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.57
 
 - `DataTable` define a largura das colunas pelo título, com mínimo de 7,5rem e máximo de 11,5rem, e reparte o espaço livre na mesma proporção. Antes, todas tinham no mínimo 9rem. A variável interna `--wl-table-column-min` deixou de existir.

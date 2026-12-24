@@ -1865,6 +1865,9 @@ td:is(.wl-table-actions, .wl-react-actions-column) {
   padding-inline: var(--wl-space-4);
   gap: var(--wl-space-4);
 }
+.wl-react-select-trigger.ui-button[aria-invalid="true"] {
+  border-color: var(--wl-danger);
+}
 .ui-tag {
   display: inline-flex;
   gap: var(--wl-space-2);

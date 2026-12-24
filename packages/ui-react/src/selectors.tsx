@@ -23,6 +23,7 @@ function cancelPendingLoad(pending: RefObject<PendingLoad | null>) {
   pending.current.controller.abort();
   pending.current = null;
 }
+export const MISSING_OPTION = "Selecione uma opção da lista.";
 const EMPTY_MULTI_OPTIONS: MultiOption[] = [];
 
 export type SelectOption = {
@@ -135,7 +136,7 @@ export function Select({
   useLayoutEffect(() => {
     if (!inline) return;
     inlineInput.current?.setCustomValidity(
-      required && !value ? "Selecione uma opção da lista." : "",
+      required && !value ? MISSING_OPTION : "",
     );
   }, [inline, required, value]);
   useEffect(() => {
