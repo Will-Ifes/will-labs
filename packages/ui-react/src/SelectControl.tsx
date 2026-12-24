@@ -7,7 +7,7 @@ import {
   type ReactNode,
   type SelectHTMLAttributes,
 } from "react";
-import { Select } from "./selectors";
+import { MISSING_OPTION, Select } from "./selectors";
 
 export function SelectControl({
   children,
@@ -24,6 +24,7 @@ export function SelectControl({
   clearable?: boolean;
 }) {
   const [internal, setInternal] = useState(String(defaultValue ?? ""));
+  const [missing, setMissing] = useState(false);
   const native = useRef<HTMLSelectElement>(null);
   const options: {
     value: string;
@@ -73,6 +74,7 @@ export function SelectControl({
         aria-hidden="true"
         onInvalid={(event) => {
           event.preventDefault();
+          setMissing(true);
           event.currentTarget.parentElement
             ?.querySelector<HTMLElement>("input[role=combobox],button")
             ?.focus();
@@ -88,6 +90,7 @@ export function SelectControl({
         options={options}
         value={current}
         disabled={props.disabled ?? false}
+        error={missing && !current ? MISSING_OPTION : undefined}
         onChange={(next) => {
           setInternal(next);
           if (native.current) {
