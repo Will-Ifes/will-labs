@@ -19623,7 +19623,7 @@
     },
     {
       "file": "packages/ui-react/src/overlays.tsx",
-      "sha256": "54ccfda3fae8995b907840d2077fdf84fe4a0ebb667e3dffd6beae2497a16a23"
+      "sha256": "d1ced81c3cc280b742cc1d3bc75e4fa809356376b28add4e42473f298a63b58e"
     },
     {
       "file": "packages/ui-react/src/Pagination.tsx",
@@ -19710,10 +19710,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "0c00fa6bf1c3c527e6fa7633cd979563e06b592a9eed27b815504eab4fa3db31",
+  "sourceDigest": "301f8affcc443e39b88f6da7c46b961ef304aa6bcb0b70a6a6437a9a0fd2a02d",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.53",
-  "sourceCommit": "e82dfded75e58b1ca2fc3ea6683cb213e45a7ff9",
+  "version": "1.1.0-preview.26-readability.54",
+  "sourceCommit": "349c90a4095805e912ca67fef3aa3ecf0bcb1752",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }
