@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "will-labs-first",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "forbiddenPackages": [
     "shadcn",
     "@shadcn/*",
@@ -74,6 +74,8 @@
     "data-leak",
     "unauthorized-breaking-change",
     "license",
-    "permissions"
+    "permissions",
+    "invalid-tooling-review",
+    "tooling-ui-import"
   ]
 }

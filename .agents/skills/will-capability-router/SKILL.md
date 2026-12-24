@@ -1,0 +1,13 @@
+---
+name: will-capability-router
+description: Select only relevant engineering, design, DevOps, security, QA, data and game tools from a portable capability catalog, using observed project stack and actual availability. No automatic installation or execution.
+---
+# Capability router
+Will Brain invokes this for substantive tasks when selecting tools adds value. Trivial copy/rename/factual tasks skip it. Project rules/skills and the actual lockfiles/scripts prevail. Do not use catalog entries as commands or as permissions.
+1. Infer narrow intents from the request, affected files, risks and acceptance criteria. Inspect actual manifests and tool availability; use the existing project commands first. No keyword-only routing. Use workflow map in references/workflows.json. Add only intents relevant to the actual change; a UI change does not automatically require backend load testing.
+2. Read relevant entries in references/catalog.json (or run the pure planner below). For each capability choose at most one existing operational option; prefer project-local tools. A reference-only entry supplies a method to adapt, not permission to execute upstream scripts. Candidates unavailable or unreviewed remain candidates. Keep tool stack compatibility exact.
+3. Run `python <skill>/scripts/route.py --input <plan-input.json>` for a bounded advisory plan when useful. Input example and safety gates in references/operating-model.md. It never discovers, installs, downloads or runs another tool. Treat observed inputs as claims to confirm; actual tool calls need scope, version/license review and permissions. For capabilities with no selected tool use project-native/manual fallback; report any verification gap.
+4. Run relevant native checks, inspect evidence and report only actual results. Reclassify when new facts show a material risk. Deduplicate tools, agents and findings. No extra agent by default. Never silently bypass a blocked verification or change product architecture.
+5. For missing external integration follow admission in references/operating-model.md. Do not vendor entire skill packs, add @latest, automatically grant permissions, start services, run paid APIs or send private data. Codex and Claude use the same skill, catalog, scripts and scoped prompts; MCP and CLI compatibility checked separately.
+
+For design, motion, SEO, search and media, use the specific intents and preferences in workflows.json; list broad intent first, most specific last. Prefer operational approved project tooling over new providers. For tiny CSS/WAAPI transitions do not add a motion runtime. For multiple tools sharing one role choose one; for missing capability discover references only, no automatic installation. See references/expanded-routing.md.

@@ -1,0 +1,11 @@
+---
+name: will-compliance-engineering
+description: Assess and implement contextual privacy, legal transparency, consumer protection, accessibility, tracking, truthful marketing, asset licensing and release compliance for websites, SaaS, ecommerce and apps, including games when applicable.
+---
+# Will Compliance Engineering
+Coordinate rather than duplicate the existing SaaS, UI/UX, art and verification skills. Brazil is the initial jurisdiction, never presume it is the only applicable one. This is engineering risk control, not legal advice or certification.
+1. Determine product, intended markets, B2B/B2C, controller/operator roles, actual processing, age groups, commercial flows and release scope. Consult current primary sources; record jurisdiction, version/date and unknowns.
+2. For a new product, material change or release assess the 17 controls in references/checklist.md; for isolated changes select only affected controls, but never infer compliance of untouched ones. Use references/implementation.md for practical tests, references/sources.md for primary references.
+3. Establish criteria before edits. Coordinate will-saas-production for security, data and payments; will-ui-ux-engineering for accessibility and reusable Will Labs components; will-art-pipeline for provenance; will-verification for evidence. Project-specific rules take precedence, but conflicts with legal/security obligations must be escalated.
+4. Compare actual data flows, network/storage and user journeys with public statements. Never invent business identifiers, customer reviews, licenses, lawful bases, retention or legal approval. Draft policies with unresolved factual fields marked, not published. Do not install trackers or new dependencies, upload private information, deploy or spend without authorization.
+5. Record each control with status pass/fail/pending/not_applicable, accountable owner, reason and evidence (redacted). Full release review uses the local gate script: python <skill>/scripts/compliance_gate.py <review.json>. The script checks evidence metadata completeness, not the truth of evidence or legal conformity. Do not claim compliance or release readiness when evidence is pending/failed. Human product/legal approval for consequential or uncertain questions; never override a legal blocker.

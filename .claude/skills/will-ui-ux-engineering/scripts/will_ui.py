@@ -10,12 +10,14 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
 POLICY = json.loads((HERE.parent / 'references/policy.json').read_text(encoding='utf-8'))
+DEPENDENCY_REVIEW = runpy.run_path(str(HERE / 'dependency_review.py'))
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
@@ -59,7 +61,7 @@ def ast(root, files, config, mode='audit', entry=None, typescript=None):
     executable = shutil.which('node')
     if not executable:
         raise ValueError('Node and the project TypeScript parser are required; audit is blocked, not passed.')
-    payload = dict(root=str(root), mode=mode, files=files, policy=POLICY, libraryRoots=config.get('libraryRoots', []), entry=entry, typescript=typescript or os.environ.get('WILL_UI_TYPESCRIPT'))
+    payload = dict(root=str(root), mode=mode, files=files, policy=POLICY, libraryRoots=config.get('libraryRoots', []), toolingImports=config.get('toolingImports', []), entry=entry, typescript=typescript or os.environ.get('WILL_UI_TYPESCRIPT'))
     result = subprocess.run([executable, str(HERE / 'ui_ast.mjs')], input=json.dumps(payload), capture_output=True, text=True, encoding='utf-8', timeout=120)
     if result.returncode:
         raise ValueError('AST parser unavailable or failed: ' + result.stderr[-1500:])
@@ -90,6 +92,11 @@ def audit(root, config, typescript=None):
         if not any(path.is_file() and read_json(path).get('name') in ('@will-labs/ui-react', '@will-labs/ui', '@will-labs/tokens') for path in manifests):
             raise ValueError('Library internals exemption requires an actual Will Labs package: ' + prefix)
     sources = [name for name in files if Path(name).suffix in ('.tsx', '.jsx', '.ts', '.js') and any(name.startswith(prefix.rstrip('/') + '/') for prefix in config.get('sourceRoots', ['src', 'apps', 'libs']))]
+    config = dict(config)
+    try:
+        config['toolingImports'] = DEPENDENCY_REVIEW['import_boundary'](root, config, [read_json(local(root, name)) for name in files if Path(name).name == 'package.json'])
+    except (ValueError, KeyError, TypeError, OSError):
+        config['toolingImports'] = []
     parsed = ast(root, sources, config, typescript=typescript or os.environ.get('WILL_UI_TYPESCRIPT')) if sources else dict(findings=[], templates=[])
     findings.extend(parsed['findings'])
     for template in parsed['templates']:
@@ -127,6 +134,8 @@ def audit(root, config, typescript=None):
                         target = package_name(next(value for value in match.groups() if value).split('(')[0])
                         if forbidden(target):
                             findings.append(issue(name, number, 'forbidden-transitive', target))
+    findings, tooling, invalid_reviews = DEPENDENCY_REVIEW['classify'](root, config, findings, source_digest(root, config), forbidden)
+    findings.extend(issue(name, 1, 'invalid-tooling-review', message) for name, message in invalid_reviews)
     baseline_path = config.get('baseline')
     baseline = read_json(local(root, baseline_path)) if baseline_path and local(root, baseline_path).exists() else {'findings': []}
     counts = Counter(item['fingerprint'] for item in baseline.get('findings', []))
@@ -136,7 +145,7 @@ def audit(root, config, typescript=None):
             counts[item['fingerprint']] -= 1
         item['owner'] = 'Will Labs' if item['rule'] == 'native-control' else 'consumer architecture'
         item['severity'] = 'high'
-    return dict(schema=1, policy=POLICY['id'], conformant=not findings, status='fail' if any(item['classification'] == 'introduced' for item in findings) else ('migration' if findings else 'pass'), findings=findings, analyzedSources=len(sources), limitations=['AST scan does not certify originality, accessibility, visual quality or all computed imports. Dynamic unresolved imports require review.'])
+    return dict(schema=1, policy=POLICY['id'], conformant=not findings, status='fail' if any(item['classification'] == 'introduced' for item in findings) else ('migration' if findings else 'pass'), findings=findings, reviewedTooling=tooling, blockingCount=len(findings), reviewedToolingCount=len(tooling), analyzedSources=len(sources), limitations=['AST scan does not certify originality, accessibility, visual quality or all computed imports. Dynamic unresolved imports require review.', 'Tooling reviews classify exact lock records; they never permit tooling or UI-kit imports in the product.'])
 
 
 def catalog(root, name=None, typescript=None):
@@ -282,7 +291,7 @@ def doctor(root, config, typescript=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('audit', 'catalog', 'gate', 'doctor', 'plan', 'reference'))
+    parser.add_argument('command', choices=('audit', 'catalog', 'gate', 'doctor', 'plan', 'reference', 'provenance'))
     parser.add_argument('root', type=Path)
     parser.add_argument('--typescript', help='Explicit project TypeScript module for isolated fixture tests')
     parser.add_argument('--name')
@@ -298,7 +307,9 @@ def main():
     config_path = root / '.will-labs/ui.json'
     config = read_json(config_path) if config_path.exists() else {}
     try:
-        if args.command == 'reference':
+        if args.command == 'provenance':
+            result = dict(schema=1, sourceDigest=source_digest(root, config), lockSha256=DEPENDENCY_REVIEW['file_hash'](local(root, 'pnpm-lock.yaml')))
+        elif args.command == 'reference':
             result=reference(args.provider,args.query)
         elif args.command == 'catalog':
             result = catalog(root, args.name, args.typescript)
@@ -315,6 +326,7 @@ def main():
                 parser.error('gate requires --evidence')
             result = gate(root, read_json(args.evidence))
             architecture = audit(root, config, args.typescript)
+            result['architecture'] = architecture
             if architecture['findings']:
                 result.update(status='blocked', architecture=architecture)
         elif args.command == 'doctor':

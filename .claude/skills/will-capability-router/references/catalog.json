@@ -1,0 +1,754 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "game-studios",
+      "capability": "game-design",
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Map art bible, game design docs, playtest and studio roles to existing Game Engineering; no wholesale agent import.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "unrealclaude",
+      "capability": "engine-editor",
+      "url": "https://github.com/Natfii/UnrealClaude",
+      "kind": "optional",
+      "requires": [
+        "unreal"
+      ],
+      "notes": "UE editor/CLI bridge; Codex use only if compatible MCP bridge verified, else Unreal editor Python/C++ automation.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "godot-mcp",
+      "capability": "engine-editor",
+      "url": "https://github.com/Coding-Solo/godot-mcp",
+      "kind": "optional",
+      "requires": [
+        "godot"
+      ],
+      "notes": "Editor run/debug; fallback Godot CLI/headless; restrict to sandbox project.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "three-runtime",
+      "capability": "engine-editor",
+      "url": "https://threejs.org/docs/",
+      "kind": "project",
+      "requires": [
+        "threejs"
+      ],
+      "notes": "Existing project runtime and tests; no engine migration.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "ace-step",
+      "capability": "music",
+      "url": "https://github.com/ace-step/ACE-Step-1.5",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Local music generation; verify model license, GPU, offload, output rights.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "audio2face",
+      "capability": "face-animation",
+      "url": "https://github.com/NVIDIA/Audio2Face-3D",
+      "kind": "optional",
+      "requires": [
+        "3d"
+      ],
+      "notes": "Audio-driven facial animation; verify SDK/model licenses, VRAM, rig mapping and offline export.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "blender",
+      "capability": "modeling",
+      "url": "https://www.blender.org/",
+      "kind": "project",
+      "requires": [
+        "3d"
+      ],
+      "notes": "Blender MCP if already operational, otherwise bpy/headless; work on copy.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "gltf-transform",
+      "capability": "asset-validation",
+      "url": "https://gltf-transform.dev/",
+      "kind": "project",
+      "requires": [
+        "gltf"
+      ],
+      "notes": "Existing export optimization and glTF Validator; preserve appearance.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "ffmpeg",
+      "capability": "media-processing",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Audio normalization, conversion, loop analysis; check build codecs/license.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "comfyui",
+      "capability": "concept-art",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Local concept generation; audit custom nodes and weights.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "triposr",
+      "capability": "image-to-3d",
+      "url": "https://github.com/VAST-AI-Research/TripoSR",
+      "kind": "optional",
+      "requires": [
+        "3d"
+      ],
+      "notes": "Candidate geometry only; refine topology and validate license/VRAM.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "hallmark",
+      "capability": "design-direction",
+      "url": "https://github.com/Nutlope/hallmark",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Reference-led identity, composition, typography; Will Labs components only, no external image generation by default. Brand/marketing direction rather than routine dashboard consistency.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "impeccable",
+      "capability": "design-critique",
+      "url": "https://github.com/pbakaus/impeccable",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Use existing offline rubric adapter first; critique/audit/polish; never provision UI.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "ponytail",
+      "capability": "simplification",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Prefer reuse and simplest sufficient solution; do not delete features/tests for brevity.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "matt-pocock",
+      "capability": "engineering-method",
+      "url": "https://github.com/mattpocock/skills",
+      "kind": "reference",
+      "requires": [],
+      "notes": "TDD, reproducer, module boundaries and review against spec. Includes Grill Me: ask only consequential unresolved questions; no endless interview.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "superpowers",
+      "capability": "engineering-method",
+      "url": "https://github.com/obra/superpowers",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Alternative structured debugging/TDD; avoid running two overlapping workflows. Community companion: https://github.com/obra/superpowers-skills; do not install both packs.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "cloudflare-security",
+      "capability": "security-review",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Phased threat review, verify findings independently, structured output.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "trailofbits",
+      "capability": "security-review",
+      "url": "https://github.com/trailofbits/skills",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Differential audit and static analysis; prioritize risk-specific rules.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "vercel-react",
+      "capability": "react-performance",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "kind": "reference",
+      "requires": [
+        "react"
+      ],
+      "notes": "React/Next data fetching, bundles, render and waterfall review; check installed versions.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "angular-cli-mcp",
+      "capability": "angular-guidance",
+      "url": "https://angular.dev/ai/mcp",
+      "kind": "optional",
+      "requires": [
+        "angular"
+      ],
+      "notes": "Angular version-aware guidance, CLI tools if supported; local docs fallback.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "context7",
+      "capability": "library-docs",
+      "url": "https://github.com/upstash/context7",
+      "kind": "project",
+      "requires": [],
+      "notes": "Version-specific docs, no private payload.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "playwright",
+      "capability": "browser-flow",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "kind": "project",
+      "requires": [
+        "web"
+      ],
+      "notes": "Use existing isolated browser or project Playwright tests.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "chrome-devtools",
+      "capability": "browser-profile",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Runtime/network/trace diagnostics; telemetry review, isolated browser.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "lighthouse",
+      "capability": "web-metrics",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Lab audit, not field performance; matched settings.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "axe-core",
+      "capability": "accessibility",
+      "url": "https://github.com/dequelabs/axe-core",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Automated accessibility plus manual keyboard/screen reader.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "storybook",
+      "capability": "component-workshop",
+      "url": "https://github.com/storybookjs/storybook",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Isolated Will Labs component development/test only; no product UI dependency exemption.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "spectral",
+      "capability": "api-contract",
+      "url": "https://github.com/stoplightio/spectral",
+      "kind": "optional",
+      "requires": [
+        "openapi"
+      ],
+      "notes": "Lint OpenAPI/AsyncAPI specs.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "schemathesis",
+      "capability": "api-negative",
+      "url": "https://github.com/schemathesis/schemathesis",
+      "kind": "optional",
+      "requires": [
+        "openapi"
+      ],
+      "notes": "Schema-based tests only against isolated authorized environments.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "testcontainers",
+      "capability": "integration-db",
+      "url": "https://github.com/testcontainers/testcontainers-node",
+      "kind": "optional",
+      "requires": [
+        "docker"
+      ],
+      "notes": "Disposable real dependencies; no production credentials; language-appropriate implementation.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "k6",
+      "capability": "load-test",
+      "url": "https://github.com/grafana/k6",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Bounded test on authorized staging/local only; explicit resource ceiling.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "semgrep",
+      "capability": "sast",
+      "url": "https://github.com/semgrep/semgrep",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Local approved rules, telemetry off when supported, independently validate findings.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "gitleaks",
+      "capability": "secrets-scan",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Redact findings; rotate exposed secrets via owner, no automatic remote action.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "trivy",
+      "capability": "dependency-scan",
+      "url": "https://github.com/aquasecurity/trivy",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Filesystem/image/SBOM checks; verify scanner DB provenance and freshness.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "checkov",
+      "capability": "iac-scan",
+      "url": "https://github.com/bridgecrewio/checkov",
+      "kind": "optional",
+      "requires": [
+        "iac"
+      ],
+      "notes": "Local IaC checks; do not send plans externally.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "opentofu",
+      "capability": "iac-plan",
+      "url": "https://github.com/opentofu/opentofu",
+      "kind": "optional",
+      "requires": [
+        "opentofu"
+      ],
+      "notes": "Format/validate/plan with approved nonproduction access; never apply automatically.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "actionlint",
+      "capability": "ci-lint",
+      "url": "https://github.com/rhysd/actionlint",
+      "kind": "optional",
+      "requires": [
+        "github-actions"
+      ],
+      "notes": "Static workflow syntax and shell checks.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "otel",
+      "capability": "observability",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Trace/metric/log correlation; sampling, redaction, cost, no external export by default.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "postgres-docs",
+      "capability": "db-diagnostics",
+      "url": "https://www.postgresql.org/docs/",
+      "kind": "reference",
+      "requires": [
+        "postgres"
+      ],
+      "notes": "EXPLAIN on safe environment, indexes, lock and migration analysis; no prod writes.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "owasp",
+      "capability": "threat-model",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Threat modeling and authorization negative cases.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "openai-docs",
+      "capability": "agent-platform-docs",
+      "url": "https://developers.openai.com/plugins/build/skills",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Codex skills/MCP portable conventions; use official documentation when needed.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "anthropic-docs",
+      "capability": "agent-platform-docs",
+      "url": "https://code.claude.com/docs/en/skills",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Claude skills; keep portable common instructions.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "dotnet-docs",
+      "capability": "dotnet-guidance",
+      "url": "https://learn.microsoft.com/dotnet/",
+      "kind": "reference",
+      "requires": [
+        "dotnet"
+      ],
+      "notes": "Native dotnet build/test/analyzers; EF concurrency, migrations and API contracts.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "nestjs-docs",
+      "capability": "nestjs-guidance",
+      "url": "https://docs.nestjs.com/",
+      "kind": "reference",
+      "requires": [
+        "nestjs"
+      ],
+      "notes": "Modules, validation, guards and e2e using installed version.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "nx-docs",
+      "capability": "monorepo",
+      "url": "https://nx.dev/",
+      "kind": "reference",
+      "requires": [
+        "nx"
+      ],
+      "notes": "Affected tasks, boundaries, cache correctness; inspect graph.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "prisma-docs",
+      "capability": "orm",
+      "url": "https://www.prisma.io/docs",
+      "kind": "reference",
+      "requires": [
+        "prisma"
+      ],
+      "notes": "Transactions, migrations, relation queries and generated types.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "figma",
+      "capability": "design-source",
+      "url": "https://developers.figma.com/docs/figma-mcp-server/",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Read approved existing design/source, map to Will Labs contracts; remote permission required.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "interface-design",
+      "capability": "design-direction",
+      "url": "https://github.com/Dammyjay93/interface-design",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Application UI, design memory and consistency; use Will Labs tokens and existing decisions, no parallel system.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "unslop",
+      "capability": "design-critique",
+      "url": "https://github.com/heydamir/unslop",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Redesign generic-looking UI; use only when visual identity is the problem, no external component imports.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "web-design-guidelines",
+      "capability": "design-critique",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Standards-oriented review; prefer existing pinned Vercel adapter.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "canvas-design",
+      "capability": "static-art-direction",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Static poster, PDF and image composition; not an interactive UI or 3D renderer.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "agent-browser",
+      "capability": "browser-flow",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Alternative CLI for browser actions if approved and operational; no redundant run with Playwright.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "warpgrep",
+      "capability": "code-search",
+      "url": "https://www.morphllm.com/products/warpgrep",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Remote semantic code search; only after explicit data/cost approval and if local search is insufficient.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "local-code-search",
+      "capability": "code-search",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "kind": "project",
+      "requires": [],
+      "notes": "Use git grep, rg, language symbols and existing explorer first; narrow queries and return file:line.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "find-skills",
+      "capability": "skill-discovery",
+      "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Discovery only when catalog lacks a required capability; never install automatically.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "caveman",
+      "capability": "context-economy",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Concise internal summaries and bounded tool output; no proxy, session modification or loss of safety details.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "seo-audit",
+      "capability": "seo-technical",
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Public-page crawlability, indexability, metadata, canonical, sitemap and measured web vitals.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "ai-seo",
+      "capability": "seo-generative",
+      "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Evidence-based content discoverability; never promise citations/rank or invent special markup.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "google-search-central",
+      "capability": "seo-technical",
+      "url": "https://developers.google.com/search/docs",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Primary search requirements; prefer over third-party advice for eligibility and index controls.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "google-ai-search",
+      "capability": "seo-generative",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "Primary Google guidance; no special AI schema required; follow actual crawler policies.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "anatomy",
+      "capability": "technical-illustration",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Isometric SVG/optional WebGL explanatory diagrams and exploded illustrations; not a substitute for accurate physical models.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "lemo-opuscar",
+      "capability": "film-direction",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "kind": "reference",
+      "requires": [],
+      "notes": "Code-authored film styles, storyboard and treatment; no upstream automatic scripts; offline video pipeline.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "blender-skills",
+      "capability": "3d-production-method",
+      "url": "https://github.com/arjun988/blender-skills",
+      "kind": "reference",
+      "requires": [
+        "3d"
+      ],
+      "notes": "Select only hard-surface, UV, materials, lighting, animation, optimization, export and QA references relevant to the slice.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "earshot",
+      "capability": "sound-effects",
+      "url": "https://github.com/Leonxlnx/earshot",
+      "kind": "optional",
+      "requires": [],
+      "notes": "CPU procedural sound effects; inspect actual waveform/listen, loop, loudness, output rights; not music generation or speech.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "web-animations",
+      "capability": "ui-motion",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API",
+      "kind": "reference",
+      "requires": [
+        "web"
+      ],
+      "notes": "CSS/WAAPI first for simple UI transitions; no dependency.",
+      "adoption": "reference-only"
+    },
+    {
+      "id": "motion",
+      "capability": "ui-motion",
+      "url": "https://motion.dev/",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Approved runtime for layout/gesture transitions; generic UI wrappers owned by Will Labs.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "gsap",
+      "capability": "ui-motion",
+      "url": "https://gsap.com/",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Complex timeline choreography; choose instead of overlapping Motion unless distinct requirement justifies both.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "three-hero",
+      "capability": "hero-renderer",
+      "url": "https://threejs.org/",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Interactive GLB rendering, animation mixer, lazy loading and disposal; not a component kit.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "theatre",
+      "capability": "scene-timeline",
+      "url": "https://www.theatrejs.com/",
+      "kind": "optional",
+      "requires": [
+        "web",
+        "3d"
+      ],
+      "notes": "Complex cinematic keyframe authoring; baked glTF tracks or native timeline first.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "rive",
+      "capability": "vector-motion",
+      "url": "https://rive.app/",
+      "kind": "optional",
+      "requires": [
+        "web"
+      ],
+      "notes": "Interactive vector/state-machine animation; audit editor/export/runtime licensing and privacy.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "spline",
+      "capability": "3d-prototype",
+      "url": "https://spline.design/",
+      "kind": "optional",
+      "requires": [
+        "web",
+        "3d"
+      ],
+      "notes": "Optional remote 3D prototyping; check export and hosting terms, no private assets without approval.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "remotion",
+      "capability": "video-render",
+      "url": "https://www.remotion.dev/",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Programmatic video rendering if approved; check commercial license and render costs.",
+      "adoption": "candidate-only"
+    },
+    {
+      "id": "blender-render",
+      "capability": "video-render",
+      "url": "https://docs.blender.org/manual/en/latest/render/",
+      "kind": "project",
+      "requires": [
+        "3d"
+      ],
+      "notes": "Render local 3D cinematic clip with existing Blender, then encode with approved FFmpeg.",
+      "adoption": "verify-existing"
+    },
+    {
+      "id": "ast-grep",
+      "capability": "code-search",
+      "url": "https://ast-grep.github.io/",
+      "kind": "optional",
+      "requires": [],
+      "notes": "Local structural search when textual grep is inadequate; no automatic edits.",
+      "adoption": "candidate-only"
+    }
+  ]
+}

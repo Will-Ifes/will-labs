@@ -29,6 +29,7 @@ for(const relative of input.files ?? []) {
  const library=(input.libraryRoots??[]).some(prefix => relative===prefix || relative.startsWith(prefix+'/'));
  const finding=(node,rule,subject)=>findings.push({file:relative,line:source.getLineAndCharacterOfPosition(node.getStart(source)).line+1,rule,subject,fingerprint:hash(relative+'\0'+rule+'\0'+node.getText(source).replace(/\s+/g,' '))});
  const checkImport=(node,name)=>{
+  if((input.toolingImports ?? []).some(pkg => name === pkg || name.startsWith(pkg + '/'))) finding(node,'tooling-ui-import',name);
   if(forbidden(name)) finding(node,'forbidden-import',name);
   const own = name.match(/^(@will-labs\/(?:ui-react|ui|tokens))(?:\/(.*))?$/);
   if(own) {
