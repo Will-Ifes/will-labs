@@ -162,7 +162,7 @@ function DialogBase({
           <footer>
             {footer}
             {action?.cancelLabel && (
-              <Button onClick={close} disabled={!canDismiss}>
+              <Button variant="outline" onClick={close} disabled={!canDismiss}>
                 {action.cancelLabel}
               </Button>
             )}

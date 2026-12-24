@@ -46,6 +46,35 @@ afterEach(cleanup);
 afterAll(() => vi.unstubAllGlobals());
 
 describe("Overlay actions", () => {
+  it("should keep cancel visually distinct from the main action in modals and drawers", () => {
+    for (const Overlay of [Modal, Drawer]) {
+      for (const variant of ["primary", "danger"] as const) {
+        render(
+          <Overlay
+            open
+            title="Edit"
+            onClose={() => undefined}
+            action={{
+              label: "Save",
+              variant,
+              cancelLabel: "Back",
+              onAction: () => undefined,
+            }}
+          >
+            Content
+          </Overlay>,
+        );
+        expect(screen.getByRole("button", { name: "Back" }).className).toBe(
+          "ui-button ui-button--outline ui-button--medium",
+        );
+        expect(
+          screen.getByRole("button", { name: "Save" }).className,
+        ).toContain(`ui-button--${variant}`);
+        cleanup();
+      }
+    }
+  });
+
   it("should keep a form modal pending through rejection and close only after a successful retry", async () => {
     const first = deferred();
     const retry = deferred();
