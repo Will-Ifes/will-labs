@@ -1,5 +1,11 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.55
+
+- Modal e Drawer aceitam `mobilePlacement="center"` para abrir no centro em telas estreitas. O padrão continua preso à borda inferior. No `DataTable`, a opção é `detailsPlacement`.
+- No celular, tocar no cartão da tabela abre os detalhes, como a linha já fazia no computador. Links e botões internos mantêm a própria ação.
+- `TextareaField` só pode ser redimensionado na vertical.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.54
 
 - Modal e Drawer mostram o botão de cancelar com contorno, distinto da ação principal.

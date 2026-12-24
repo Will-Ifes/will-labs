@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
   Button,
+  Checkbox,
   ContextMenu,
   Drawer,
   Dropdown,
@@ -140,6 +141,7 @@ function TooltipView() {
 }
 function ModalView() {
   const [open, setOpen] = useState(false),
+    [centered, setCentered] = useState(false),
     [status, setStatus] = useState(""),
     trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -151,6 +153,11 @@ function ModalView() {
         <Button ref={trigger} onClick={() => setOpen(true)}>
           Abrir confirmação
         </Button>
+        <Checkbox
+          label="Centralizar em telas estreitas"
+          checked={centered}
+          onChange={(event) => setCentered(event.target.checked)}
+        />
         <p>
           Escape e clique no botão de fechar dispensam a confirmação. O botão
           principal descreve o efeito.
@@ -161,6 +168,7 @@ function ModalView() {
         open={open}
         onClose={() => setOpen(false)}
         title="Arquivar fluxo?"
+        mobilePlacement={centered ? "center" : "sheet"}
         triggerRef={trigger}
         footer={
           <>
