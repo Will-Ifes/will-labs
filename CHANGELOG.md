@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.54
+
+- Modal e Drawer mostram o botão de cancelar com contorno, distinto da ação principal.
+
 ## Não lançado · ui-react 1.1.0-preview.25
 
 - Adiciona busca inline e envio do valor selecionado ao `Select`, além de opções públicas de layout para botões e formulários.
