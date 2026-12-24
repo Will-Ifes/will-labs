@@ -50,6 +50,10 @@ export type DialogProps = {
   /** Narrow screens: attached to the bottom edge (default) or centered. */
   mobilePlacement?: DialogMobilePlacement;
 };
+export type ModalProps = DialogProps & {
+  /** "full" uses the whole viewport, for media that needs the space. */
+  size?: "default" | "full";
+};
 function DialogBase({
   open,
   onClose,
@@ -63,7 +67,8 @@ function DialogBase({
   pending = false,
   action,
   mobilePlacement = "sheet",
-}: DialogProps & { drawer: boolean }) {
+  size = "default",
+}: ModalProps & { drawer: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const wasOpen = useRef(false);
@@ -131,6 +136,7 @@ function DialogBase({
       ref={ref}
       className={`wl-react-dialog ${drawer ? "wl-react-drawer" : "wl-react-modal"}`}
       data-mobile-placement={mobilePlacement}
+      data-size={size === "full" ? size : undefined}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       aria-busy={busy || !dismissible || undefined}
@@ -196,7 +202,7 @@ function DialogBase({
     </dialog>
   );
 }
-export function Modal(props: DialogProps) {
+export function Modal(props: ModalProps) {
   return <DialogBase {...props} drawer={false} />;
 }
 export function Drawer(props: DialogProps) {

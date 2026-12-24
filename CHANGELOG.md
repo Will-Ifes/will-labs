@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.59
+
+- `DataTable` aceita `fill`, que ocupa a altura livre de uma coluna flex em vez do limite padrão.
+- `Modal` aceita `size="full"`, para imagens e outros conteúdos que precisam da tela inteira.
+- `Skeleton` aceita `variant="actions"`, que reserva a altura de um botão por linha em telas estreitas.
+- Os destaques da tela de entrada aparecem sem passar por texto com pouco contraste.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.58
 
 - `SelectControl` obrigatório mostra "Selecione uma opção da lista." ao enviar sem escolha. Antes, o envio parava sem nenhum aviso.
