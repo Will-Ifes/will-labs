@@ -62,6 +62,7 @@ export function DataTable({
   debounceMs = SEARCH_DEBOUNCE_MS,
   searchSeparator,
   detailsPlacement,
+  fill = false,
 }: {
   label: string;
   columns: string[];
@@ -77,6 +78,8 @@ export function DataTable({
   debounceMs?: number;
   searchSeparator?: string;
   detailsPlacement?: DialogMobilePlacement;
+  /** Takes the free height of a flex column instead of the default limit. */
+  fill?: boolean;
 }) {
   const fields = columns
     .map((name, i) => ({ name, i }))
@@ -209,7 +212,11 @@ export function DataTable({
       <TableColumnPicker label={label} columns={columns} {...columnSettings} />
     ) : null;
   return (
-    <div className="wl-react-data-table" aria-busy={loading}>
+    <div
+      className="wl-react-data-table"
+      data-fill={fill || undefined}
+      aria-busy={loading}
+    >
       {(searchEnabled || showPageCount || picker) && (
         <div className="wl-react-table-tools">
           {searchEnabled && (

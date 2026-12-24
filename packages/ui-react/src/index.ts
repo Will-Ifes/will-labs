@@ -42,6 +42,7 @@ export type {
   DialogAction,
   DialogMobilePlacement,
   DialogProps,
+  ModalProps,
   PopoverProps,
 } from "./overlays";
 export type { FileUploadProps } from "./fields";

@@ -41,8 +41,11 @@ export function Toast({
 export function Skeleton({
   lines = 3,
   inline,
+  variant = "text",
 }: {
   lines?: number;
+  /** "actions" reserves one full control per line on narrow screens. */
+  variant?: "text" | "actions";
   inline?: "text" | "number" | "icon" | "media";
 }) {
   if (inline)
@@ -54,7 +57,11 @@ export function Skeleton({
       />
     );
   return (
-    <div className="wl-react-skeleton" aria-hidden="true">
+    <div
+      className="wl-react-skeleton"
+      data-variant={variant === "actions" ? variant : undefined}
+      aria-hidden="true"
+    >
       {Array.from({ length: lines }, (_, i) => (
         <span key={i} />
       ))}

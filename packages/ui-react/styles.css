@@ -3559,11 +3559,11 @@ a:not([class]):is(:hover, :focus-visible) {
 }
 @keyframes wl-highlight-reveal {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    clip-path: inset(0 0 100%);
+    transform: translateY(var(--wl-space-2));
   }
   to {
-    opacity: 1;
+    clip-path: inset(0);
     transform: translateY(0);
   }
 }
@@ -3940,4 +3940,51 @@ body > .wl-scroll-layer {
   [aria-busy="true"]:has(.wl-react-action-icon)
   .wl-react-button-spinner {
   inset-inline: var(--wl-space-4) auto;
+}
+
+.wl-react-data-table[data-fill] {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  flex: 1 0 auto;
+}
+.wl-react-data-table[data-fill] > .wl-react-table-frame {
+  flex: 1 0 0;
+  min-block-size: 16rem;
+}
+.wl-react-data-table[data-fill] .wl-react-data-scroll {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  background: var(--wl-surface);
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+.wl-react-dialog.wl-react-modal[data-size="full"] {
+  position: fixed;
+  inset: 0;
+  width: calc(100dvw - var(--wl-space-6));
+  height: calc(100dvh - var(--wl-space-6));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border-radius: var(--wl-radius-surface);
+}
+.wl-react-modal[data-size="full"] > .wl-react-dialog-layout {
+  flex: 1;
+  max-height: none;
+}
+.wl-react-modal[data-size="full"] .wl-react-dialog-body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: var(--wl-space-2);
+}
+@media (max-width: 650px) {
+  .wl-react-skeleton[data-variant="actions"] {
+    flex: 1;
+    gap: var(--wl-space-2);
+  }
+  .wl-react-skeleton[data-variant="actions"] span {
+    height: var(--wl-control-min-height);
+  }
 }
