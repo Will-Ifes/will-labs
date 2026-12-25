@@ -46,6 +46,31 @@ afterEach(cleanup);
 afterAll(() => vi.unstubAllGlobals());
 
 describe("Overlay actions", () => {
+  it("should refuse every native close request while an action is running", async () => {
+    for (const Overlay of [Modal, Drawer]) {
+      const saving = deferred();
+      const onClose = vi.fn();
+      render(
+        <Overlay
+          open
+          title="Edit"
+          onClose={onClose}
+          action={{ label: "Save", onAction: () => saving.promise }}
+        >
+          Content
+        </Overlay>,
+      );
+      const dialog = screen.getByRole("dialog");
+      expect(dialog.getAttribute("closedby")).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      expect(dialog.getAttribute("closedby")).toBe("none");
+      await act(async () => saving.reject(new Error("refused")));
+      expect(dialog.getAttribute("closedby")).toBeNull();
+      expect(onClose).not.toHaveBeenCalled();
+      cleanup();
+    }
+  });
+
   it("should keep cancel visually distinct from the main action in modals and drawers", () => {
     for (const Overlay of [Modal, Drawer]) {
       for (const variant of ["primary", "danger"] as const) {
