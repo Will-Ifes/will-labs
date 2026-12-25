@@ -91,6 +91,39 @@ try {
       Math.abs(upload.field - upload.column) <= 1,
       `${width}: campo de arquivo ${JSON.stringify(upload)}`,
     );
+    const field = page.locator(".wl-react-upload").first();
+    await field.locator("input[type=file]").setInputFiles({
+      name: `Captura_${"20261225".repeat(8)}.png`,
+      mimeType: "image/png",
+      buffer: Buffer.from("89504e470d0a1a0a", "hex"),
+    });
+    await field.getByRole("button", { name: "Remover arquivo" }).waitFor();
+    const chosen = await field.evaluate((node) => {
+      const preview = node.querySelector("img");
+      preview?.remove();
+      const textLeft = (element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect().left;
+      };
+      return {
+        overflow: node.scrollWidth - node.clientWidth,
+        page:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+        offset:
+          textLeft(node.querySelector(".wl-react-upload-preview button")) -
+          textLeft(node.querySelector(".wl-react-upload-status")),
+      };
+    });
+    assert.ok(
+      chosen.overflow <= 0 && chosen.page <= 0,
+      `${width}: nome comprido ${JSON.stringify(chosen)}`,
+    );
+    assert.ok(
+      Math.abs(chosen.offset) <= 1,
+      `${width}: remover alinhado ao nome ${JSON.stringify(chosen)}`,
+    );
     await page.close();
   }
   console.log(

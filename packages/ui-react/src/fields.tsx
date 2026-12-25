@@ -718,6 +718,11 @@ export function FileUpload({
       ),
     ),
   ].join(", ");
+  const picker = useRef<HTMLButtonElement>(null);
+  const [removals, setRemovals] = useState(0);
+  useEffect(() => {
+    if (removals) picker.current?.focus();
+  }, [removals]);
   const field = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (error)
@@ -791,6 +796,7 @@ export function FileUpload({
         <strong>Arraste um arquivo para cá</strong>
         <span>ou selecione no dispositivo</span>
         <Button
+          ref={picker}
           variant="outline"
           disabled={disabled}
           loading={loading}
@@ -831,6 +837,7 @@ export function FileUpload({
             disabled={unavailable}
             onClick={() => {
               receive(null);
+              setRemovals((count) => count + 1);
             }}
           >
             Remover arquivo

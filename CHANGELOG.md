@@ -3,6 +3,7 @@
 ## Não lançado · ui-react 1.1.0-preview.26-readability.69
 
 - A ajuda e o erro de `Checkbox` ficam logo abaixo do rótulo e alinhados a ele. Antes, ficavam mais perto do elemento seguinte do que da própria caixa.
+- `FileUpload` quebra o nome comprido dentro da coluna, alinha "Remover arquivo" ao nome e devolve o foco a "Escolher arquivo" depois de remover. Antes, o nome alargava a página, e o foco se perdia.
 
 ## Não lançado · ui-react 1.1.0-preview.26-readability.68
 
