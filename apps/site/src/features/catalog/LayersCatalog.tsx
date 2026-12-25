@@ -168,6 +168,7 @@ function ModalView() {
         open={open}
         onClose={() => setOpen(false)}
         title="Arquivar fluxo?"
+        description="O fluxo sai da lista principal."
         mobilePlacement={centered ? "center" : "sheet"}
         triggerRef={trigger}
         footer={
@@ -187,10 +188,7 @@ function ModalView() {
           </>
         }
       >
-        <p>
-          O fluxo sai da lista principal. As execuções anteriores continuam
-          disponíveis.
-        </p>
+        <p>As execuções anteriores continuam disponíveis.</p>
       </Modal>
     </Page>
   );

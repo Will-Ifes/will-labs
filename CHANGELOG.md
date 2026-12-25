@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.63
+
+- O botão `danger` escurece com o ponteiro em cima. Antes, ficava com a cor de destaque.
+- O fechar de `Modal` e `Drawer` fica na linha do título, também quando há descrição.
+- O cabeçalho fixo da `DataTable` não passa mais por cima de barras fixas da página.
+- A contagem de registros e "Colunas" ficam na mesma linha de texto.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.62
 
 - `SelectControl` aceita `label`, `help`, `error` e `showRequired`, com a mesma anatomia dos outros campos. Sem `label`, continua usando só o `aria-label`.
