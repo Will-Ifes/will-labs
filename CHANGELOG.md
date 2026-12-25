@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.66
+
+- `Modal` e `Drawer` ficam parados quando uma mensagem no fim do formulário é trazida para a tela. Antes, o valor escondido de um `SelectControl` criava rolagem na janela inteira, e o título e o botão de fechar podiam sair da tela em celulares menores.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.65
 
 - `Select` e `Multiselect` sem busca e sem opção escolhida respondem ao teclado: o foco entra na primeira opção. Antes, ficava no botão.
