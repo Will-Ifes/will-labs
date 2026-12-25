@@ -4,6 +4,7 @@
 
 - O calendário do `DateField` usa a altura inteira da tela quando não cabe acima nem abaixo do campo, e rola por dentro se ainda faltar espaço. Antes, as últimas semanas saíam do painel e cobriam o formulário em telas baixas.
 - `DateField` ocupa a largura da coluna, como os outros campos. Antes, parava em 420 px.
+- `Select` e `Multiselect` desabilitados mantêm a largura do campo. Antes, encolhiam até o texto e saltavam quando a lista terminava de carregar.
 - `FloatingLayer` aceita `coversAnchor` para esse comportamento.
 - Itens de menu, dias do calendário e a lista de meses e anos usam a fonte do tema. Antes, saíam na fonte padrão do navegador.
 - A seta de um mês fora do limite fica apagada, sem o fundo que os outros botões do calendário só têm com o ponteiro em cima.

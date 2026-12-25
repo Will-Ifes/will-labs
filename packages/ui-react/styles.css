@@ -578,6 +578,9 @@
   max-inline-size: 100%;
   cursor: default;
 }
+.wl-selection-control > .wl-disabled-hint {
+  inline-size: 100%;
+}
 .wl-disabled-explanation {
   position: absolute;
   inset: 0;
