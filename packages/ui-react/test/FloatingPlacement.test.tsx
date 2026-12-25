@@ -5,6 +5,7 @@ import { FloatingLayer } from "../src/floating";
 
 const PANEL = { width: 360, height: 400 };
 let anchorTop = 0;
+let anchorWidth = 440;
 
 function Example({
   minWidth = false,
@@ -47,7 +48,7 @@ describe("FloatingPlacement", () => {
       function (this: Element) {
         return this.classList.contains("wl-floating")
           ? new DOMRect(0, 0, PANEL.width, PANEL.height)
-          : new DOMRect(300, anchorTop, 440, 44);
+          : new DOMRect(300, anchorTop, anchorWidth, 44);
       },
     );
   });
@@ -62,6 +63,21 @@ describe("FloatingPlacement", () => {
     render(<Example minWidth />);
     expect(placement()).toBe("bottom");
   });
+
+  it.each([
+    [440, true, "440px"],
+    [190, true, "320px"],
+    [190, false, "1264px"],
+  ])(
+    "should limit a layer over a %ipx field, field list %s, to %s",
+    (width, minWidth, limit) => {
+      anchorTop = 40;
+      anchorWidth = width;
+      render(<Example minWidth={minWidth} />);
+      expect(layer().style.maxWidth).toBe(limit);
+      anchorWidth = 440;
+    },
+  );
 
   it("should open a field list above when the room below is short", () => {
     anchorTop = 460;

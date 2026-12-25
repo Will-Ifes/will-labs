@@ -29,6 +29,7 @@ export type FloatingLayerProps = {
 
 const MIN_LIST_HEIGHT = 160;
 const COMFORTABLE_LIST_HEIGHT = 240;
+const COMFORTABLE_LIST_WIDTH = 320;
 
 /** A single viewport-aware layer for selects, menus, popovers and pickers. */
 export function FloatingLayer({
@@ -74,7 +75,12 @@ export function FloatingLayer({
       const topEdge = y + margin,
         bottomEdge = y + height - margin;
       const rect = anchor.getBoundingClientRect();
-      panel.style.maxWidth = `${Math.max(0, width - 2 * margin)}px`;
+      const screen = Math.max(0, width - 2 * margin);
+      // Long options wrap inside the field column instead of spreading over its neighbors.
+      const widest = minWidth
+        ? Math.min(screen, Math.max(rect.width, COMFORTABLE_LIST_WIDTH))
+        : screen;
+      panel.style.maxWidth = `${widest}px`;
       panel.style.minWidth = minWidth
         ? `${Math.min(rect.width, width - 2 * margin)}px`
         : "";
@@ -125,7 +131,7 @@ export function FloatingLayer({
         );
       const horizontal = !covers && (side === "left" || side === "right");
       const room = covers || horizontal ? height - 2 * margin : space[side];
-      panel.style.maxWidth = `${Math.max(0, horizontal ? space[side] : width - 2 * margin)}px`;
+      panel.style.maxWidth = `${horizontal ? Math.min(widest, space[side]) : widest}px`;
       panel.style.maxHeight = `${Math.max(0, room)}px`;
       panel.toggleAttribute(
         "data-cropped",
