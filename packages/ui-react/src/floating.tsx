@@ -25,6 +25,9 @@ export type FloatingLayerProps = {
   style?: CSSProperties;
 };
 
+const MIN_LIST_HEIGHT = 160;
+const COMFORTABLE_LIST_HEIGHT = 240;
+
 /** A single viewport-aware layer for selects, menus, popovers and pickers. */
 export function FloatingLayer({
   open,
@@ -89,17 +92,28 @@ export function FloatingLayer({
         left: "right",
         right: "left",
       } as const;
+      // Field lists scroll inside, so they shrink instead of leaving the field.
+      const keepsColumn =
+        minWidth &&
+        (preferred === "top" || preferred === "bottom") &&
+        Math.max(space.top, space.bottom) >= MIN_LIST_HEIGHT;
       const order = [
         preferred,
         opposite[preferred],
         ...(["bottom", "top", "right", "left"] as const),
-      ].filter((side, index, all) => all.indexOf(side) === index);
+      ].filter(
+        (side, index, all) =>
+          all.indexOf(side) === index &&
+          (!keepsColumn || side === "top" || side === "bottom"),
+      );
       const fits = (side: keyof typeof space) =>
         (side === "left" || side === "right"
           ? desired.width
           : desired.height) <= space[side];
+      const staysPut =
+        keepsColumn && space[preferred] >= COMFORTABLE_LIST_HEIGHT;
       const side =
-        order.find(fits) ??
+        (staysPut ? preferred : order.find(fits)) ??
         order.reduce(
           (best, candidate) =>
             space[candidate] > space[best] ? candidate : best,

@@ -19621,7 +19621,7 @@
     },
     {
       "file": "packages/ui-react/src/floating.tsx",
-      "sha256": "f917debaf9cdcd44961befd4287d3aaaffc0e5a4e90cdaeaccde652493238b32"
+      "sha256": "b3aa35f1c4c0f63aefa3c6c94420461db1662222dc31fa3438f6b7206e3828dc"
     },
     {
       "file": "packages/ui-react/src/FloatingPanel.tsx",
@@ -19748,10 +19748,10 @@
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "df61c9cbe55b70177b1d838f29d5df8d39ffd3bdaebdf973e6f12b2a60405bfa",
+  "sourceDigest": "7905c52588c0f78647a75ec9af10ee8aade1b8415a45f92d958b3c3107f93f91",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.59",
-  "sourceCommit": "7f5ff7b7af30b6b960184d60f28cbaab988a2f2a",
+  "version": "1.1.0-preview.26-readability.60",
+  "sourceCommit": "7131695a87a905ff06a3dcb3927e957d524303b3",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.60
+
+- As listas de `Select`, `Multiselect` e `Dropdown` abrem abaixo ou acima do campo e encurtam quando falta altura. Antes, iam para o lado e podiam cobrir outros controles.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.59
 
 - `DataTable` aceita `fill`, que ocupa a altura livre de uma coluna flex em vez do limite padrão.
