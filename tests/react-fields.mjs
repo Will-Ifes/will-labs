@@ -107,18 +107,16 @@ try {
         return range.getBoundingClientRect().left;
       };
       return {
+        width: node.getBoundingClientRect().width,
         overflow: node.scrollWidth - node.clientWidth,
-        page:
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
         offset:
           textLeft(node.querySelector(".wl-react-upload-preview button")) -
           textLeft(node.querySelector(".wl-react-upload-status")),
       };
     });
     assert.ok(
-      chosen.overflow <= 0 && chosen.page <= 0,
-      `${width}: nome comprido ${JSON.stringify(chosen)}`,
+      chosen.overflow <= 0 && Math.abs(chosen.width - upload.field) <= 1,
+      `${width}: nome comprido ${JSON.stringify({ ...chosen, before: upload.field })}`,
     );
     assert.ok(
       Math.abs(chosen.offset) <= 1,
