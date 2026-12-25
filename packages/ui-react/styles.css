@@ -1301,9 +1301,6 @@
   }
 }
 /* Calendar proportions and controls follow the original guide. */
-.wl-react-date {
-  max-width: 420px;
-}
 .wl-react-date-toggle.ui-button {
   background: transparent;
   border: 0;

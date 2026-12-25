@@ -167,7 +167,7 @@ export function DateField({
     );
   }, [draft, min, max]);
   return (
-    <div className="ui-field wl-react-date">
+    <div className="ui-field">
       <FieldLabel htmlFor={`${id}-input`}>
         {label}
         {required && <span aria-hidden="true"> *</span>}
