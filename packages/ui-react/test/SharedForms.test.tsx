@@ -192,6 +192,21 @@ describe("SharedForms", () => {
     expect(input.getAttribute("aria-invalid")).toBe("true");
   });
 
+  it("should return the focus to the picker after removing the file", () => {
+    const { container } = render(
+      <FileUpload label="XML" accept={[".xml"]} onChange={vi.fn()} />,
+    );
+    fireEvent.change(container.querySelector("input")!, {
+      target: { files: [new File(["<a/>"], "nota.xml")] },
+    });
+    const remove = screen.getByRole("button", { name: "Remover arquivo" });
+    remove.focus();
+    fireEvent.click(remove);
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Escolher arquivo" }),
+    );
+  });
+
   it("should show a limit below one megabyte in KB", () => {
     const { container } = render(
       <FileUpload

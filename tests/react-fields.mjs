@@ -91,6 +91,45 @@ try {
       Math.abs(upload.field - upload.column) <= 1,
       `${width}: campo de arquivo ${JSON.stringify(upload)}`,
     );
+    const field = page.locator(".wl-react-upload").first();
+    await field.locator("input[type=file]").setInputFiles({
+      name: `Captura_${"20261225".repeat(8)}.png`,
+      mimeType: "image/png",
+      buffer: Buffer.from("89504e470d0a1a0a", "hex"),
+    });
+    await field.getByRole("button", { name: "Remover arquivo" }).waitFor();
+    const chosen = await field.evaluate((node) => {
+      const preview = node.querySelector("img");
+      preview?.remove();
+      const textLeft = (element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect().left;
+      };
+      const remove = node.querySelector(".wl-react-upload-preview button");
+      const offset = () =>
+        textLeft(remove) -
+        textLeft(node.querySelector(".wl-react-upload-status"));
+      const enabled = offset();
+      // Button wraps itself in this hint while it is disabled.
+      const hint = document.createElement("span");
+      hint.className = "wl-disabled-hint";
+      remove.replaceWith(hint);
+      hint.append(remove);
+      return {
+        width: node.getBoundingClientRect().width,
+        overflow: node.scrollWidth - node.clientWidth,
+        offsets: [enabled, offset()],
+      };
+    });
+    assert.ok(
+      chosen.overflow <= 0 && Math.abs(chosen.width - upload.field) <= 1,
+      `${width}: nome comprido ${JSON.stringify({ ...chosen, before: upload.field })}`,
+    );
+    assert.ok(
+      chosen.offsets.every((offset) => Math.abs(offset) <= 1),
+      `${width}: remover alinhado ao nome ${JSON.stringify(chosen)}`,
+    );
     await page.close();
   }
   console.log(

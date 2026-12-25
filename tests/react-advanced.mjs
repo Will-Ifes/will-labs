@@ -36,6 +36,27 @@ try {
     for (const [theme, [label]] of Object.entries(themeOptions)) {
       await chooseTheme(page, label);
       await page.waitForTimeout(250);
+      const help = await page.evaluate(() => {
+        const field = document.createElement("div");
+        field.className = "wl-react-checkbox";
+        field.innerHTML =
+          '<label><input type="checkbox" /><span>Rótulo</span></label><small>Ajuda</small>';
+        document.querySelector("main").append(field);
+        const name = field.querySelector("span").getBoundingClientRect();
+        const small = field.querySelector("small");
+        const text = small.getBoundingClientRect();
+        const indent = parseFloat(getComputedStyle(small).paddingInlineStart);
+        field.remove();
+        return {
+          inline: Math.round(text.left + indent - name.left),
+          below: text.top - name.bottom,
+        };
+      });
+      assert.equal(help.inline, 0, "checkbox help lines up with its label");
+      assert.ok(
+        help.below >= 0 && help.below <= 12,
+        `checkbox help stays next to its label: ${help.below}`,
+      );
       await page.getByRole("button", { name: "Abrir modal" }).click();
       const modal = page.getByRole("dialog", { name: "Arquivar fluxo?" });
       await withinViewport(modal);
