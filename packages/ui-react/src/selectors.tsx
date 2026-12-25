@@ -11,6 +11,7 @@ import {
 import { Button } from "./Button";
 import { IconButton } from "./IconButton";
 import { FloatingLayer } from "./floating";
+import { MISSING_OPTION, holdFirstInvalid } from "./invalid-choice";
 import { FieldLabel, ValidationMessage } from "./validation";
 
 const EMPTY_SELECT_OPTIONS: SelectOption[] = [];
@@ -23,7 +24,6 @@ function cancelPendingLoad(pending: RefObject<PendingLoad | null>) {
   pending.current.controller.abort();
   pending.current = null;
 }
-export const MISSING_OPTION = "Selecione uma opção da lista.";
 const EMPTY_MULTI_OPTIONS: MultiOption[] = [];
 
 export type SelectOption = {
@@ -72,7 +72,7 @@ export function Select({
   size = "medium",
   disabled = false,
   help,
-  error,
+  error: givenError,
   searchMode,
   searchable = searchMode === "inline" || Boolean(loadOptions),
   name,
@@ -102,6 +102,9 @@ export function Select({
   const [chosen, setChosen] = useState<SelectOption | null>(null);
   const [busy, setBusy] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const error =
+    givenError ?? (missing && required && !value ? MISSING_OPTION : undefined);
   const [activeIndex, setActiveIndex] = useState(-1);
   const pendingLoad = useRef<PendingLoad | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -273,6 +276,12 @@ export function Select({
             placeholder={open ? (selected?.label ?? placeholder) : placeholder}
             value={open ? query : (selected?.label ?? "")}
             onFocus={(event) => event.currentTarget.select()}
+            onInvalid={(event) => {
+              event.preventDefault();
+              setMissing(true);
+              if (holdFirstInvalid(event.currentTarget))
+                event.currentTarget.focus();
+            }}
             onClick={() => {
               if (!open) show();
             }}

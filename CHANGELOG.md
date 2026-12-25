@@ -6,6 +6,7 @@
 - `FloatingLayer` aceita `coversAnchor` para esse comportamento.
 - Itens de menu, dias do calendário e a lista de meses e anos usam a fonte do tema. Antes, saíam na fonte padrão do navegador.
 - A seta de um mês fora do limite fica apagada, sem o fundo que os outros botões do calendário só têm com o ponteiro em cima.
+- `Select` com busca, quando obrigatório e vazio, mostra "Selecione uma opção da lista." embaixo do campo, como o `SelectControl` já fazia. Antes, só aparecia o balão do navegador.
 
 ## Não lançado · ui-react 1.1.0-preview.26-readability.69
 
