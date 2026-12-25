@@ -195,6 +195,8 @@
   padding: 5px;
 }
 .wl-react-menu [role="menuitem"] {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   display: block;
   width: 100%;
   border: 0;
@@ -1388,6 +1390,8 @@
   box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
 }
 .wl-react-calendar-options button {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   display: block;
   width: 100%;
   min-height: 32px;
@@ -1412,6 +1416,8 @@
   padding: 6px 0;
 }
 .wl-react-calendar-grid button {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   width: 100%;
   aspect-ratio: 1;
   height: auto;
@@ -1675,6 +1681,8 @@
   padding: var(--wl-space-2);
 }
 .wl-react-action-panel [role="menuitem"] {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   display: block;
   width: 100%;
   text-align: left;
@@ -2454,6 +2462,8 @@ a:not([class]):is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--wl-accent) 8%, var(--wl-surface));
 }
 .wl-react-day-hit {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   position: absolute;
   inset: 0;
   border: 0;

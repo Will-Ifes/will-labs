@@ -4,6 +4,7 @@
 
 - O calendário do `DateField` usa a altura inteira da tela quando não cabe acima nem abaixo do campo, e rola por dentro se ainda faltar espaço. Antes, as últimas semanas saíam do painel e cobriam o formulário em telas baixas.
 - `FloatingLayer` aceita `coversAnchor` para esse comportamento.
+- Itens de menu, dias do calendário e a lista de meses e anos usam a fonte do tema. Antes, saíam na fonte padrão do navegador.
 
 ## Não lançado · ui-react 1.1.0-preview.26-readability.69
 
