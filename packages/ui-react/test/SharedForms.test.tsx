@@ -146,7 +146,9 @@ describe("SharedForms", () => {
       target: { files: [new File(["bad"], "bad.txt")] },
     });
     expect(changed).toHaveBeenLastCalledWith(null);
-    expect(screen.getByRole("alert").textContent).toBe("Formato não aceito.");
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Formato não aceito. Use XML.",
+    );
     fireEvent.change(input.current!, {
       target: { files: [new File(["12345678901"], "big.xml")] },
     });
@@ -168,5 +170,63 @@ describe("SharedForms", () => {
       dataTransfer: { files: [file] },
     });
     expect(changed).not.toHaveBeenCalled();
+  });
+
+  it("should show a problem found inside the file without calling it ready", () => {
+    const props = {
+      label: "Planilha",
+      accept: [".xlsx", ".csv"],
+      onChange: vi.fn(),
+    };
+    const { container, rerender } = render(<FileUpload {...props} />);
+    const input = container.querySelector("input")!;
+    fireEvent.change(input, { target: { files: [new File(["a"], "a.csv")] } });
+    expect(screen.getByRole("status").textContent).toBe(
+      "a.csv · 1 KB · pronto para envio.",
+    );
+    rerender(<FileUpload {...props} error="A planilha está vazia." />);
+    expect(screen.getByRole("alert").textContent).toBe(
+      "A planilha está vazia.",
+    );
+    expect(screen.getByRole("status").textContent).toBe("a.csv · 1 KB.");
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+  });
+
+  it("should show a limit below one megabyte in KB", () => {
+    const { container } = render(
+      <FileUpload
+        label="XML"
+        accept={[".xml"]}
+        maxBytes={500_000}
+        onChange={vi.fn()}
+      />,
+    );
+    expect(container.textContent).toContain("XML, até 500 KB.");
+    fireEvent.change(container.querySelector("input")!, {
+      target: { files: [new File([new Uint8Array(500_001)], "a.xml")] },
+    });
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Arquivo acima de 500 KB.",
+    );
+  });
+
+  it("should tell which formats are accepted, or what the product asks", () => {
+    const props = {
+      label: "Planilha",
+      accept: [".xlsx", ".csv"],
+      onChange: vi.fn(),
+    };
+    const { container, rerender } = render(<FileUpload {...props} />);
+    const send = () =>
+      fireEvent.change(container.querySelector("input")!, {
+        target: { files: [new File(["a"], "a.xls")] },
+      });
+    send();
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Formato não aceito. Use XLSX ou CSV.",
+    );
+    rerender(<FileUpload {...props} formatMessage="Salve como XLSX." />);
+    send();
+    expect(screen.getByRole("alert").textContent).toBe("Salve como XLSX.");
   });
 });
