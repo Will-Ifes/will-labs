@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.67
+
+- A ajuda e o erro de `Checkbox` ficam logo abaixo do rótulo e alinhados a ele. Antes, ficavam mais perto do elemento seguinte do que da própria caixa.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.66
 
 - `Modal` e `Drawer` ficam parados quando uma mensagem no fim do formulário é trazida para a tela. Antes, o valor escondido de um `SelectControl` criava rolagem na janela inteira, e o título e o botão de fechar podiam sair da tela em celulares menores.
