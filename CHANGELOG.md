@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.68
+
+- `Modal` e `Drawer` continuam abertos enquanto gravam, mesmo com Esc repetido. Antes, o segundo Esc fechava a janela no Chrome sem avisar a tela, e a mensagem de falha se perdia.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.66
 
 - `Modal` e `Drawer` ficam parados quando uma mensagem no fim do formulário é trazida para a tela. Antes, o valor escondido de um `SelectControl` criava rolagem na janela inteira, e o título e o botão de fechar podiam sair da tela em celulares menores.
