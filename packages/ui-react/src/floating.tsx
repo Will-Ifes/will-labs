@@ -22,6 +22,8 @@ export type FloatingLayerProps = {
   initialFocus?: boolean;
   align?: "start" | "center" | "end";
   minWidth?: boolean;
+  /** When no side of the anchor has room, use the whole viewport height over the anchor. */
+  coversAnchor?: boolean;
   style?: CSSProperties;
 };
 
@@ -42,6 +44,7 @@ export function FloatingLayer({
   initialFocus = false,
   align = "start",
   minWidth = false,
+  coversAnchor = false,
   style,
 }: FloatingLayerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -110,6 +113,7 @@ export function FloatingLayer({
         (side === "left" || side === "right"
           ? desired.width
           : desired.height) <= space[side];
+      const covers = coversAnchor && !order.some(fits);
       const staysPut =
         keepsColumn && space[preferred] >= COMFORTABLE_LIST_HEIGHT;
       const side =
@@ -119,9 +123,14 @@ export function FloatingLayer({
             space[candidate] > space[best] ? candidate : best,
           preferred,
         );
-      const horizontal = side === "left" || side === "right";
+      const horizontal = !covers && (side === "left" || side === "right");
+      const room = covers || horizontal ? height - 2 * margin : space[side];
       panel.style.maxWidth = `${Math.max(0, horizontal ? space[side] : width - 2 * margin)}px`;
-      panel.style.maxHeight = `${Math.max(0, horizontal ? height - 2 * margin : space[side])}px`;
+      panel.style.maxHeight = `${Math.max(0, room)}px`;
+      panel.toggleAttribute(
+        "data-cropped",
+        panel.scrollHeight > panel.clientHeight,
+      );
       const fitted = panel.getBoundingClientRect();
       const wantedLeft = horizontal
         ? side === "right"
@@ -162,7 +171,7 @@ export function FloatingLayer({
       );
       panel.style.setProperty(
         "--wl-panel-max-height",
-        `${Math.max(0, horizontal ? height - 2 * margin : space[side])}px`,
+        `${Math.max(0, room)}px`,
       );
       panel.style.visibility = "visible";
     };
@@ -224,7 +233,16 @@ export function FloatingLayer({
       document.removeEventListener("keydown", key, true);
       window.removeEventListener("hashchange", route);
     };
-  }, [open, anchorRef, align, minWidth, placement, initialFocus, portalHost]);
+  }, [
+    open,
+    anchorRef,
+    align,
+    minWidth,
+    coversAnchor,
+    placement,
+    initialFocus,
+    portalHost,
+  ]);
   if (!open || !portalHost) return null;
   return createPortal(
     <div

@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.70
+
+- O calendário do `DateField` usa a altura inteira da tela quando não cabe acima nem abaixo do campo, e rola por dentro se ainda faltar espaço. Antes, as últimas semanas saíam do painel e cobriam o formulário em telas baixas.
+- `FloatingLayer` aceita `coversAnchor` para esse comportamento.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.69
 
 - A ajuda e o erro de `Checkbox` ficam logo abaixo do rótulo e alinhados a ele. Antes, ficavam mais perto do elemento seguinte do que da própria caixa.

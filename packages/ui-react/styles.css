@@ -1322,6 +1322,9 @@
   padding: 16px;
   overflow: visible;
 }
+.wl-react-calendar[data-cropped] {
+  overflow: auto;
+}
 .wl-react-calendar-head {
   margin-bottom: 14px;
   gap: 8px;

@@ -258,6 +258,7 @@ export function DateField({
         role="dialog"
         label={`Calendário de ${label}`}
         className="wl-react-calendar"
+        coversAnchor
       >
         <div ref={panel}>
           <div className="wl-react-calendar-head">
