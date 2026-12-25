@@ -875,9 +875,6 @@
 .wl-react-time-footer strong {
   margin-right: auto;
 }
-.wl-react-upload {
-  max-width: 620px;
-}
 .wl-react-upload-drop {
   display: grid;
   justify-items: center;

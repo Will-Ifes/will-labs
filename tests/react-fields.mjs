@@ -71,6 +71,26 @@ try {
         1,
         `${width}: borda ${invalid ? "com erro" : "normal"}`,
       );
+    await page.goto(`${base}#comp-upload`);
+    const upload = await page
+      .locator(".wl-react-upload")
+      .first()
+      .evaluate((field) => {
+        const parent = field.parentElement;
+        const { paddingLeft, paddingRight } = getComputedStyle(parent);
+        return {
+          field: field.getBoundingClientRect().width,
+          column:
+            parent.clientWidth -
+            parseFloat(paddingLeft) -
+            parseFloat(paddingRight),
+        };
+      });
+    assert.ok(width < 1440 || upload.column > 620, "coluna larga no catálogo");
+    assert.ok(
+      Math.abs(upload.field - upload.column) <= 1,
+      `${width}: campo de arquivo ${JSON.stringify(upload)}`,
+    );
     await page.close();
   }
   console.log(
