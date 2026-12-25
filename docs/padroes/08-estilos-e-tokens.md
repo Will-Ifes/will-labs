@@ -27,20 +27,30 @@
 | `--wl-space-6` | 24px  | Padding de superfície, entre superfícies, colunas de grade |
 | `--wl-space-8` | 32px  | Seções de página                                           |
 
-- Exceção documentada: 6px entre o label e o controle, definido pelo `FieldLabel`.
 - Valores como 10, 14, 18 ou 20px são defeito.
 - **Ritmo vertical:** o espaço entre irmãos vem do `gap` do pai **ou** da margem superior do bloco seguinte, nunca dos dois somados.
 
 ## Dimensões de controle
 
-| Contexto                          | Altura |
-| --------------------------------- | ------ |
-| Desktop, controle padrão          | 40px   |
-| Tela de toque (`pointer: coarse`) | 44px   |
-| `size="small"`                    | 32px   |
-| `size="large"`                    | 48px   |
+| Contexto        | Altura |
+| --------------- | ------ |
+| Controle padrão | 44px   |
+| `size="small"`  | 36px   |
+| `size="large"`  | 48px   |
 
-Controles compostos (input com botão) medem o mesmo por fora. Os botões internos ficam com 32px (36px no toque).
+Controles compostos (input com botão) medem o mesmo por fora. Os botões internos ficam com 36px.
+
+Todo campo tem a mesma anatomia, seja texto, lista, número, data, hora ou várias opções:
+
+| Parte                 | Valor                                                     |
+| --------------------- | --------------------------------------------------------- |
+| Rótulo                | `--wl-font-size-sm`, peso `medium`, entrelinha 1,4        |
+| Rótulo até o controle | `--wl-space-2` (8px)                                      |
+| Borda                 | `--wl-border-width`, `--wl-border`, `--wl-radius-control` |
+| Texto dentro do campo | `--wl-font-size-sm`, peso `regular`, recuo `--wl-space-3` |
+| Largura               | A da coluna. Quem limita é o layout, não o campo          |
+
+O rótulo visível vem da prop `label` do componente. Um `<label>` desenhado fora dele não recebe esse estilo. `npm run test:react` compara todos os tipos em "Campo base".
 
 ## Nomes de classe
 

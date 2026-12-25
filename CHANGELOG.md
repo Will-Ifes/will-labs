@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.62
+
+- `SelectControl` aceita `label`, `help`, `error` e `showRequired`, com a mesma anatomia dos outros campos. Sem `label`, continua usando só o `aria-label`.
+- `Select` usa o mesmo recuo dos campos de texto e mantém uma linha: a opção longa termina em reticências e aparece inteira ao passar o ponteiro. Antes, o campo crescia.
+- `Select`, `Multiselect`, `NumberField`, `DateField` e `TimeField` ocupam a largura da coluna, como `TextField`. Antes, paravam em 440 px.
+- `Select` obrigatório sem busca mostra o asterisco no rótulo.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.61
 
 - `SelectControl` obrigatório mantém o foco quando é o primeiro campo inválido do formulário. Antes, o foco ia para o campo seguinte.

@@ -30,6 +30,10 @@ export function SelectControl({
   controlSize = "medium",
   searchable = false,
   clearable = false,
+  label,
+  help,
+  error,
+  showRequired = false,
   value,
   defaultValue,
   onChange,
@@ -38,6 +42,11 @@ export function SelectControl({
   controlSize?: "small" | "medium" | "large";
   searchable?: boolean;
   clearable?: boolean;
+  /** Shows the field label. Without it, `aria-label` only names the list. */
+  label?: string;
+  help?: string | undefined;
+  error?: string | undefined;
+  showRequired?: boolean;
 }) {
   const [internal, setInternal] = useState(String(defaultValue ?? ""));
   const [missing, setMissing] = useState(false);
@@ -76,7 +85,10 @@ export function SelectControl({
   collect(children);
   const current = String(value ?? internal);
   return (
-    <div className="wl-react-select-control">
+    <div
+      className="wl-react-select-control"
+      data-labelled={label ? "" : undefined}
+    >
       <select
         {...props}
         ref={native}
@@ -103,11 +115,13 @@ export function SelectControl({
         size={controlSize}
         searchable={searchable}
         clearable={clearable}
-        label={props["aria-label"] ?? props.name ?? "Selecionar opção"}
+        label={label ?? props["aria-label"] ?? props.name ?? "Selecionar opção"}
+        showRequired={showRequired}
+        help={help}
         options={options}
         value={current}
         disabled={props.disabled ?? false}
-        error={missing && !current ? MISSING_OPTION : undefined}
+        error={error ?? (missing && !current ? MISSING_OPTION : undefined)}
         onChange={(next) => {
           setInternal(next);
           if (native.current) {

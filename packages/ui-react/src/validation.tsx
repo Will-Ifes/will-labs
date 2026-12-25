@@ -21,6 +21,7 @@ export function FieldLabel({
         className={`ui-field-label ${hidden ? "ui-visually-hidden" : ""}`}
       >
         {children}
+        {required && <span aria-hidden="true"> *</span>}
       </span>
     );
   return (

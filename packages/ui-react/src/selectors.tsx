@@ -77,6 +77,7 @@ export function Select({
   searchable = searchMode === "inline" || Boolean(loadOptions),
   name,
   required = false,
+  showRequired = required,
   clearable = false,
 }: {
   label: string;
@@ -93,6 +94,7 @@ export function Select({
   searchMode?: "panel" | "inline";
   name?: string;
   required?: boolean;
+  showRequired?: boolean;
 } & SelectionFeatures) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -236,7 +238,7 @@ export function Select({
       <FieldLabel
         id={`${id}-label`}
         {...(inline ? { htmlFor: id } : {})}
-        required={required}
+        required={showRequired}
       >
         {label}
       </FieldLabel>
@@ -339,6 +341,7 @@ export function Select({
             <span
               id={`${id}-current`}
               data-placeholder={selected ? undefined : ""}
+              title={selected?.selectedLabel ?? selected?.label}
             >
               {selected ? (
                 <>

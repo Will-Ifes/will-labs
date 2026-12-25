@@ -12592,6 +12592,12 @@
             "default": false
           },
           {
+            "name": "showRequired",
+            "required": false,
+            "type": "boolean",
+            "event": false
+          },
+          {
             "name": "searchable",
             "required": false,
             "type": "boolean",
@@ -14476,6 +14482,31 @@
           },
           {
             "name": "clearable",
+            "required": false,
+            "type": "boolean",
+            "event": false,
+            "default": false
+          },
+          {
+            "name": "label",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "help",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "error",
+            "required": false,
+            "type": "string",
+            "event": false
+          },
+          {
+            "name": "showRequired",
             "required": false,
             "type": "boolean",
             "event": false,
@@ -19685,11 +19716,11 @@
     },
     {
       "file": "packages/ui-react/src/SelectControl.tsx",
-      "sha256": "4631591178ed334759e832ecdc85c7f8784290c85c5754d858360b0ba743b94a"
+      "sha256": "9dddaddfc4e01f6f2b13d1255afbc9c265fdf11cccf6f9e5c700e0fd0be9379a"
     },
     {
       "file": "packages/ui-react/src/selectors.tsx",
-      "sha256": "71b60eb29aa9e87dd7b9cd4904791242c4e8c0099a4bac2bfae96e821058ea1d"
+      "sha256": "c2ead7bf1f21be432f97297d9d5fd1e2d2487995494e7248c604762f10f31cec"
     },
     {
       "file": "packages/ui-react/src/Stepper.tsx",
@@ -19741,17 +19772,17 @@
     },
     {
       "file": "packages/ui-react/src/validation.tsx",
-      "sha256": "5b5b76133f4b5f11e64db0f80d3dea947651fcf7ff79d2f92d971a1fb814b003"
+      "sha256": "0f02f37a13e3236349dba7be3a10471979728d3283468c1a984cf56824e4024c"
     },
     {
       "file": "packages/ui-react/src/Wizard.tsx",
       "sha256": "e7a69a407fa39a44de76e9319791003a28454f0933cbfa7be30d5c304c05b052"
     }
   ],
-  "sourceDigest": "27dc50d091146d8322942aee83dc8dd5d5ba481ad21c911ca0b4227ee49ce538",
+  "sourceDigest": "34cc3b13f485c3567a7419567bfab1a5bc3be34ef013ac989ad04eb18b3b44a4",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.61",
-  "sourceCommit": "84aeb44a7f1fc5f468a4ad19f83cad3a24678b4e",
+  "version": "1.1.0-preview.26-readability.62",
+  "sourceCommit": "06d4b5eb8ce1033436efccf756a04cd9171592bd",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }
