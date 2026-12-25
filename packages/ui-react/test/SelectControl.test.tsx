@@ -60,4 +60,53 @@ describe("SelectControl validation", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     expect(submit).toHaveBeenCalledTimes(1);
   });
+
+  it("should keep the focus when a later field is also missing", async () => {
+    render(
+      <form>
+        <SelectControl aria-label="Ordem" name="order" required>
+          <option value="">Selecione</option>
+          <option value="1">#1</option>
+        </SelectControl>
+        <input aria-label="Colaborador" required />
+        <button type="submit">Salvar</button>
+      </form>,
+    );
+    const later = screen.getByLabelText("Colaborador");
+    const canceled: boolean[] = [];
+    later.addEventListener("invalid", (event) =>
+      canceled.push(event.defaultPrevented),
+    );
+    const save = screen.getByRole("button", { name: "Salvar" });
+
+    fireEvent.click(save);
+    expect(canceled).toEqual([true]);
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: /Ordem/ }),
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Ordem/ }));
+    fireEvent.click(screen.getByRole("option", { name: "#1" }));
+    await new Promise((resolve) => setTimeout(resolve));
+    fireEvent.click(save);
+    expect(canceled).toEqual([true, false]);
+  });
+
+  it("should leave the focus to an earlier missing field", () => {
+    render(
+      <form>
+        <input aria-label="Nome" required />
+        <SelectControl aria-label="Ordem" name="order" required>
+          <option value="">Selecione</option>
+        </SelectControl>
+        <button type="submit">Salvar</button>
+      </form>,
+    );
+    const trigger = screen.getByRole("button", { name: /Ordem/ });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Selecione uma opção da lista.",
+    );
+    expect(document.activeElement).not.toBe(trigger);
+  });
 });
