@@ -19782,7 +19782,7 @@
   "sourceDigest": "34cc3b13f485c3567a7419567bfab1a5bc3be34ef013ac989ad04eb18b3b44a4",
   "schema": 1,
   "package": "@will-labs/ui-react",
-  "version": "1.1.0-preview.26-readability.62",
-  "sourceCommit": "06d4b5eb8ce1033436efccf756a04cd9171592bd",
+  "version": "1.1.0-preview.26-readability.63",
+  "sourceCommit": "4272487b6e17454aff9851c86773957e83cc901d",
   "metadataDigest": "28ec90049c96a1175045e27b8b991ffb411dc84b3d48a4d5fe62f8ea3941e3a0"
 }
