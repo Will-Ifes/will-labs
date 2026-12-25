@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SelectControl } from "../src";
 
@@ -108,5 +109,48 @@ describe("SelectControl validation", () => {
       "Selecione uma opção da lista.",
     );
     expect(document.activeElement).not.toBe(trigger);
+  });
+});
+
+describe("SelectControl label", () => {
+  const list = (props: Partial<ComponentProps<typeof SelectControl>>) =>
+    render(
+      <SelectControl name="vehicle" {...props}>
+        <option value="">Selecione</option>
+        <option value="1">Civic</option>
+      </SelectControl>,
+    ).container;
+
+  it("should show the label, the required mark and the help of the field", () => {
+    const root = list({
+      label: "Veículo",
+      showRequired: true,
+      help: "Placa ou modelo.",
+    });
+    expect(
+      root.querySelector("[data-labelled] .ui-field-label"),
+    ).toHaveProperty("textContent", "Veículo *");
+    const trigger = screen.getByRole("button", { name: "Veículo Selecione" });
+    const help = document.getElementById(
+      trigger.getAttribute("aria-describedby")!,
+    );
+    expect(help?.textContent).toBe("Placa ou modelo.");
+  });
+
+  it("should replace the help with the error received from the form", () => {
+    list({ label: "Veículo", help: "Placa ou modelo.", error: "Já agendado." });
+    expect(screen.getByRole("alert").textContent).toBe("Já agendado.");
+    expect(screen.queryByText("Placa ou modelo.")).toBeNull();
+    expect(
+      screen
+        .getByRole("button", { name: /Veículo/ })
+        .getAttribute("aria-invalid"),
+    ).toBe("true");
+  });
+
+  it("should keep naming the list without a visible label", () => {
+    const root = list({ "aria-label": "Situação" });
+    expect(root.querySelector("[data-labelled]")).toBeNull();
+    expect(screen.getByRole("button", { name: /Situação/ })).toBeTruthy();
   });
 });

@@ -3,9 +3,11 @@ import {
   Button,
   DateField,
   FileUpload,
+  FormGrid,
   Multiselect,
   NumberField,
   Select,
+  SelectControl,
   Surface,
   Switch,
   TextareaField,
@@ -121,6 +123,64 @@ function Page({
     </div>
   );
 }
+function FieldComparison() {
+  const [query, setQuery] = useState("wert");
+  const [amount, setAmount] = useState(2);
+  const [date, setDate] = useState("2026-12-24");
+  const [time, setTime] = useState("08:30");
+  const [category, setCategory] = useState("design");
+  const [team, setTeam] = useState<MultiOption[]>([]);
+  return (
+    <Surface title="Comparação entre campos">
+      <p>
+        Rótulo, distância, altura, borda e texto são os mesmos em todos os
+        tipos, também com ajuda e erro.
+      </p>
+      <FormGrid aria-label="Comparação entre campos">
+        <SelectControl label="Lista curta" showRequired defaultValue="1">
+          <option value="">Selecione</option>
+          <option value="1">
+            Uma opção com o nome longo o bastante para passar da largura do
+            campo em telas estreitas
+          </option>
+        </SelectControl>
+        <TextField label="Texto" showRequired defaultValue="Civic 2.0" />
+        <Select
+          label="Lista com busca"
+          searchMode="inline"
+          options={categories}
+          value={category}
+          onChange={setCategory}
+        />
+        <TextField
+          label="Texto com limpeza"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          clearable
+          onClear={() => setQuery("")}
+        />
+        <TextField label="Senha" type="password" defaultValue="exemplo" />
+        <NumberField label="Número" value={amount} onValueChange={setAmount} />
+        <DateField label="Data" value={date} onChange={setDate} />
+        <TimeField label="Hora" value={time} onChange={setTime} />
+        <Multiselect
+          label="Várias opções"
+          options={technologies}
+          value={team}
+          onChange={setTeam}
+        />
+        <TextField label="Texto com ajuda" help="Aparece na nota." />
+        <SelectControl label="Lista com ajuda" help="Aparece na nota.">
+          <option value="">Selecione</option>
+        </SelectControl>
+        <TextField label="Texto com erro" error="Preencha este campo." />
+        <SelectControl label="Lista com erro" error="Preencha este campo.">
+          <option value="">Selecione</option>
+        </SelectControl>
+      </FormGrid>
+    </Surface>
+  );
+}
 function BaseField() {
   const [name, setName] = useState("");
   const error =
@@ -153,6 +213,7 @@ function BaseField() {
           help="O motivo permanece próximo ao campo."
         />
       </Surface>
+      <FieldComparison />
     </Page>
   );
 }

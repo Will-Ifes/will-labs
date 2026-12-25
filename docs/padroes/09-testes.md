@@ -194,4 +194,6 @@ $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 1. Compare a mesma view, no mesmo tema e na mesma largura, antes e depois.
 2. Larguras: 1440px e 390px. Temas: pelo menos um claro e um escuro; para mudança de cor, os 8.
 3. Confira espaçamento contra a escala, alinhamento de controles vizinhos e contraste.
-4. No máximo duas rodadas de ajuste por tarefa; se não convergir, registre as divergências.
+4. Leia a captura procurando defeito, não só confirmando a mudança: rótulo, distância, altura, borda e texto de campos vizinhos; peso e tamanho de títulos; cor de cada estado, inclusive com o ponteiro em cima; corte, sobreposição e rolagem.
+5. Meça o que parecer diferente, com `getComputedStyle` e `getBoundingClientRect`. Diferença entre componentes do mesmo tipo é defeito, mesmo fora da mudança: corrija ou registre.
+6. No máximo duas rodadas de ajuste por tarefa; se não convergir, registre as divergências.

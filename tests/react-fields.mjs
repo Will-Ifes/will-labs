@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const base = process.env.REACT_BASE_URL || "http://127.0.0.1:4174/";
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH || undefined,
+});
+
+const readFields = (group) =>
+  [...group.querySelectorAll(".ui-field")].map((field) => {
+    const label = field.querySelector(".ui-field-label");
+    const input = field.querySelector(
+      ".wl-react-select-trigger, input:not([type=hidden])",
+    );
+    let frame = input;
+    while (frame !== field && !parseFloat(getComputedStyle(frame).borderWidth))
+      frame = frame.parentElement;
+    const text = getComputedStyle(label);
+    const inner = getComputedStyle(input);
+    const outer = getComputedStyle(frame);
+    const box = frame.getBoundingClientRect();
+    const labelBox = label.getBoundingClientRect();
+    const round = (value) => Math.round(value * 2) / 2;
+    return {
+      name: label.textContent,
+      invalid: input.getAttribute("aria-invalid") === "true",
+      border: outer.borderTopColor,
+      geometry: {
+        label: [text.fontSize, text.fontWeight, text.lineHeight, text.color],
+        gap: round(box.top - labelBox.bottom),
+        height: round(box.height),
+        width: round(field.getBoundingClientRect().width - box.width),
+        frame: [outer.borderTopWidth, outer.borderTopLeftRadius],
+        text: [inner.fontSize, inner.fontWeight],
+        inset: round(
+          input.getBoundingClientRect().left -
+            box.left +
+            parseFloat(inner.paddingLeft) +
+            parseFloat(inner.borderLeftWidth),
+        ),
+      },
+    };
+  });
+
+try {
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({
+      reducedMotion: "reduce",
+      viewport: { width, height: 820 },
+    });
+    await page.goto(`${base}#comp-campo`);
+    const group = page.getByRole("group", { name: "Comparação entre campos" });
+    await group.waitFor();
+    const fields = await group.evaluate(readFields);
+    assert.equal(fields.length, 13);
+    const [, reference] = fields;
+    const different = fields.filter(
+      ({ geometry }) =>
+        JSON.stringify(geometry) !== JSON.stringify(reference.geometry),
+    );
+    assert.deepEqual(
+      different.map((field) => JSON.stringify(field)),
+      [],
+      `${width}: ${JSON.stringify(reference)}`,
+    );
+    for (const invalid of [true, false])
+      assert.equal(
+        new Set(
+          fields.filter((f) => f.invalid === invalid).map((f) => f.border),
+        ).size,
+        1,
+        `${width}: borda ${invalid ? "com erro" : "normal"}`,
+      );
+    await page.close();
+  }
+  console.log(
+    "Campos: rótulo, distância, altura, largura, borda e recuo iguais",
+  );
+} finally {
+  await browser.close();
+}

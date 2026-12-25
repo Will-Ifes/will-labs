@@ -324,15 +324,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: min(100%, 440px);
+  width: 100%;
   min-height: 40px;
   text-align: left;
 }
-.wl-react-select-trigger span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.wl-react-select-trigger > span:first-child {
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wl-react-select-trigger .wl-react-avatar {
+  margin-inline-end: var(--wl-space-2);
 }
 .wl-react-select-panel {
   display: flex;
@@ -652,7 +655,7 @@
 .wl-react-field-control {
   display: flex;
   align-items: center;
-  width: min(100%, 440px);
+  width: 100%;
   border: var(--wl-border-width) solid var(--wl-border);
   border-radius: var(--wl-radius-control);
   background: var(--wl-surface);
@@ -706,9 +709,6 @@
   min-inline-size: 0;
 }
 .wl-selection-control {
-  width: min(100%, 440px);
-}
-.wl-selection-control > .wl-react-select-trigger {
   width: 100%;
 }
 .wl-selection-control[data-clearable]
@@ -1851,7 +1851,7 @@ td:is(.wl-table-actions, .wl-react-actions-column) {
   opacity: 0;
   pointer-events: none;
 }
-.wl-react-select-control .ui-field-label {
+.wl-react-select-control:not([data-labelled]) .ui-field-label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1861,9 +1861,9 @@ td:is(.wl-table-actions, .wl-react-actions-column) {
 .wl-react-select-control {
   min-width: 120px;
 }
-.wl-react-select-trigger.ui-button {
-  padding-inline: var(--wl-space-4);
-  gap: var(--wl-space-4);
+.wl-react-select-trigger.ui-button.ui-button {
+  padding-inline: var(--wl-space-3);
+  gap: var(--wl-space-2);
 }
 .wl-react-select-trigger.ui-button[aria-invalid="true"] {
   border-color: var(--wl-danger);
@@ -2031,10 +2031,6 @@ td:is(.wl-table-actions, .wl-react-actions-column) {
 }
 .wl-react-pagination-controls .wl-react-select-control .wl-selection-control {
   width: auto;
-}
-.wl-react-pagination .wl-react-select-trigger.ui-button {
-  padding-inline: var(--wl-space-3);
-  gap: var(--wl-space-2);
 }
 .wl-react-pagination .wl-react-pagination-steps {
   margin-inline-start: auto;
