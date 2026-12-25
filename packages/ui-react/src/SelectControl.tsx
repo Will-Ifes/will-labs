@@ -9,6 +9,22 @@ import {
 } from "react";
 import { MISSING_OPTION, Select } from "./selectors";
 
+// The browser focuses the first invalid field whose event was not canceled, so
+// the ones after this list are canceled too while the form is being checked.
+function holdFirstInvalid(field: HTMLSelectElement) {
+  const { form } = field;
+  if (!form) return true;
+  const first = Array.from(form.elements).find(
+    (element) =>
+      "validity" in element && !(element as HTMLInputElement).validity.valid,
+  );
+  if (first !== field) return false;
+  const cancel = (event: Event) => event.preventDefault();
+  form.addEventListener("invalid", cancel, true);
+  setTimeout(() => form.removeEventListener("invalid", cancel, true));
+  return true;
+}
+
 export function SelectControl({
   children,
   controlSize = "medium",
@@ -75,6 +91,7 @@ export function SelectControl({
         onInvalid={(event) => {
           event.preventDefault();
           setMissing(true);
+          if (!holdFirstInvalid(event.currentTarget)) return;
           event.currentTarget.parentElement
             ?.querySelector<HTMLElement>("input[role=combobox],button")
             ?.focus();

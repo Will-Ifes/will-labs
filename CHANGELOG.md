@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.61
+
+- `SelectControl` obrigatório mantém o foco quando é o primeiro campo inválido do formulário. Antes, o foco ia para o campo seguinte.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.60
 
 - As listas de `Select`, `Multiselect` e `Dropdown` abrem abaixo ou acima do campo e encurtam quando falta altura. Antes, iam para o lado e podiam cobrir outros controles.
