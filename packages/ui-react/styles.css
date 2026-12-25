@@ -1516,6 +1516,10 @@
   display: inline-grid;
   place-items: center;
 }
+.wl-react-calendar-arrow.ui-button.ui-button:disabled {
+  opacity: 0.45;
+  background: transparent;
+}
 
 .ui-table-pagination-actions {
   gap: 6px;
