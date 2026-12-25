@@ -55,16 +55,38 @@ try {
           paragraph.textContent = `Long dialog content ${index}`;
           body.append(paragraph);
         }
+        const hiddenValue = document.createElement("select");
+        hiddenValue.className = "wl-react-form-value";
+        const last = document.createElement("p");
+        last.textContent = "Mensagem no fim do formulário";
+        body.append(hiddenValue, last);
         const headerTop = header.getBoundingClientRect().top;
+        body.scrollTop = body.scrollHeight;
+        body.scrollTop = 0;
+        last.scrollIntoView({ block: "center" });
+        const revealed = last.getBoundingClientRect();
+        const frame = body.getBoundingClientRect();
         body.scrollTop = body.scrollHeight;
         return {
           outerOverflow: dialog.scrollHeight - dialog.clientHeight,
+          outerScroll: dialog.scrollTop,
+          revealed:
+            revealed.top >= frame.top && revealed.bottom <= frame.bottom,
           innerOverflow: body.scrollHeight - body.clientHeight,
           atEnd: body.scrollHeight - body.clientHeight - body.scrollTop,
           headerMovement: header.getBoundingClientRect().top - headerTop,
         };
       });
       assert.equal(scroll.outerOverflow, 0, "only the dialog body scrolls");
+      assert.equal(
+        scroll.outerScroll,
+        0,
+        "revealing a message keeps the dialog in place",
+      );
+      assert.ok(
+        scroll.revealed,
+        "the revealed message is inside the dialog body",
+      );
       assert.ok(scroll.innerOverflow > 0, "long content remains scrollable");
       assert.ok(scroll.atEnd <= 1, "the end of the content is reachable");
       assert.equal(scroll.headerMovement, 0, "header stays visible");

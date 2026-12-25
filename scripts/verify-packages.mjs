@@ -47,7 +47,7 @@ const tag = process.env.RELEASE_TAG;
 function versionFor(name) {
   if (tag === undefined) {
     if (name === "@will-labs/ui-react")
-      return "1.1.0-preview.26-readability.65";
+      return "1.1.0-preview.26-readability.66";
     if (name === "@will-labs/ui") return "1.0.1-readability.3";
   }
   return version;
