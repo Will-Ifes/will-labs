@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.64
+
+- `FileUpload` ocupa a largura da coluna, como os outros campos. Antes, parava em 620 px.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.63
 
 - O botão `danger` escurece com o ponteiro em cima. Antes, ficava com a cor de destaque.
