@@ -598,7 +598,7 @@
 .wl-react-option.wl-react-option[aria-disabled="true"] {
   color: var(--wl-secondary);
   background: transparent;
-  opacity: 0.65;
+  opacity: 0.9;
   cursor: default;
 }
 .ui-button.ui-button--medium:not([data-wl-button-layout]),
