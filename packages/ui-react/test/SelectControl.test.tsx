@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SelectControl } from "../src";
+import { Select } from "../src/selectors";
 
 const submit = vi.fn((event: SubmitEvent) => event.preventDefault());
 
@@ -152,5 +153,27 @@ describe("SelectControl label", () => {
     const root = list({ "aria-label": "Situação" });
     expect(root.querySelector("[data-labelled]")).toBeNull();
     expect(screen.getByRole("button", { name: /Situação/ })).toBeTruthy();
+  });
+
+  it("should reach the options by keyboard when nothing is chosen yet", async () => {
+    const changed = vi.fn();
+    render(
+      <Select
+        label="Aba"
+        value=""
+        options={[
+          { value: "a", label: "Primeira" },
+          { value: "b", label: "Segunda" },
+        ]}
+        onChange={changed}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Aba/ }));
+    const [first, second] = await screen.findAllByRole("option");
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first!, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(second);
+    fireEvent.keyDown(second!, { key: "Enter" });
+    expect(changed).toHaveBeenCalledWith("b");
   });
 });

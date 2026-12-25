@@ -207,6 +207,7 @@ export function FloatingLayer({
       const target =
         panel.querySelector<HTMLElement>("input:not([disabled])") ??
         panel.querySelector<HTMLElement>('[aria-selected="true"]') ??
+        panel.querySelector<HTMLElement>('[role="option"]') ??
         panel.querySelector<HTMLElement>(
           'button:not([disabled]), [href], select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );

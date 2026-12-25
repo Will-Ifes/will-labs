@@ -678,6 +678,10 @@ export type FileUploadProps = {
   loading?: boolean;
   loadingLabel?: string;
   inputRef?: RefObject<HTMLInputElement | null>;
+  /** Problem found after reading the file. The accepted file stops being shown as ready. */
+  error?: string | undefined;
+  /** Replaces the default text when the format is not in `accept`. */
+  formatMessage?: string;
   onChange: (file: File | null) => void;
 };
 export function FileUpload({
@@ -691,12 +695,32 @@ export function FileUpload({
   loading = false,
   loadingLabel,
   inputRef,
+  error: fileError,
+  formatMessage,
 }: FileUploadProps) {
   const unavailable = disabled || loading;
   const internalInput = useRef<HTMLInputElement>(null);
   const input = inputRef ?? internalInput;
   const [file, setFile] = useState<File | null>(null);
-  const [error, setError] = useState("");
+  const [rejection, setRejection] = useState("");
+  const error = rejection || fileError || "";
+  const formats = [
+    ...new Set(
+      accept.map((type) =>
+        type
+          .slice(type.indexOf("/") + 1)
+          .replace(/^\./, "")
+          .toUpperCase(),
+      ),
+    ),
+  ].join(", ");
+  const field = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error)
+      field.current
+        ?.querySelector("[role=alert]")
+        ?.scrollIntoView?.({ block: "nearest" });
+  }, [error]);
   const [dragging, setDragging] = useState(false);
   const [preview, setPreview] = useState("");
   const generatedId = useId();
@@ -711,7 +735,7 @@ export function FileUpload({
     if (input.current) input.current.value = "";
     setFile(null);
     setPreview("");
-    setError(message);
+    setRejection(message);
     onChange(null);
   };
   const receive = (next: File | null) => {
@@ -727,12 +751,15 @@ export function FileUpload({
             : next.type === format,
       )
     )
-      return reject("Formato não aceito.");
+      return reject(
+        formatMessage ??
+          `Formato não aceito. Use ${formats.replace(/, ([^,]*)$/, " ou $1")}.`,
+      );
     if (maxBytes !== null && next.size > maxBytes)
       return reject(`Arquivo acima de ${Math.round(maxBytes / 1048576)} MB.`);
     setFile(next);
     setPreview(next.type.startsWith("image/") ? URL.createObjectURL(next) : "");
-    setError("");
+    setRejection("");
     onChange(next);
   };
   const drop = (event: DragEvent<HTMLDivElement>) => {
@@ -740,7 +767,7 @@ export function FileUpload({
     receive(event.dataTransfer.files[0] || null);
   };
   return (
-    <div className="ui-field wl-react-upload">
+    <div ref={field} className="ui-field wl-react-upload">
       <FieldLabel id={`${id}-label`} htmlFor={id}>
         {label}
       </FieldLabel>
@@ -784,22 +811,11 @@ export function FileUpload({
       <ValidationMessage
         id={`${id}-message`}
         error={error}
-        help={`${[
-          ...new Set(
-            accept.map((type) =>
-              type
-                .slice(type.indexOf("/") + 1)
-                .replace(/^\./, "")
-                .toUpperCase(),
-            ),
-          ),
-        ].join(
-          ", ",
-        )}${maxBytes === null ? "." : `, até ${Math.round(maxBytes / 1048576)} MB.`}`}
+        help={`${formats}${maxBytes === null ? "." : `, até ${Math.round(maxBytes / 1048576)} MB.`}`}
       />
       <p role="status" className="wl-react-upload-status">
         {file
-          ? `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB · pronto para envio.`
+          ? `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB${error ? "" : " · pronto para envio"}.`
           : "Nenhum arquivo escolhido."}
       </p>
       {file && (
