@@ -1,8 +1,12 @@
 # Changelog
 
-## Não lançado · ui-react 1.1.0-preview.26-readability.67
+## Não lançado · ui-react 1.1.0-preview.26-readability.69
 
 - A ajuda e o erro de `Checkbox` ficam logo abaixo do rótulo e alinhados a ele. Antes, ficavam mais perto do elemento seguinte do que da própria caixa.
+
+## Não lançado · ui-react 1.1.0-preview.26-readability.68
+
+- `Modal` e `Drawer` continuam abertos enquanto gravam, mesmo com Esc repetido. Antes, o segundo Esc fechava a janela no Chrome sem avisar a tela, e a mensagem de falha se perdia.
 
 ## Não lançado · ui-react 1.1.0-preview.26-readability.66
 

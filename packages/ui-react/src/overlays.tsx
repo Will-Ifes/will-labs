@@ -140,6 +140,7 @@ function DialogBase({
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       aria-busy={busy || !dismissible || undefined}
+      closedby={canDismiss ? undefined : "none"}
     >
       <div className="wl-react-dialog-layout">
         <header>
