@@ -109,6 +109,7 @@ export function DateField({
         trigger.current?.focus({ preventScroll: true }),
       );
   };
+  const rangeMessage = `Informe uma data válida entre ${displayDate(min)} e ${displayDate(max)}.`;
   const commit = () => {
     const text = draft.trim();
     if (!text) {
@@ -120,9 +121,7 @@ export function DateField({
     const candidate = match && `${match[3]}-${match[2]}-${match[1]}`;
     const date = candidate && parseISO(candidate);
     if (!date || !candidate || candidate < min || candidate > max) {
-      setInternalError(
-        `Informe uma data válida entre ${displayDate(min)} e ${displayDate(max)}.`,
-      );
+      setInternalError(rangeMessage);
       return;
     }
     setInternalError("");
@@ -159,13 +158,16 @@ export function DateField({
     const text = draft.trim();
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text);
     const candidate = match ? `${match[3]}-${match[2]}-${match[1]}` : "";
-    const valid =
-      !text ||
-      Boolean(parseISO(candidate) && candidate >= min && candidate <= max);
+    const complete = Boolean(parseISO(candidate));
+    const inRange = candidate >= min && candidate <= max;
     input.current?.setCustomValidity(
-      valid ? "" : "Informe uma data válida no formato dd/mm/aaaa.",
+      !text || (complete && inRange)
+        ? ""
+        : complete
+          ? rangeMessage
+          : "Informe uma data válida no formato dd/mm/aaaa.",
     );
-  }, [draft, min, max]);
+  }, [draft, min, max, rangeMessage]);
   return (
     <div className="ui-field">
       <FieldLabel htmlFor={`${id}-input`}>

@@ -9,6 +9,8 @@
 - Itens de menu, dias do calendário e a lista de meses e anos usam a fonte do tema. Antes, saíam na fonte padrão do navegador.
 - A seta de um mês fora do limite fica apagada, sem o fundo que os outros botões do calendário só têm com o ponteiro em cima.
 - `Select` com busca, quando obrigatório e vazio, mostra "Selecione uma opção da lista." embaixo do campo, como o `SelectControl` já fazia. Antes, só aparecia o balão do navegador.
+- `DateField` diz o período aceito quando a data digitada existe mas está fora dele. Antes, o balão do navegador pedia o formato dd/mm/aaaa, que já estava certo.
+- A lista de opções não reserva espaço para um aviso vazio, e a folga fica igual em cima e embaixo.
 - A lista de `Select`, `Multiselect` e `Dropdown` acompanha a largura do campo, com 320 px de folga em campos estreitos, e a opção comprida quebra linha. Antes, ela se espalhava para fora da janela.
 
 ## Não lançado · ui-react 1.1.0-preview.26-readability.69

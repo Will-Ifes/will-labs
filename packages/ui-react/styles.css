@@ -382,6 +382,9 @@
   color: var(--wl-secondary);
   font-size: var(--wl-font-size-sm);
 }
+.wl-react-option-status:empty {
+  margin: 0;
+}
 .wl-react-avatar {
   display: inline-grid;
   place-items: center;
