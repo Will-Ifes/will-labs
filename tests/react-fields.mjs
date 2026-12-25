@@ -106,12 +106,20 @@ try {
         range.selectNodeContents(element);
         return range.getBoundingClientRect().left;
       };
+      const remove = node.querySelector(".wl-react-upload-preview button");
+      const offset = () =>
+        textLeft(remove) -
+        textLeft(node.querySelector(".wl-react-upload-status"));
+      const enabled = offset();
+      // Button wraps itself in this hint while it is disabled.
+      const hint = document.createElement("span");
+      hint.className = "wl-disabled-hint";
+      remove.replaceWith(hint);
+      hint.append(remove);
       return {
         width: node.getBoundingClientRect().width,
         overflow: node.scrollWidth - node.clientWidth,
-        offset:
-          textLeft(node.querySelector(".wl-react-upload-preview button")) -
-          textLeft(node.querySelector(".wl-react-upload-status")),
+        offsets: [enabled, offset()],
       };
     });
     assert.ok(
@@ -119,7 +127,7 @@ try {
       `${width}: nome comprido ${JSON.stringify({ ...chosen, before: upload.field })}`,
     );
     assert.ok(
-      Math.abs(chosen.offset) <= 1,
+      chosen.offsets.every((offset) => Math.abs(offset) <= 1),
       `${width}: remover alinhado ao nome ${JSON.stringify(chosen)}`,
     );
     await page.close();

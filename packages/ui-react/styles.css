@@ -930,7 +930,7 @@
   align-items: end;
   gap: 12px;
 }
-.wl-react-upload-preview > button:only-child {
+.wl-react-upload-preview > :only-child {
   margin-inline-start: -11px;
 }
 .wl-react-upload-preview img {
