@@ -264,7 +264,7 @@
   border-bottom: 1px solid var(--wl-border);
 }
 .wl-react-dialog-layout > header h2 {
-  padding-block: var(--wl-space-2);
+  padding-block: calc((var(--wl-control-min-height) - 1lh) / 2);
 }
 .wl-react-dialog h2 {
   margin: 0;
@@ -1566,8 +1566,6 @@
   box-shadow: none !important;
 }
 .ui-button:not(:disabled):focus-visible {
-  outline: 0 !important;
-  outline-offset: 0 !important;
   box-shadow: none !important;
 }
 .ui-button[aria-pressed="true"]:not(:disabled) {
