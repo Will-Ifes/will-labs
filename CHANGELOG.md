@@ -4,6 +4,7 @@
 
 - `Select` e `Multiselect` sem busca e sem opção escolhida respondem ao teclado: o foco entra na primeira opção. Antes, ficava no botão.
 - `FileUpload` aceita `error`, para o problema achado dentro do arquivo, e deixa de dizer "pronto para envio" nesse caso. A recusa por formato cita os formatos aceitos ou o texto de `formatMessage`.
+- `FileUpload` não desloca mais a janela quando o Tab passa por ele, e mostra em KB o limite abaixo de 1 MB.
 - `Modal` e `Drawer` não somam a margem do primeiro e do último item ao recuo do corpo, e uma palavra maior que a janela quebra em vez de sumir.
 
 ## Não lançado · ui-react 1.1.0-preview.26-readability.64

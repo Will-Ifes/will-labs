@@ -883,6 +883,7 @@
   margin-right: auto;
 }
 .wl-react-upload-drop {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 8px;

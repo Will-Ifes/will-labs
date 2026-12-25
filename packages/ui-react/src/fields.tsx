@@ -668,6 +668,10 @@ export function TimeField({
   );
 }
 
+const sizeText = (bytes: number) =>
+  bytes < 1_000_000
+    ? `${Math.max(1, Math.round(bytes / 1000))} KB`
+    : `${Math.round(bytes / 1048576)} MB`;
 export type FileUploadProps = {
   label?: string;
   accept?: string[];
@@ -756,7 +760,7 @@ export function FileUpload({
           `Formato não aceito. Use ${formats.replace(/, ([^,]*)$/, " ou $1")}.`,
       );
     if (maxBytes !== null && next.size > maxBytes)
-      return reject(`Arquivo acima de ${Math.round(maxBytes / 1048576)} MB.`);
+      return reject(`Arquivo acima de ${sizeText(maxBytes)}.`);
     setFile(next);
     setPreview(next.type.startsWith("image/") ? URL.createObjectURL(next) : "");
     setRejection("");
@@ -811,7 +815,7 @@ export function FileUpload({
       <ValidationMessage
         id={`${id}-message`}
         error={error}
-        help={`${formats}${maxBytes === null ? "." : `, até ${Math.round(maxBytes / 1048576)} MB.`}`}
+        help={`${formats}${maxBytes === null ? "." : `, até ${sizeText(maxBytes)}.`}`}
       />
       <p role="status" className="wl-react-upload-status">
         {file

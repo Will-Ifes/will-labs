@@ -192,6 +192,24 @@ describe("SharedForms", () => {
     expect(input.getAttribute("aria-invalid")).toBe("true");
   });
 
+  it("should show a limit below one megabyte in KB", () => {
+    const { container } = render(
+      <FileUpload
+        label="XML"
+        accept={[".xml"]}
+        maxBytes={500_000}
+        onChange={vi.fn()}
+      />,
+    );
+    expect(container.textContent).toContain("XML, até 500 KB.");
+    fireEvent.change(container.querySelector("input")!, {
+      target: { files: [new File([new Uint8Array(500_001)], "a.xml")] },
+    });
+    expect(screen.getByRole("alert").textContent).toBe(
+      "Arquivo acima de 500 KB.",
+    );
+  });
+
   it("should tell which formats are accepted, or what the product asks", () => {
     const props = {
       label: "Planilha",
