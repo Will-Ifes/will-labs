@@ -195,6 +195,8 @@
   padding: 5px;
 }
 .wl-react-menu [role="menuitem"] {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   display: block;
   width: 100%;
   border: 0;
@@ -379,6 +381,9 @@
   margin: 6px 8px;
   color: var(--wl-secondary);
   font-size: var(--wl-font-size-sm);
+}
+.wl-react-option-status:empty {
+  margin: 0;
 }
 .wl-react-avatar {
   display: inline-grid;
@@ -576,6 +581,9 @@
   max-inline-size: 100%;
   cursor: default;
 }
+.wl-selection-control > .wl-disabled-hint {
+  inline-size: 100%;
+}
 .wl-disabled-explanation {
   position: absolute;
   inset: 0;
@@ -590,7 +598,7 @@
 .wl-react-option.wl-react-option[aria-disabled="true"] {
   color: var(--wl-secondary);
   background: transparent;
-  opacity: 0.65;
+  opacity: 0.9;
   cursor: default;
 }
 .ui-button.ui-button--medium:not([data-wl-button-layout]),
@@ -1299,9 +1307,6 @@
   }
 }
 /* Calendar proportions and controls follow the original guide. */
-.wl-react-date {
-  max-width: 420px;
-}
 .wl-react-date-toggle.ui-button {
   background: transparent;
   border: 0;
@@ -1321,6 +1326,9 @@
   width: min(350px, calc(100vw - 16px));
   padding: 16px;
   overflow: visible;
+}
+.wl-react-calendar[data-cropped] {
+  overflow: auto;
 }
 .wl-react-calendar-head {
   margin-bottom: 14px;
@@ -1385,6 +1393,8 @@
   box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
 }
 .wl-react-calendar-options button {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   display: block;
   width: 100%;
   min-height: 32px;
@@ -1409,6 +1419,8 @@
   padding: 6px 0;
 }
 .wl-react-calendar-grid button {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   width: 100%;
   aspect-ratio: 1;
   height: auto;
@@ -1506,6 +1518,10 @@
 .wl-react-calendar-arrow.ui-button {
   display: inline-grid;
   place-items: center;
+}
+.wl-react-calendar-arrow.ui-button.ui-button:disabled {
+  opacity: 0.45;
+  background: transparent;
 }
 
 .ui-table-pagination-actions {
@@ -1672,6 +1688,8 @@
   padding: var(--wl-space-2);
 }
 .wl-react-action-panel [role="menuitem"] {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   display: block;
   width: 100%;
   text-align: left;
@@ -2451,6 +2469,8 @@ a:not([class]):is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--wl-accent) 8%, var(--wl-surface));
 }
 .wl-react-day-hit {
+  font-family: inherit;
+  font-size: var(--wl-font-size-xs);
   position: absolute;
   inset: 0;
   border: 0;

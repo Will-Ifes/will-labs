@@ -40,6 +40,20 @@ describe("DateFieldForm", () => {
     expect(new FormData(form).get("appointmentDate")).toBe("");
     expect(form.checkValidity()).toBe(false);
   });
+  it("should tell an unfinished date from one outside the accepted period", () => {
+    render(<Example />);
+    const input = screen.getByRole("textbox", {
+      name: /^Data desejada/,
+    }) as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "01/01/20" } });
+    expect(input.validationMessage).toBe(
+      "Informe uma data válida no formato dd/mm/aaaa.",
+    );
+    fireEvent.change(input, { target: { value: "01/01/2020" } });
+    expect(input.validationMessage).toBe(
+      "Informe uma data válida entre 01/01/2026 e 31/12/2027.",
+    );
+  });
   it("should not submit disabled dates or open their calendar", () => {
     render(<Example disabled />);
     const form = screen.getByRole("form") as HTMLFormElement;

@@ -113,6 +113,44 @@ describe("SelectControl validation", () => {
   });
 });
 
+describe("Select with search", () => {
+  it("should explain a missing required choice like the plain list does", async () => {
+    render(
+      <form>
+        <Select
+          label="Veículo"
+          name="vehicle"
+          value=""
+          onChange={() => undefined}
+          searchMode="inline"
+          required
+          help="Placa ou modelo."
+          options={[{ value: "1", label: "Civic" }]}
+        />
+        <input aria-label="Motivo" required />
+        <button type="submit">Salvar</button>
+      </form>,
+    );
+    const field = screen.getByRole("combobox", { name: /Veículo/ });
+    const later: boolean[] = [];
+    screen
+      .getByLabelText("Motivo")
+      .addEventListener("invalid", (event) =>
+        later.push(event.defaultPrevented),
+      );
+    expect(screen.getByText("Placa ou modelo.")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    const message = screen.getByRole("alert");
+    expect(message.textContent).toBe("Selecione uma opção da lista.");
+    expect(field.getAttribute("aria-invalid")).toBe("true");
+    expect(field.getAttribute("aria-describedby")).toBe(message.id);
+    expect(document.activeElement).toBe(field);
+    expect(later).toEqual([true]);
+    expect(screen.queryByRole("option")).toBeNull();
+  });
+});
+
 describe("SelectControl label", () => {
   const list = (props: Partial<ComponentProps<typeof SelectControl>>) =>
     render(

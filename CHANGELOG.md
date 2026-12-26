@@ -1,5 +1,19 @@
 # Changelog
 
+## Não lançado · ui-react 1.1.0-preview.26-readability.70
+
+- O calendário do `DateField` usa a altura inteira da tela quando não cabe acima nem abaixo do campo, e rola por dentro se ainda faltar espaço. Antes, as últimas semanas saíam do painel e cobriam o formulário em telas baixas.
+- `DateField` ocupa a largura da coluna, como os outros campos. Antes, parava em 420 px.
+- `Select` e `Multiselect` desabilitados mantêm a largura do campo. Antes, encolhiam até o texto e saltavam quando a lista terminava de carregar.
+- `FloatingLayer` aceita `coversAnchor` para esse comportamento.
+- Itens de menu, dias do calendário e a lista de meses e anos usam a fonte do tema. Antes, saíam na fonte padrão do navegador.
+- A seta de um mês fora do limite fica apagada, sem o fundo que os outros botões do calendário só têm com o ponteiro em cima.
+- `Select` com busca, quando obrigatório e vazio, mostra "Selecione uma opção da lista." embaixo do campo, como o `SelectControl` já fazia. Antes, só aparecia o balão do navegador.
+- `DateField` diz o período aceito quando a data digitada existe mas está fora dele. Antes, o balão do navegador pedia o formato dd/mm/aaaa, que já estava certo.
+- A opção desabilitada, que também leva avisos como "Continue digitando para achar outros.", passa a ter contraste de leitura. Antes, ficava perto de 3:1.
+- A lista de opções não reserva espaço para um aviso vazio, e a folga fica igual em cima e embaixo.
+- A lista de `Select`, `Multiselect` e `Dropdown` acompanha a largura do campo, com 320 px de folga em campos estreitos, e a opção comprida quebra linha. Antes, ela se espalhava para fora da janela.
+
 ## Não lançado · ui-react 1.1.0-preview.26-readability.69
 
 - A ajuda e o erro de `Checkbox` ficam logo abaixo do rótulo e alinhados a ele. Antes, ficavam mais perto do elemento seguinte do que da própria caixa.

@@ -7,23 +7,8 @@ import {
   type ReactNode,
   type SelectHTMLAttributes,
 } from "react";
-import { MISSING_OPTION, Select } from "./selectors";
-
-// The browser focuses the first invalid field whose event was not canceled, so
-// the ones after this list are canceled too while the form is being checked.
-function holdFirstInvalid(field: HTMLSelectElement) {
-  const { form } = field;
-  if (!form) return true;
-  const first = Array.from(form.elements).find(
-    (element) =>
-      "validity" in element && !(element as HTMLInputElement).validity.valid,
-  );
-  if (first !== field) return false;
-  const cancel = (event: Event) => event.preventDefault();
-  form.addEventListener("invalid", cancel, true);
-  setTimeout(() => form.removeEventListener("invalid", cancel, true));
-  return true;
-}
+import { MISSING_OPTION, holdFirstInvalid } from "./invalid-choice";
+import { Select } from "./selectors";
 
 export function SelectControl({
   children,
